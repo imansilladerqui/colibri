@@ -5,9 +5,9 @@ export const getSiteUrl = () => {
     return configured.replace(/\/$/, "");
   }
 
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
 
-  return "https://estudiocolibri.es";
+  return "https://www.estudiocolibri.es";
 };
