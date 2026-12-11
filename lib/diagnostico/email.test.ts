@@ -49,7 +49,7 @@ describe("sendLeadEmails", () => {
       subject: "Tu diagnóstico web: example.com (62/100)",
     });
     expect(toLead.html).toContain("Hola Ana,");
-    expect(toLead.html).toContain("Reservar 20 minutos");
+    expect(toLead.html).not.toContain("Reservar 20 minutos");
 
     expect(toStudio).toMatchObject({
       to: "hola@estudiocolibri.es",
