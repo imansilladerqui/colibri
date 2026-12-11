@@ -10,6 +10,12 @@ export const scrollToSection = (
 ) => {
   const id = hash.replace(/^#/, "");
 
+  // Sections live on the home page: from another route (e.g. /diagnostico), go there.
+  if (window.location.pathname !== "/") {
+    window.location.assign(id ? `/#${id}` : "/");
+    return;
+  }
+
   if (options?.location) {
     trackNavigationClick({
       linkText: options.linkText ?? hash,

@@ -24,11 +24,12 @@ export const SITE = {
   location: "Barcelona, España",
 } as const;
 
-export const NAV = [
+export const NAV: readonly { id: string; label: string; href?: string }[] = [
   { id: "estudio", label: "Estudio" },
   { id: "proyectos", label: "Proyectos" },
   { id: "servicios", label: "Servicios" },
   { id: "contacto", label: "Contacto" },
+  { id: "diagnostico", label: "Diagnóstico", href: "/diagnostico" },
 ] as const;
 
 export const HERO = {
@@ -205,4 +206,131 @@ export const CONTACTO = {
       "El remitente de prueba solo entrega al email de tu cuenta Resend. Usa un dominio verificado en Resend y CONTACT_FROM_EMAIL de producción.",
     errorSend: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
   },
+} as const;
+
+/** Where "Reservar 20 minutos" points (Cal.com / Calendly). Falls back to the contact section. */
+export const BOOKING_URL =
+  process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "/#contacto";
+
+export const DIAGNOSTICO = {
+  meta: {
+    title: "Diagnóstico web gratuito para tu negocio",
+    description:
+      "Descubre en 30 segundos si la web de tu negocio está perdiendo clientes por velocidad, accesibilidad o SEO técnico. Gratis y sin registro.",
+  },
+  hero: {
+    eyebrow: "Diagnóstico web gratuito · Para cualquier negocio",
+    headline: "¿Tu web está",
+    headlineAccent: "perdiendo clientes?",
+    tagline: "Analizamos tu web y te decimos qué mejorar.",
+    inputLabel: "Dirección de tu web",
+    inputPlaceholder: "tunegocio.es",
+    submit: "Analizar mi web",
+    submitting: "Analizando…",
+    trust: [
+      "Datos de Google PageSpeed y Chrome",
+      "Medido en móvil",
+      "Sin registro",
+    ],
+  },
+  progress: [
+    "Abriendo tu web en un móvil de gama media…",
+    "Midiendo cuánto tarda en verse lo importante…",
+    "Comprobando cómo responde al tocar…",
+    "Revisando la accesibilidad (Ley Europea de Accesibilidad)…",
+    "Analizando el SEO técnico…",
+    "Consultando datos de clientes reales en Chrome…",
+    "Preparando tu informe…",
+  ],
+  progressNote: "Suele tardar entre 20 y 40 segundos.",
+  errors: {
+    invalid_url:
+      "Esa dirección no parece válida. Prueba con algo como tunegocio.es",
+    captcha_failed:
+      "No hemos podido verificar que no eres un robot. Inténtalo de nuevo.",
+    unreachable:
+      "No hemos podido abrir esa web. Comprueba la dirección o que la web esté publicada.",
+    quota:
+      "Ahora mismo hay muchos análisis en curso. Inténtalo de nuevo en unos minutos.",
+    not_configured:
+      "El diagnóstico no está disponible ahora mismo. Escríbenos y lo hacemos por ti.",
+    failed: "Algo ha fallado durante el análisis. Inténtalo de nuevo.",
+  },
+  results: {
+    eyebrow: "Tu diagnóstico",
+    overallLabel: "Nota global",
+    measuredOn: "Medido en móvil",
+    again: "Analizar otra web",
+    ratings: {
+      good: "Bien",
+      "needs-improvement": "Mejorable",
+      poor: "Necesita atención",
+    },
+    verdict: {
+      good: "Tu web está en buena forma. Hay margen para afinar, pero la base es sólida.",
+      "needs-improvement":
+        "Tu web funciona, pero está dejando escapar clientes. Hay mejoras claras con impacto directo.",
+      poor: "Tu web está perdiendo clientes. Los problemas que vemos afectan a ventas y visibilidad.",
+    },
+    fieldTitle: "Lo que viven tus clientes reales",
+    fieldSourceUrl:
+      "Datos de usuarios reales de Chrome para esta página (últimos 28 días).",
+    fieldSourceOrigin:
+      "Datos de usuarios reales de Chrome para todo tu dominio (últimos 28 días).",
+    fieldEmptyTitle: "Google no tiene datos de tus clientes reales",
+    fieldEmpty:
+      "Tu web no tiene suficiente tráfico en Chrome para que Google publique datos reales. Eso significa que ahora mismo no sabes qué experiencia tienen tus clientes. Se puede medir instalando monitorización propia.",
+    eaaTitle: "Accesibilidad",
+    eaa: (count: number) =>
+      count === 0
+        ? "No hemos detectado problemas automáticos de accesibilidad. Aun así, las pruebas automáticas cubren solo una parte: una revisión manual completa la evaluación."
+        : `Hemos detectado ${count} ${count === 1 ? "tipo de problema" : "tipos de problemas"} de accesibilidad: barreras que impiden a algunas personas usar tu web. Si vendes, cobras o aceptas reservas online, la Ley Europea de Accesibilidad (en vigor desde junio de 2025) puede obligarte a corregirlas.`,
+    eaaNote:
+      "Las microempresas de servicios (menos de 10 empleados y menos de 2 M€ de facturación) están exentas.",
+    issuesTitle: "Lo que más está frenando tu web",
+    issuesSubtitle: "Ordenado por impacto. Explicado sin tecnicismos.",
+    severity: {
+      alta: "Impacto alto",
+      media: "Impacto medio",
+      baja: "Impacto bajo",
+    },
+    lockedTitle: (n: number) =>
+      `${n} ${n === 1 ? "problema más" : "problemas más"} en tu informe completo`,
+  },
+  gate: {
+    title: "Recibe el informe completo",
+    subtitle:
+      "Todos los problemas ordenados por prioridad, explicados en lenguaje de negocio, en pantalla y en tu email.",
+    emailLabel: "Tu email",
+    emailPlaceholder: "tu@negocio.es",
+    nameLabel: "Tu nombre (opcional)",
+    namePlaceholder: "Ana",
+    consent:
+      "Acepto que Estudio Colibrí me envíe este informe y me contacte en relación con él. Puedo darme de baja en cualquier momento.",
+    submit: "Ver informe completo",
+    submitting: "Preparando tu informe…",
+    success: "¡Listo! Te hemos enviado el informe completo a tu email.",
+    errors: {
+      invalid: "Revisa el email: no parece válido.",
+      consent: "Necesitamos tu consentimiento para enviarte el informe.",
+      captcha_failed:
+        "No hemos podido verificar que no eres un robot. Inténtalo de nuevo.",
+      blocked:
+        "No hemos podido procesar el envío. Espera unos segundos y vuelve a intentarlo.",
+      analysis_failed:
+        "No hemos podido recuperar el análisis. Vuelve a analizar tu web.",
+      not_configured: `El envío no está disponible ahora mismo. Escríbenos a ${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es"}.`,
+      send_failed:
+        "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
+    },
+  },
+  cta: {
+    eyebrow: "Siguiente paso",
+    title: "¿Por dónde empezamos a arreglarlo?",
+    text: "En 20 minutos repasamos tu informe contigo: qué arreglar primero, cuánto cuesta y qué impacto puedes esperar. Sin compromiso.",
+    button: "Reservar 20 minutos",
+    secondary: "Prefiero escribiros",
+  },
+  disclaimer:
+    "Diagnóstico automático basado en Google PageSpeed Insights (Lighthouse) y en el informe de experiencia de usuarios de Chrome (CrUX). Las pruebas automáticas detectan una parte de los problemas; una auditoría manual completa la evaluación.",
 } as const;

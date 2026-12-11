@@ -12,7 +12,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - Marketing site for **Estudio Colibrí** (digital products studio, Barcelona). Single-page app: `Hero` → `Estudio` → `Proyectos` → `Servicios` → `Contacto` in `app/page.tsx`.
 - UI copy is **Spanish** and lives in `lib/constants.ts` (`SITE`, `HERO`, `NAV`, `ESTUDIO`, etc.). Do not invent marketing copy in components; add or change strings in constants.
-- In-page nav uses hash sections (`#estudio`, `#proyectos`, …). Use `scrollToSection` from `lib/scroll.ts` and `NavLink` with `gtmLocation` where tracking applies — do not add full page routes unless explicitly requested.
+- In-page nav uses hash sections (`#estudio`, `#proyectos`, …). Use `scrollToSection` from `lib/scroll.ts` and `NavLink` with `gtmLocation` where tracking applies — do not add full page routes unless explicitly requested. Exception: `/diagnostico` (`app/diagnostico/page.tsx`), the free website diagnosis lead magnet.
 
 ## Code style
 
@@ -34,6 +34,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - Contact form: `sendContactEmail` server action + Turnstile/honeypot in `lib/contact-antispam.ts`. Document new env vars in `.env.example` only; never commit `.env.local` or secrets.
 
+## Diagnóstico (`/diagnostico`)
+
+- Logic in `lib/diagnostico/` (PageSpeed, scoring, Resend, Telegram, Brevo, antispam), server actions in `app/actions/diagnostico.ts`, UI in `components/diagnostico/`, copy in `DIAGNOSTICO` (`lib/constants.ts`).
+- Tests: Vitest + Testing Library next to the code (`*.test.ts(x)`); run `pnpm test`. See `TESTING.md`.
+
 ## Scope
 
-- Minimize diff scope. Do not reintroduce removed experiments (`CustomCursor`, `ScrollProgress`, old `/casos` routes) unless asked. Run `pnpm run build` after non-trivial changes.
+- Minimize diff scope. Do not reintroduce removed experiments (`CustomCursor`, `ScrollProgress`, old `/casos` routes) unless asked. Run `pnpm run build` and `pnpm test` after non-trivial changes.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Lora } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { GoogleTagManagerRoot } from "@/components/analytics/google-tag-manager-root";
 import { GtmTracker } from "@/components/analytics/gtm-tracker";
@@ -9,16 +9,19 @@ import { Footer } from "@/components/layout/footer";
 import { HERO, SITE } from "@/lib/constants";
 import { getSiteUrl } from "@/lib/site";
 
-const dmSans = DM_Sans({
+// Self-hosted (Fontsource) so builds never depend on fetching Google Fonts.
+const dmSans = localFont({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  display: "swap",
 });
 
-const lora = Lora({
+const lora = localFont({
   variable: "--font-lora",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: "../node_modules/@fontsource-variable/lora/files/lora-latin-wght-normal.woff2",
+  weight: "400 700",
+  display: "swap",
 });
 
 const siteUrl = getSiteUrl();
