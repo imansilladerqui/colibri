@@ -84,8 +84,7 @@ export type GtmLocation =
   | "header_mobile"
   | "footer"
   | "hero"
-  | "contact"
-  | "diagnostico_results";
+  | "contact";
 
 export type GtmEventPayload = {
   event: GtmEventName | string;

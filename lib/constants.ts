@@ -326,13 +326,6 @@ export const DIAGNOSTICO = {
         "No hemos podido enviar el email. Inténtalo de nuevo en unos minutos.",
     },
   },
-  cta: {
-    eyebrow: "Siguiente paso",
-    title: "¿Por dónde empezamos a arreglarlo?",
-    text: "En 20 minutos repasamos tu informe contigo: qué arreglar primero, cuánto cuesta y qué impacto puedes esperar. Sin compromiso.",
-    button: "Reservar 20 minutos",
-    secondary: "Prefiero escribiros",
-  },
   disclaimer:
     "Diagnóstico automático basado en Google PageSpeed Insights (Lighthouse) y en el informe de experiencia de usuarios de Chrome (CrUX). Las pruebas automáticas detectan una parte de los problemas; una auditoría manual completa la evaluación.",
 } as const;
