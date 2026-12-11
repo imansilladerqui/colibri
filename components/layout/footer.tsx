@@ -36,7 +36,7 @@ export const Footer = () => {
           {NAV.map((item) => (
             <NavLink
               key={item.id}
-              href={`#${item.id}`}
+              href={item.href ?? `#${item.id}`}
               gtmLocation="footer"
               className="text-muted hover:text-foreground text-sm transition-colors"
             >

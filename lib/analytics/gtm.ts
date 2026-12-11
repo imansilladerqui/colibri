@@ -68,6 +68,13 @@ export const GTM_EVENTS = {
   OUTBOUND_CLICK: "outbound_click",
   MENU_TOGGLE: "menu_toggle",
   LOGO_CLICK: "logo_click",
+  DIAGNOSTIC_START: "diagnostic_start",
+  DIAGNOSTIC_COMPLETE: "diagnostic_complete",
+  DIAGNOSTIC_ERROR: "diagnostic_error",
+  LEAD_FORM_START: "diagnostic_lead_start",
+  LEAD_SUBMIT: "diagnostic_lead_submit",
+  LEAD_SUCCESS: "generate_lead",
+  LEAD_ERROR: "diagnostic_lead_error",
 } as const;
 
 export type GtmEventName = (typeof GTM_EVENTS)[keyof typeof GTM_EVENTS];
@@ -77,7 +84,8 @@ export type GtmLocation =
   | "header_mobile"
   | "footer"
   | "hero"
-  | "contact";
+  | "contact"
+  | "diagnostico_results";
 
 export type GtmEventPayload = {
   event: GtmEventName | string;
@@ -244,3 +252,43 @@ export const SECTION_LABELS: Record<string, string> = {
 };
 
 export const TRACKED_SECTION_IDS = Object.keys(SECTION_LABELS);
+
+// --- Diagnóstico web (/diagnostico) ---
+
+const diagnosticEvent = (
+  event: GtmEventName,
+  payload: Omit<GtmEventPayload, "event"> = {},
+) => pushGtmEvent({ event, ...payload, ...getPageContext() });
+
+export const trackDiagnosticStart = (host: string) =>
+  diagnosticEvent(GTM_EVENTS.DIAGNOSTIC_START, { site_host: host });
+
+export const trackDiagnosticComplete = (p: {
+  host: string;
+  overall: number;
+  hasFieldData: boolean;
+  issues: number;
+}) =>
+  diagnosticEvent(GTM_EVENTS.DIAGNOSTIC_COMPLETE, {
+    site_host: p.host,
+    overall_score: p.overall,
+    has_field_data: p.hasFieldData,
+    issues_count: p.issues,
+  });
+
+export const trackDiagnosticError = (error: string) =>
+  diagnosticEvent(GTM_EVENTS.DIAGNOSTIC_ERROR, { error_type: error });
+
+export const trackLeadFormStart = () =>
+  diagnosticEvent(GTM_EVENTS.LEAD_FORM_START);
+
+export const trackLeadSubmit = () => diagnosticEvent(GTM_EVENTS.LEAD_SUBMIT);
+
+export const trackLeadSuccess = (overall: number) =>
+  diagnosticEvent(GTM_EVENTS.LEAD_SUCCESS, {
+    overall_score: overall,
+    form_name: "diagnostico",
+  });
+
+export const trackLeadError = (error: string) =>
+  diagnosticEvent(GTM_EVENTS.LEAD_ERROR, { error_type: error });

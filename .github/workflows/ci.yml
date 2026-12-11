@@ -37,6 +37,12 @@ jobs:
       - name: Lint (ESLint)
         run: pnpm run lint
 
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Tests (with coverage thresholds)
+        run: pnpm run test:coverage
+
       - name: Build
         run: pnpm run build
         env:

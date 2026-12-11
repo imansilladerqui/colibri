@@ -38,7 +38,7 @@ export const Header = () => {
           {NAV.map((item) => (
             <NavLink
               key={item.id}
-              href={`#${item.id}`}
+              href={item.href ?? `#${item.id}`}
               gtmLocation="header"
               className="text-muted hover:text-foreground text-sm transition-colors"
             >
@@ -87,7 +87,7 @@ export const Header = () => {
             {NAV.map((item) => (
               <li key={item.id}>
                 <NavLink
-                  href={`#${item.id}`}
+                  href={item.href ?? `#${item.id}`}
                   gtmLocation="header_mobile"
                   onNavigate={() => setOpen(false)}
                   className="text-muted hover:text-foreground block text-lg"
