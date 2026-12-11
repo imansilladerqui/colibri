@@ -134,11 +134,11 @@ describe("Results", () => {
     expect(screen.getAllByText(/código que la página no usa/)).toHaveLength(5);
   });
 
-  it("always offers to book a call and to analyze another site", async () => {
+  it("offers to analyze another site, without a call to book", async () => {
     const { onReset } = renderResults();
     expect(
-      screen.getByRole("link", { name: /reservar 20 minutos/i }),
-    ).toHaveAttribute("href");
+      screen.queryByRole("link", { name: /reservar 20 minutos/i }),
+    ).not.toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", { name: /analizar otra web/i }),
     );

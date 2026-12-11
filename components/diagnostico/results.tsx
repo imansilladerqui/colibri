@@ -13,7 +13,6 @@ import { displayHost } from "@/lib/diagnostico/url";
 import type { Issue, ReportPreview } from "@/lib/diagnostico/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { BookingCta } from "@/components/diagnostico/booking-cta";
 import { LeadGate } from "@/components/diagnostico/lead-gate";
 import { RATING_BG, ScoreRing } from "@/components/diagnostico/score";
 
@@ -236,8 +235,6 @@ export const Results = ({
           </div>
         )}
       </section>
-
-      <BookingCta />
 
       <div className="flex flex-col items-center gap-4 text-center">
         <Button variant="secondary" onClick={onReset}>
