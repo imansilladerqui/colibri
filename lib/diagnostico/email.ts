@@ -3,15 +3,12 @@ import "server-only";
 import { Resend } from "resend";
 
 import { BOOKING_URL, SITE } from "@/lib/constants";
-import { getSiteUrl } from "@/lib/site";
 import { displayHost } from "@/lib/diagnostico/url";
 import type { Issue, Rating, Report } from "@/lib/diagnostico/types";
 
 /** Emails need absolute links; BOOKING_URL may be relative ("/#contacto"). */
 const bookingUrl = () =>
-  BOOKING_URL.startsWith("http")
-    ? BOOKING_URL
-    : `${getSiteUrl()}${BOOKING_URL}`;
+  BOOKING_URL.startsWith("http") ? BOOKING_URL : `${SITE.url}${BOOKING_URL}`;
 
 type SendResult =
   | { ok: true }
@@ -101,7 +98,7 @@ const leadHtml = (report: Report, name?: string) => {
       <a href="${escapeHtml(bookingUrl())}" style="display:inline-block;background:#e67e66;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600">Reservar 20 minutos</a>
     </div>
     <p style="color:#4a5f5e;font-size:13px">Este diagnóstico es automático y detecta solo una parte de los problemas, sobre todo en accesibilidad. Una auditoría manual completa la evaluación.</p>
-    <p style="color:#4a5f5e;font-size:13px">${escapeHtml(SITE.name)} · ${escapeHtml(SITE.location)} · <a href="${getSiteUrl()}" style="color:#1a4d4e">${getSiteUrl().replace(/^https?:\/\//, "")}</a></p>
+    <p style="color:#4a5f5e;font-size:13px">${escapeHtml(SITE.name)} · ${escapeHtml(SITE.location)} · <a href="${SITE.url}" style="color:#1a4d4e">${SITE.url.replace(/^https?:\/\//, "")}</a></p>
   </div></body></html>`;
 };
 
