@@ -71,6 +71,7 @@ pnpm typecheck
 ## Manual checklist (before big releases)
 
 - [ ] Analyze a real site on the preview: score and issues look right.
-- [ ] Unlock with your own email: report arrives, lead arrives in the inbox and Telegram, contact appears in the Brevo list.
-- [ ] Booking link opens the calendar.
+- [ ] Unlock with your own email: report arrives, lead arrives in the inbox, contact appears in the Brevo list.
+- [ ] _(Pending: Telegram not set up)_ Lead arrives in Telegram.
+- [ ] _(Pending: no booking URL yet)_ Booking link opens the calendar. Today it goes to the contact section.
 - [ ] Through the main domain (`/diagnostico`): styles, fonts and the form work.
