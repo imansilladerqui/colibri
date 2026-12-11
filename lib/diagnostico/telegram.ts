@@ -59,7 +59,15 @@ export const notifyLeadOnTelegram = async ({
 }): Promise<boolean> => {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!token || !chatId) return false;
+  if (!token || !chatId) {
+    // Only one of the two set is a misconfiguration (e.g. chat ID forgotten in Vercel).
+    if (token || chatId) {
+      console.warn(
+        "[notifyLeadOnTelegram] TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are both required; lead not sent to Telegram.",
+      );
+    }
+    return false;
+  }
 
   try {
     const response = await fetch(

@@ -18,6 +18,19 @@ describe("notifyLeadOnTelegram", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it("warns when only one of the two variables is set", async () => {
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "bot-token");
+    vi.stubEnv("TELEGRAM_CHAT_ID", "");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(
+      notifyLeadOnTelegram({ report: report(), email: "a@b.es" }),
+    ).resolves.toBe(false);
+    expect(warn).toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it("posts an HTML message with the lead to the configured chat", async () => {
     vi.stubEnv("TELEGRAM_BOT_TOKEN", "bot-token");
     vi.stubEnv("TELEGRAM_CHAT_ID", "-100123");
