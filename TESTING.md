@@ -7,7 +7,7 @@ The diagnosis is a lead magnet: if it breaks, leads are lost silently. Tests pro
 1. **Lead capture**: the email unlocks the report and the lead reaches at least one channel (email, Telegram, Brevo).
 2. **Scoring**: the score and the issue list shown to visitors are correct and stable across Lighthouse versions.
 3. **Abuse protection**: private URLs, bots and fast submissions are rejected.
-4. **UI flow**: URL → progress → preview → email gate → full report → booking CTA.
+4. **UI flow**: URL → progress → preview → email gate → full report.
 
 ## Layers
 
@@ -72,6 +72,5 @@ pnpm typecheck
 
 - [ ] Analyze a real site on the preview: score and issues look right.
 - [ ] Unlock with your own email: report arrives, lead arrives in the inbox, contact appears in the Brevo list.
-- [ ] _(Pending: Telegram not set up)_ Lead arrives in Telegram.
-- [ ] _(Pending: no booking URL yet)_ Booking link opens the calendar. Today it goes to the contact section.
+- [ ] Lead arrives in Telegram.
 - [ ] Through the main domain (`/diagnostico`): styles, fonts and the form work.

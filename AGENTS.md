@@ -37,10 +37,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Diagnóstico (`/diagnostico`)
 
 - Logic in `lib/diagnostico/` (PageSpeed, scoring, Resend, Telegram, Brevo, antispam), server actions in `app/actions/diagnostico.ts`, UI in `components/diagnostico/`, copy in `DIAGNOSTICO` (`lib/constants.ts`).
+- Leads go to the studio inbox (Resend), Brevo (list `BREVO_LIST_ID`) and Telegram (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, bot @colibriagencybot). The bot only sends; it cannot message a chat until someone writes to it first.
 - Tests: Vitest + Testing Library next to the code (`*.test.ts(x)`); run `pnpm test`. See `TESTING.md`.
 - **Pending (not set up yet):**
-  - Booking link: `NEXT_PUBLIC_BOOKING_URL` (Cal.com / Calendly). Today only the report email has a "Reservar 20 minutos" button (it goes to `/#contacto`); the call block was removed from the results page.
-  - Telegram lead alerts: `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`. Until then leads arrive by email and in Brevo only.
+  - Booking a call (Cal.com / Calendly): on hold. The results page and the report email have no call offer.
 
 ## Scope
 

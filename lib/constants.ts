@@ -210,10 +210,6 @@ export const CONTACTO = {
   },
 } as const;
 
-/** Where "Reservar 20 minutos" points (Cal.com / Calendly). Falls back to the contact section. */
-export const BOOKING_URL =
-  process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "/#contacto";
-
 export const DIAGNOSTICO = {
   meta: {
     title: "Diagnóstico web gratuito para tu negocio",

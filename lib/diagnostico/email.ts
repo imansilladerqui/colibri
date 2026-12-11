@@ -2,13 +2,9 @@ import "server-only";
 
 import { Resend } from "resend";
 
-import { BOOKING_URL, SITE } from "@/lib/constants";
+import { SITE } from "@/lib/constants";
 import { displayHost } from "@/lib/diagnostico/url";
 import type { Issue, Rating, Report } from "@/lib/diagnostico/types";
-
-/** Emails need absolute links; BOOKING_URL may be relative ("/#contacto"). */
-const bookingUrl = () =>
-  BOOKING_URL.startsWith("http") ? BOOKING_URL : `${SITE.url}${BOOKING_URL}`;
 
 type SendResult =
   | { ok: true }
@@ -92,11 +88,6 @@ const leadHtml = (report: Report, name?: string) => {
     <table style="width:100%;border-collapse:collapse;margin:16px 0 24px;border-top:1px solid #e5dfd2;border-bottom:1px solid #e5dfd2">${areas}</table>
     <h2 style="font-family:Georgia,serif;font-size:20px;margin:0 0 12px">Qué está frenando tu web</h2>
     <ol style="padding-left:20px;margin:0 0 24px">${issues}</ol>
-    <div style="background:#fffdf9;border:1px solid #e5dfd2;border-radius:16px;padding:20px;margin:0 0 24px">
-      <p style="margin:0 0 12px;font-weight:600">¿Quieres saber cuáles arreglar primero y cuánto te costaría?</p>
-      <p style="margin:0 0 16px;color:#4a5f5e">En 20 minutos repasamos tu informe contigo y te decimos por dónde empezar. Sin compromiso.</p>
-      <a href="${escapeHtml(bookingUrl())}" style="display:inline-block;background:#e67e66;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600">Reservar 20 minutos</a>
-    </div>
     <p style="color:#4a5f5e;font-size:13px">Este diagnóstico es automático y detecta solo una parte de los problemas, sobre todo en accesibilidad. Una auditoría manual completa la evaluación.</p>
     <p style="color:#4a5f5e;font-size:13px">${escapeHtml(SITE.name)} · ${escapeHtml(SITE.location)} · <a href="${SITE.url}" style="color:#1a4d4e">${SITE.url.replace(/^https?:\/\//, "")}</a></p>
   </div></body></html>`;
