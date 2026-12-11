@@ -19,6 +19,8 @@ import {
 export const SITE = {
   name: "Estudio Colibrí",
   shortName: "Colibrí",
+  /** Canonical URL: metadata, sitemap, robots and absolute links in emails. */
+  url: "https://www.estudiocolibri.es",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es",
   phone: "+34 600 000 000",
   location: "Barcelona, España",

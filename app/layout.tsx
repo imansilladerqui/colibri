@@ -7,7 +7,6 @@ import { LenisProvider } from "@/components/providers/lenis-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HERO, SITE } from "@/lib/constants";
-import { getSiteUrl } from "@/lib/site";
 
 // Self-hosted (Fontsource) so builds never depend on fetching Google Fonts.
 const dmSans = localFont({
@@ -24,10 +23,8 @@ const lora = localFont({
   display: "swap",
 });
 
-const siteUrl = getSiteUrl();
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} — Estudio de productos digitales`,
     template: `%s | ${SITE.name}`,
@@ -42,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: SITE.name,
-    url: siteUrl,
+    url: SITE.url,
   },
   twitter: {
     card: "summary_large_image",
