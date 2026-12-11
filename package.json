@@ -12,6 +12,9 @@
     "format:check": "prettier --check ."
   },
   "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "npm": "Usa pnpm (pnpm install)"
+  },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.5.2",
     "@next/third-parties": "^16.2.6",
