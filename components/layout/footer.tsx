@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { NAV, SITE } from "@/lib/constants";
 import { trackLogoClick } from "@/lib/analytics/gtm";
 import { scrollToSection } from "@/lib/scroll";
@@ -45,9 +46,17 @@ export const Footer = () => {
           ))}
         </nav>
 
-        <p className="text-muted text-xs">
-          © {year} {SITE.name}
-        </p>
+        <div className="text-muted flex items-center gap-4 text-xs">
+          <Link
+            href="/cookies"
+            className="hover:text-foreground transition-colors"
+          >
+            Cookies
+          </Link>
+          <p>
+            © {year} {SITE.name}
+          </p>
+        </div>
       </div>
     </footer>
   );

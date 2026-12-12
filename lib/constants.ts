@@ -22,7 +22,6 @@ export const SITE = {
   /** Canonical URL: metadata, sitemap, robots and absolute links in emails. */
   url: "https://www.estudiocolibri.es",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es",
-  phone: "+34 600 000 000",
   location: "Barcelona, España",
   /** Public profiles (LinkedIn, GitHub, Instagram…): tell Google which "Colibrí" this is. */
   sameAs: [] as readonly string[],
@@ -60,7 +59,11 @@ export const ESTUDIO = {
   summary:
     "Estudio Colibrí es un estudio de productos digitales en Barcelona. Te acompañamos desde la idea hasta el lanzamiento para crear un producto digital que impulse tu negocio.",
   stats: [
-    { id: "projects", value: "20+", label: "Proyectos entregados" },
+    {
+      id: "experience",
+      value: "10 años",
+      label: "Construyendo productos web y móviles",
+    },
     { id: "location", value: "Barcelona", label: "Ubicación" },
     { id: "delivery", value: "End-to-end", label: "De la idea al lanzamiento" },
   ],
