@@ -27,6 +27,8 @@ export default defineConfig({
       include: [
         "lib/diagnostico/**",
         "lib/seo/**",
+        "lib/analytics/consent.ts",
+        "components/analytics/cookie-consent.tsx",
         "app/actions/diagnostico.ts",
         "components/diagnostico/**",
       ],

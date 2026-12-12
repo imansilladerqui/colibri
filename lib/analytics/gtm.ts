@@ -1,4 +1,5 @@
 import { sendGTMEvent } from "@next/third-parties/google";
+import { hasAnalyticsConsent } from "./consent";
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() ?? "";
 
@@ -92,7 +93,7 @@ export type GtmEventPayload = {
 };
 
 export const pushGtmEvent = (payload: GtmEventPayload) => {
-  if (!isGtmEnabled()) return;
+  if (!isGtmEnabled() || !hasAnalyticsConsent()) return;
   sendGTMEvent(payload);
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { GoogleTagManagerRoot } from "@/components/analytics/google-tag-manager-root";
+import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { GtmTracker } from "@/components/analytics/gtm-tracker";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { Header } from "@/components/layout/header";
@@ -68,13 +68,13 @@ const RootLayout = ({
             __html: serializeJsonLd(buildSiteJsonLd()),
           }}
         />
-        <GoogleTagManagerRoot />
         <GtmTracker />
         <LenisProvider>
           <Header />
           <main>{children}</main>
           <Footer />
         </LenisProvider>
+        <CookieConsent />
       </body>
     </html>
   );

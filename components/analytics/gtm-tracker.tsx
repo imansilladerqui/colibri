@@ -11,15 +11,17 @@ import {
   TRACKED_SECTION_IDS,
   whenGtmReady,
 } from "@/lib/analytics/gtm";
+import { useConsent } from "./use-consent";
 
 const SCROLL_THRESHOLDS = [25, 50, 75, 90] as const;
 
 export const GtmTracker = () => {
   const seenSections = useRef(new Set<string>());
   const seenDepths = useRef(new Set<number>());
+  const consent = useConsent();
 
   useEffect(() => {
-    if (!isGtmEnabled()) return;
+    if (!isGtmEnabled() || consent !== "granted") return;
 
     let cancelled = false;
     let sectionObserver: IntersectionObserver | null = null;
@@ -120,7 +122,7 @@ export const GtmTracker = () => {
       document.removeEventListener("click", onDocumentClick);
       sectionObserver?.disconnect();
     };
-  }, []);
+  }, [consent]);
 
   return null;
 };
