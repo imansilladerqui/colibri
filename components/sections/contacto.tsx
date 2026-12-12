@@ -15,6 +15,7 @@ import {
 import { CONTACTO, SITE } from "@/lib/constants";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TurnstileField } from "@/components/ui/turnstile-field";
+import { InstagramIcon } from "@/components/ui/instagram-icon";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -136,6 +137,31 @@ export const Contacto = () => {
                     }
                   >
                     {SITE.email}
+                  </a>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="border-border bg-background/80 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+                  <InstagramIcon className="text-teal" />
+                </div>
+                <div>
+                  <p className="text-muted text-sm">
+                    O escríbenos por Instagram
+                  </p>
+                  <a
+                    href={SITE.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground hover:text-accent font-medium transition-colors"
+                    onClick={() =>
+                      trackOutboundClick({
+                        linkUrl: SITE.instagram.url,
+                        linkText: SITE.instagram.handle,
+                        location: "contact",
+                      })
+                    }
+                  >
+                    {SITE.instagram.handle}
                   </a>
                 </div>
               </div>

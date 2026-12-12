@@ -16,6 +16,11 @@ import {
   Wallet,
 } from "lucide-react";
 
+const INSTAGRAM = {
+  handle: "@estudio.colibri",
+  url: "https://www.instagram.com/estudio.colibri/",
+} as const;
+
 export const SITE = {
   name: "Estudio Colibrí",
   shortName: "Colibrí",
@@ -24,7 +29,8 @@ export const SITE = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es",
   location: "Barcelona, España",
   /** Public profiles (LinkedIn, GitHub, Instagram…): tell Google which "Colibrí" this is. */
-  sameAs: [] as readonly string[],
+  instagram: INSTAGRAM,
+  sameAs: [INSTAGRAM.url] as readonly string[],
 } as const;
 
 /** Search snippets: what Google shows. Keep titles ≤ 60 characters and descriptions ≤ 155. */

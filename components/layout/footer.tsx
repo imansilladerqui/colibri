@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { NAV, SITE } from "@/lib/constants";
-import { trackLogoClick } from "@/lib/analytics/gtm";
+import { trackLogoClick, trackOutboundClick } from "@/lib/analytics/gtm";
 import { scrollToSection } from "@/lib/scroll";
 import { NavLink } from "@/components/ui/nav-link";
 import { Logo } from "@/components/ui/logo";
+import { InstagramIcon } from "@/components/ui/instagram-icon";
 
 export const Footer = () => {
   const year = new Date().getFullYear();
@@ -47,6 +48,22 @@ export const Footer = () => {
         </nav>
 
         <div className="text-muted flex items-center gap-4 text-xs">
+          <a
+            href={SITE.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram de ${SITE.name} (${SITE.instagram.handle})`}
+            className="hover:text-foreground transition-colors"
+            onClick={() =>
+              trackOutboundClick({
+                linkUrl: SITE.instagram.url,
+                linkText: SITE.instagram.handle,
+                location: "footer",
+              })
+            }
+          >
+            <InstagramIcon className="h-4 w-4" />
+          </a>
           <Link
             href="/cookies"
             className="hover:text-foreground transition-colors"
