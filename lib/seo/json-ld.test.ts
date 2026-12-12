@@ -24,8 +24,8 @@ describe("buildSiteJsonLd", () => {
     expect(website.publisher).toEqual({ "@id": org["@id"] });
   });
 
-  it("includes sameAs only when there are profiles", () => {
-    expect("sameAs" in org).toBe(SITE.sameAs.length > 0);
+  it("links the public profiles, including Instagram", () => {
+    expect(org.sameAs).toContain("https://www.instagram.com/estudio.colibri/");
   });
 });
 
