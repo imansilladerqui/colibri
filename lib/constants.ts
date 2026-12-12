@@ -28,6 +28,15 @@ export const SITE = {
   sameAs: [] as readonly string[],
 } as const;
 
+/** Search snippets: what Google shows. Keep titles ≤ 60 characters and descriptions ≤ 155. */
+export const SEO = {
+  home: {
+    title: `${SITE.name} — Desarrollo web y apps en Barcelona`,
+    description:
+      "Estudio de productos digitales en Barcelona: diseño UX, desarrollo web, apps iOS y Android y plataformas a medida, de la idea al lanzamiento.",
+  },
+} as const;
+
 export const NAV: readonly { id: string; label: string; href?: string }[] = [
   { id: "estudio", label: "Estudio" },
   { id: "proyectos", label: "Proyectos" },
@@ -214,7 +223,7 @@ export const CONTACTO = {
 
 export const DIAGNOSTICO = {
   meta: {
-    title: "Diagnóstico web gratuito para tu negocio",
+    title: "Análisis web gratis: velocidad y SEO",
     description:
       "Descubre en 30 segundos si la web de tu negocio está perdiendo clientes por velocidad, accesibilidad o SEO técnico. Gratis y sin registro.",
   },

@@ -1,4 +1,4 @@
-import { HERO, SERVICIOS, SITE } from "@/lib/constants";
+import { DIAGNOSTICO, HERO, SERVICIOS, SITE } from "@/lib/constants";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
@@ -35,6 +35,21 @@ export const buildSiteJsonLd = () => ({
       publisher: { "@id": ORG_ID },
     },
   ] as const,
+});
+
+/** The free website check as a web app, offered by the studio. */
+export const buildDiagnosticoJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: DIAGNOSTICO.meta.title,
+  url: `${SITE.url}/diagnostico`,
+  description: DIAGNOSTICO.meta.description,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "es-ES",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  provider: { "@id": ORG_ID },
 });
 
 /** JSON for a <script type="application/ld+json">, with "<" escaped so it cannot close the tag. */

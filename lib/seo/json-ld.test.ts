@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { SITE } from "@/lib/constants";
-import { buildSiteJsonLd, serializeJsonLd } from "./json-ld";
+import {
+  buildDiagnosticoJsonLd,
+  buildSiteJsonLd,
+  serializeJsonLd,
+} from "./json-ld";
 
 describe("buildSiteJsonLd", () => {
   const [org, website] = buildSiteJsonLd()["@graph"];
@@ -22,6 +26,17 @@ describe("buildSiteJsonLd", () => {
 
   it("includes sameAs only when there are profiles", () => {
     expect("sameAs" in org).toBe(SITE.sameAs.length > 0);
+  });
+});
+
+describe("buildDiagnosticoJsonLd", () => {
+  it("describes a free web app provided by the studio", () => {
+    const app = buildDiagnosticoJsonLd();
+    const [org] = buildSiteJsonLd()["@graph"];
+    expect(app["@type"]).toBe("WebApplication");
+    expect(app.url).toBe(`${SITE.url}/diagnostico`);
+    expect(app.offers.price).toBe("0");
+    expect(app.provider).toEqual({ "@id": org["@id"] });
   });
 });
 
