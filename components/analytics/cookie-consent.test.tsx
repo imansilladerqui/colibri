@@ -27,16 +27,17 @@ afterEach(() => {
 });
 
 const banner = () =>
-  screen.queryByRole("dialog", { name: /medir las visitas/i });
+  screen.queryByRole("dialog", { name: /preferencias de cookies/i });
 
 describe("CookieConsent", () => {
   it("asks first and does not load GTM before a choice", () => {
     render(<CookieConsent />);
     expect(banner()).toBeInTheDocument();
     expect(screen.queryByTestId("gtm")).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /política de cookies/i }),
-    ).toHaveAttribute("href", "/cookies");
+    expect(screen.getByRole("link", { name: /más info/i })).toHaveAttribute(
+      "href",
+      "/cookies",
+    );
   });
 
   it("loads GTM after accepting", async () => {

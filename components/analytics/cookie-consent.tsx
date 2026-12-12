@@ -37,32 +37,33 @@ export const CookieConsent = () => {
         <section
           role="dialog"
           aria-modal="false"
-          aria-labelledby="cookie-consent-title"
-          className="border-border bg-card fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-2xl border p-5 shadow-xl md:p-6"
+          aria-label="Preferencias de cookies"
+          className="border-border bg-card/95 fixed right-4 bottom-4 left-4 z-50 rounded-xl border p-3 text-xs shadow-lg backdrop-blur sm:left-auto sm:max-w-xs"
         >
-          <h2
-            id="cookie-consent-title"
-            className="font-display text-foreground text-lg font-semibold"
-          >
-            ¿Nos dejas medir las visitas?
-          </h2>
-          <p className="text-muted mt-2 text-sm">
-            Usamos cookies de analítica de Google para saber qué partes de la
-            web se usan y mejorarla. Solo se activan si aceptas, y puedes
-            cambiar de opinión cuando quieras. Más información en la{" "}
+          <p className="text-muted">
+            Usamos cookies de analítica para mejorar la web.{" "}
             <Link
               href="/cookies"
               className="text-foreground underline underline-offset-2"
             >
-              política de cookies
+              Más info
             </Link>
-            .
           </p>
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-end">
-            <Button variant="secondary" onClick={() => choose("denied")}>
+          <div className="mt-2 flex justify-end gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-3"
+              onClick={() => choose("denied")}
+            >
               Rechazar
             </Button>
-            <Button variant="secondary" onClick={() => choose("granted")}>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="h-7 px-3"
+              onClick={() => choose("granted")}
+            >
               Aceptar
             </Button>
           </div>
