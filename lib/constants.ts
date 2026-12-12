@@ -24,6 +24,8 @@ export const SITE = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es",
   phone: "+34 600 000 000",
   location: "Barcelona, España",
+  /** Public profiles (LinkedIn, GitHub, Instagram…): tell Google which "Colibrí" this is. */
+  sameAs: [] as readonly string[],
 } as const;
 
 export const NAV: readonly { id: string; label: string; href?: string }[] = [

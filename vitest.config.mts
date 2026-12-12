@@ -26,6 +26,7 @@ export default defineConfig({
       provider: "v8",
       include: [
         "lib/diagnostico/**",
+        "lib/seo/**",
         "app/actions/diagnostico.ts",
         "components/diagnostico/**",
       ],

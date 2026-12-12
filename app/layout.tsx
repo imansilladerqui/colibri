@@ -7,6 +7,7 @@ import { LenisProvider } from "@/components/providers/lenis-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HERO, SITE } from "@/lib/constants";
+import { buildSiteJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 
 // Self-hosted (Fontsource) so builds never depend on fetching Google Fonts.
 const dmSans = localFont({
@@ -61,6 +62,12 @@ const RootLayout = ({
   return (
     <html lang="es" className={`${dmSans.variable} ${lora.variable}`}>
       <body className="noise-overlay font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(buildSiteJsonLd()),
+          }}
+        />
         <GoogleTagManagerRoot />
         <GtmTracker />
         <LenisProvider>
