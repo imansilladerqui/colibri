@@ -6,7 +6,7 @@ import { GtmTracker } from "@/components/analytics/gtm-tracker";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { HERO, SITE } from "@/lib/constants";
+import { SEO, SITE } from "@/lib/constants";
 import { buildSiteJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 
 // Self-hosted (Fontsource) so builds never depend on fetching Google Fonts.
@@ -27,16 +27,16 @@ const lora = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Estudio de productos digitales`,
+    default: SEO.home.title,
     template: `%s | ${SITE.name}`,
   },
-  description: HERO.tagline,
+  description: SEO.home.description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: SITE.name,
-    description: HERO.tagline,
+    title: SEO.home.title,
+    description: SEO.home.description,
     type: "website",
     locale: "es_ES",
     siteName: SITE.name,
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE.name,
-    description: HERO.tagline,
+    title: SEO.home.title,
+    description: SEO.home.description,
   },
   robots: { index: true, follow: true },
   icons: {
