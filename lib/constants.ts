@@ -59,6 +59,43 @@ export const HERO = {
   ctaContact: "Iniciar proyecto",
 } as const;
 
+/**
+ * Hero greetings of each season, not tied to a day: every visit or reload shows
+ * another one at random.
+ */
+export const FESTIVO = {
+  navidad: [
+    { badge: "Feliz Nochebuena", text: "Que esta noche sea para los tuyos" },
+    { badge: "Nochebuena", text: "Cierra el portátil: hoy toca cenar" },
+    { badge: "Noche de paz", text: "Un abrazo de todo el estudio" },
+  ],
+  "ano-nuevo": [
+    { badge: "Nochevieja", text: "Que el año acabe por todo lo alto" },
+    { badge: "Ten las uvas a mano", text: "Doce campanadas, doce deseos" },
+    { badge: "Última noche del año", text: "Brindamos por lo que viene" },
+  ],
+  reyes: [
+    { badge: "Noche de Reyes", text: "Deja los zapatos preparados" },
+    { badge: "Esta noche vienen", text: "Agua para los camellos" },
+    { badge: "Noche mágica", text: "A dormir pronto, que llegan los Reyes" },
+  ],
+} as const;
+
+/** Live countdown on 31 Dec and the 12 campanadas at midnight. */
+export const NOCHEVIEJA = {
+  countdown: "Faltan",
+  countdownSuffix: "para las campanadas",
+  bells: "Las campanadas",
+  /** One grape per bell. */
+  grape: (n: number) => `Uva ${n} de 12`,
+} as const;
+
+/** Toggle that stops the holiday animations. */
+export const DECORACION = {
+  pause: "Pausar animaciones",
+  play: "Reanudar animaciones",
+} as const;
+
 export const ESTUDIO = {
   label: "01 — Estudio",
   heading: "Productos, no solo interfaces",

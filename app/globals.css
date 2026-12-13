@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./seasonal.css";
 
 :root {
   --background: #f9f5eb;
@@ -21,6 +22,10 @@
   --good: #3f6b3c;
   --warn: #8a6214;
   --bad: #b24a33;
+  /* Headline gradient; the holidays recolour it (seasonal.css). */
+  --gradient-from: #1a4d4e;
+  --gradient-via: #e67e66;
+  --gradient-to: #8ba888;
 }
 
 @theme inline {
@@ -96,7 +101,12 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #1a4d4e 0%, #e67e66 42%, #8ba888 100%);
+  background: linear-gradient(
+    135deg,
+    var(--gradient-from) 0%,
+    var(--gradient-via) 42%,
+    var(--gradient-to) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

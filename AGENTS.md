@@ -25,6 +25,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Brand tokens are CSS variables in `app/globals.css` (`--accent` coral, `--foreground` teal, cream background). Use semantic Tailwind classes (`text-muted`, `bg-surface`, `gradient-border`, `glass`) — avoid hard-coded hex in components.
 - Logo is **`HummingbirdIcon`** / `Logo` (`components/ui/`), inline SVG — not `<img>` and not CSS `background-image`. Favicon: `public/hummingbird.svg`.
 
+## Holiday themes (Navidad, Año Nuevo, Reyes)
+
+- Behind `SEASONAL_FLAG` (`lib/feature-flags.ts`), evaluated with the browser's date and time. Date logic in `lib/seasonal.ts`, UI in `components/seasonal/`, styles in `app/seasonal.css`, greetings in `FESTIVO` (`lib/constants.ts`, one picked at random per visit).
+- Visitors only get their own clock: no URL or storage overrides. To preview in `pnpm dev`, use `SEASONAL_FLAG.test` (ignored in production).
+
 ## Analytics (GTM)
 
 - GTM is optional via `NEXT_PUBLIC_GTM_ID`. All tracking goes through `lib/analytics/gtm.ts` (`trackCtaClick`, `trackNavigationClick`, `trackContactForm*`, etc.).
