@@ -8,6 +8,8 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SEO, SITE } from "@/lib/constants";
 import { buildSiteJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
+import { buildSeasonScript } from "@/lib/seasonal";
+import { SeasonClockSync } from "@/components/seasonal/season-clock-sync";
 
 // Self-hosted (Fontsource) so builds never depend on fetching Google Fonts.
 const dmSans = localFont({
@@ -54,13 +56,25 @@ export const metadata: Metadata = {
   },
 };
 
+const seasonScript = buildSeasonScript();
+
 const RootLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) => {
   return (
-    <html lang="es" className={`${dmSans.variable} ${lora.variable}`}>
+    // suppressHydrationWarning: the season script sets data-season on <html> before hydration.
+    <html
+      lang="es"
+      className={`${dmSans.variable} ${lora.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {seasonScript && (
+          <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+        )}
+      </head>
       <body className="noise-overlay font-sans antialiased">
         <script
           type="application/ld+json"
@@ -69,6 +83,7 @@ const RootLayout = ({
           }}
         />
         <GtmTracker />
+        <SeasonClockSync />
         <LenisProvider>
           <Header />
           <main>{children}</main>

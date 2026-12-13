@@ -5,7 +5,12 @@ import { ArrowDown, Mail } from "lucide-react";
 import { HERO } from "@/lib/constants";
 import { trackCtaClick } from "@/lib/analytics/gtm";
 import { scrollToSection } from "@/lib/scroll";
-import { Logo } from "@/components/ui/logo";
+import { SeasonGate } from "@/components/seasonal/season-gate";
+import { MotionToggle } from "@/components/seasonal/motion-toggle";
+import { SeasonalHalo } from "@/components/seasonal/seasonal-halo";
+import { SeasonalLogo } from "@/components/seasonal/seasonal-logo";
+import { SeasonalScenery } from "@/components/seasonal/seasonal-scenery";
+import { SeasonalGreeting } from "@/components/seasonal/seasonal-greeting";
 
 export const Hero = () => {
   const reduced = useReducedMotion();
@@ -22,21 +27,27 @@ export const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen overflow-hidden pt-24"
+      className="season-hero relative min-h-screen overflow-hidden pt-24"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="mesh-blob bg-accent/20 top-1/4 left-1/4 h-96 w-96" />
         <div className="mesh-blob bg-accent-secondary/20 top-1/3 right-1/4 h-80 w-80" />
         <div className="mesh-blob bg-highlight/15 bottom-1/4 left-1/2 h-72 w-72 -translate-x-1/2" />
+        <SeasonalScenery />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] max-w-6xl flex-col items-center justify-center px-6 py-20 text-center">
-        <motion.div {...fadeUp(0)} className="mb-8">
-          <Logo className="h-32 md:h-44 lg:h-52" />
+      <div className="season-hero-content relative z-10 mx-auto flex min-h-[calc(100vh-6rem)] max-w-6xl flex-col items-center justify-center px-6 py-20 text-center">
+        <motion.div {...fadeUp(0)} className="hero-logo mb-8">
+          <span className="relative flex justify-center">
+            <SeasonalHalo />
+            <SeasonalLogo className="h-32 md:h-44 lg:h-52" />
+          </span>
         </motion.div>
 
+        <SeasonalGreeting className="mb-6" />
+
         <motion.p
-          className="text-sage mb-4 font-mono text-xs tracking-[0.25em] uppercase"
+          className="season-eyebrow text-sage mb-4 font-mono text-xs tracking-[0.25em] uppercase"
           {...fadeUp(0.1)}
         >
           {HERO.eyebrow}
@@ -58,7 +69,7 @@ export const Hero = () => {
         </motion.p>
 
         <motion.div
-          className="mt-10 flex flex-wrap justify-center gap-4"
+          className="season-hero-actions mt-10 flex flex-wrap justify-center gap-4"
           {...fadeUp(0.35)}
         >
           <button
@@ -93,6 +104,9 @@ export const Hero = () => {
           </button>
         </motion.div>
       </div>
+      <SeasonGate>
+        <MotionToggle />
+      </SeasonGate>
     </section>
   );
 };

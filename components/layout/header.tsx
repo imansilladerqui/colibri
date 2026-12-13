@@ -9,7 +9,7 @@ import {
   trackMenuToggle,
 } from "@/lib/analytics/gtm";
 import { scrollToSection } from "@/lib/scroll";
-import { Logo } from "@/components/ui/logo";
+import { SeasonalLogo } from "@/components/seasonal/seasonal-logo";
 import { NavLink } from "@/components/ui/nav-link";
 import { Button } from "@/components/ui/button";
 
@@ -17,7 +17,7 @@ export const Header = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="glass fixed inset-x-0 top-0 z-50">
+    <header className="site-header glass fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <button
           type="button"
@@ -28,7 +28,7 @@ export const Header = () => {
           className="inline-flex shrink-0"
           aria-label="Ir al inicio"
         >
-          <Logo className="h-12 md:h-14" />
+          <SeasonalLogo className="h-12 md:h-14" />
         </button>
 
         <nav
