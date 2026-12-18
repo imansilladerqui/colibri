@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
@@ -90,6 +91,7 @@ const RootLayout = ({
           <Footer />
         </LenisProvider>
         <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );
