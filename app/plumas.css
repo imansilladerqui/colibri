@@ -628,8 +628,7 @@
   animation: plumas-marquee 38s linear infinite;
 }
 
-.plumas-exp:hover .plumas-exp-track,
-html[data-still] .plumas-exp-track {
+.plumas-exp:hover .plumas-exp-track {
   animation-play-state: paused;
 }
 
@@ -676,7 +675,7 @@ html[data-still] .plumas-exp-track {
   }
 }
 
-/* ── Chrome: greeting, chapter dots, holiday toggle ───────────────────── */
+/* ── Chrome: scroll hint, chapter numbers, contact icons ──────────────── */
 
 .plumas-scroll-hint {
   position: absolute;
@@ -749,10 +748,12 @@ html[data-still] .plumas-exp-track {
   color: var(--plumas-accent);
 }
 
-.plumas-stage .season-toggle {
+/* Mail and Instagram in the bottom-left corner (the page has no footer) */
+.plumas-icons {
+  position: absolute;
   left: 1.5rem;
-  right: auto;
   bottom: 1.2rem;
+  z-index: 20;
 }
 
 @media (max-width: 759px) {
