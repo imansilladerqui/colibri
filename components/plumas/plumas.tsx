@@ -17,9 +17,7 @@ import { scrollToSection, setSectionNavigator } from "@/lib/scroll";
 import { cn, pad } from "@/lib/utils";
 import { getLenis } from "@/components/providers/lenis-provider";
 import { useSeasonMotion } from "@/components/seasonal/season-motion";
-import { SeasonGate } from "@/components/seasonal/season-gate";
 import { SeasonDecor } from "@/components/seasonal/season-decor";
-import { MotionToggle } from "@/components/seasonal/motion-toggle";
 import { SectorReel } from "@/components/plumas/sector-reel";
 import { ServicePath } from "@/components/plumas/service-path";
 import { ContactSentence } from "@/components/plumas/contact-sentence";
@@ -278,13 +276,8 @@ export const Plumas = () => {
           if (busy) return;
           const next = gsap.utils.clamp(0, LAST, nearest()) + dir;
           if (next < 0) return;
-          if (next > LAST) {
-            // Past the last chapter: on to the footer.
-            const max =
-              document.documentElement.scrollHeight - window.innerHeight;
-            scrollTo(Math.min(max, trigger.end + window.innerHeight), 0.9);
-            return;
-          }
+          // Contacto is the end of the page: nothing past it.
+          if (next > LAST) return;
           go(next);
         };
 
@@ -308,8 +301,6 @@ export const Plumas = () => {
           if (now) {
             getLenis()?.stop();
             observer.enable();
-            // Coming back up from the footer: settle on the last chapter.
-            if (!busy && window.scrollY > at(LAST) + 2) go(LAST);
           } else {
             observer.disable();
             getLenis()?.start();
@@ -530,9 +521,8 @@ export const Plumas = () => {
           ))}
         </nav>
 
-        <SeasonGate>
-          <MotionToggle />
-        </SeasonGate>
+        {/* The page has no footer: the contact links stay at hand here. */}
+        <ContactIcons location="footer" small className="plumas-icons" />
       </div>
     </div>
   );

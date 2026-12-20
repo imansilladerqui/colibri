@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "./seasonal.css";
-/* Home page stage and its chapters (components/plumas) */
+/* Home page stage and its chapters (components/plumas/) */
 @import "./plumas.css";
 /* The free website check page (app/diagnostico) */
 @import "./diagnostico.css";

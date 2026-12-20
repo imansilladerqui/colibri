@@ -42,11 +42,6 @@ export const HERO = {
 } as const;
 
 /** Toggle that stops the holiday animations. */
-export const DECORACION = {
-  pause: "Pausar animaciones",
-  play: "Reanudar animaciones",
-} as const;
-
 export const ESTUDIO = {
   label: "01 — Estudio",
   heading: "Pensamos, diseñamos, construimos",
