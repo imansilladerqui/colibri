@@ -134,8 +134,9 @@ export const Plumas = () => {
     const mm = gsap.matchMedia();
     mm.add(
       {
-        mobile: "(max-width: 759px)",
-        desktop: "(min-width: 760px)",
+        // Phones and tablets: the bird above the text (side by side they overlap)
+        mobile: "(max-width: 1023px)",
+        desktop: "(min-width: 1024px)",
         reduce: "(prefers-reduced-motion: reduce)",
       },
       (ctx) => {
@@ -189,7 +190,7 @@ export const Plumas = () => {
           poses.forEach((pose, k) =>
             tl.to(
               pose,
-              featherPose(c, k, FEATHERS.length),
+              featherPose(c, k, FEATHERS.length, mobile),
               c - 1 + rnd(k, 7) * 0.15,
             ),
           );

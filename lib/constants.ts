@@ -163,7 +163,7 @@ export const SERVICIOS = {
 
 const CONTACT_LEAD = "Cuéntanos qué quieres construir.";
 const CONTACT_REST =
-  "Te responde quien lo va a construir: 10 años haciendo producto en empresas como Warner Bros., Socios.com o Leboncoin.";
+  "10 años haciendo producto en empresas como Warner Bros., Socios.com o Leboncoin.";
 
 export const CONTACTO = {
   label: "04 — Contacto",
