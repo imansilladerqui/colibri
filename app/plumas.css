@@ -756,8 +756,26 @@
   z-index: 20;
 }
 
-@media (max-width: 759px) {
-  /* The bird gets its own band under the header; the text sits below it */
+/* Small laptops: Servicios sits right of the bird, so its text is narrower */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .plumas-ov-3 {
+    width: 44vw;
+  }
+}
+
+/* Narrow screens: the bird and the text share the stage, so a soft cream
+   halo keeps every letter readable when a feather drifts behind it. */
+@media (max-width: 1099px) {
+  .plumas-ov {
+    text-shadow:
+      0 0 6px var(--background),
+      0 0 14px var(--background),
+      0 0 24px var(--background);
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Phones and tablets: the bird gets its own band under the header; the text sits below it */
   .plumas-art {
     inset: 4rem 0 auto;
     height: 38svh;

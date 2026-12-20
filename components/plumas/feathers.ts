@@ -66,7 +66,14 @@ export const groupPose = (chapter: number, mobile: boolean): GroupPose => {
       r: 0,
       k: 0,
     },
-    { x: mobile ? 0 : 160, y: mobile ? 0 : -30, s: 1, r: 0, k: 0 },
+    // Phones: Estudio has the most text, so the burst rises and shrinks.
+    {
+      x: mobile ? 0 : 160,
+      y: mobile ? -90 : -30,
+      s: mobile ? 0.75 : 1,
+      r: 0,
+      k: 0,
+    },
     {
       x: mobile ? 0 : 330,
       y: mobile ? 0 : 0,
@@ -75,9 +82,10 @@ export const groupPose = (chapter: number, mobile: boolean): GroupPose => {
       k: 0,
     },
     {
-      x: mobile ? 0 : -330,
+      // Desktop: far enough left to clear the text even on 4:3 screens.
+      x: mobile ? 0 : -400,
       y: mobile ? 30 : 40,
-      s: mobile ? 0.7 : 0.72,
+      s: mobile ? 0.7 : 0.62,
       r: -28,
       k: 26,
     },
@@ -102,7 +110,18 @@ export const featherPose = (
   chapter: number,
   k: number,
   n: number,
+  mobile = false,
 ): FeatherPose => {
+  if (chapter === 1 && mobile) {
+    // Phones: a tighter burst that stays in the bird's band above the text.
+    const a = rnd(k, 1) * Math.PI * 2;
+    return {
+      x: Math.cos(a) * (120 + rnd(k, 2) * 220),
+      y: Math.sin(a) * (70 + rnd(k, 4) * 110),
+      r: (rnd(k, 5) - 0.5) * 160,
+      s: 0.9 + rnd(k, 6) * 0.5,
+    };
+  }
   if (chapter === 1) {
     const a = rnd(k, 1) * 3.6 - 1.8;
     return {
