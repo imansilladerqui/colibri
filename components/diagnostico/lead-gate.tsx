@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { Loader2, Lock } from "lucide-react";
+import { ArrowRight, Loader2, Lock } from "lucide-react";
 import { requestFullReport } from "@/app/actions/diagnostico";
 import {
   trackLeadError,
@@ -11,9 +11,6 @@ import {
 } from "@/lib/analytics/gtm";
 import { DIAGNOSTICO } from "@/lib/constants";
 import type { Issue, LeadError } from "@/lib/diagnostico/types";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { TurnstileField } from "@/components/ui/turnstile-field";
 
 const turnstileEnabled = Boolean(
@@ -92,27 +89,23 @@ export const LeadGate = ({
   };
 
   return (
-    <div className="gradient-border p-6 md:p-8">
-      <div className="mb-6 flex items-start gap-4">
-        <span className="bg-accent/10 text-accent flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
-          <Lock className="h-5 w-5" aria-hidden />
-        </span>
+    <div className="diag-gate">
+      <div className="diag-gate-head">
+        <Lock className="diag-gate-lock" aria-hidden />
         <div>
-          <h3 className="font-display text-foreground text-xl font-semibold md:text-2xl">
+          <h3 className="diag-gate-title">
             {hiddenIssues > 0
               ? DIAGNOSTICO.results.lockedTitle(hiddenIssues)
               : copy.title}
           </h3>
-          <p className="text-muted mt-1 text-sm md:text-base">
-            {copy.subtitle}
-          </p>
+          <p className="diag-sub">{copy.subtitle}</p>
         </div>
       </div>
 
-      <form onSubmit={submit} className="grid gap-4 md:grid-cols-2" noValidate>
-        <div className="grid gap-2">
-          <Label htmlFor="lead-email">{copy.emailLabel}</Label>
-          <Input
+      <form onSubmit={submit} className="diag-gate-form" noValidate>
+        <div className="diag-field">
+          <label htmlFor="lead-email">{copy.emailLabel}</label>
+          <input
             id="lead-email"
             type="email"
             autoComplete="email"
@@ -127,9 +120,9 @@ export const LeadGate = ({
             disabled={sending}
           />
         </div>
-        <div className="grid gap-2">
-          <Label htmlFor="lead-name">{copy.nameLabel}</Label>
-          <Input
+        <div className="diag-field">
+          <label htmlFor="lead-name">{copy.nameLabel}</label>
+          <input
             id="lead-name"
             autoComplete="given-name"
             placeholder={copy.namePlaceholder}
@@ -157,19 +150,19 @@ export const LeadGate = ({
           />
         </div>
 
-        <label className="text-muted flex items-start gap-3 text-sm md:col-span-2">
+        <label className="diag-consent">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="accent-accent mt-0.5 h-4 w-4 shrink-0"
+            className="accent-accent mt-1 h-4 w-4 shrink-0"
             disabled={sending}
           />
           <span>{copy.consent}</span>
         </label>
 
         {turnstileEnabled && (
-          <div className="md:col-span-2">
+          <div className="diag-wide">
             <TurnstileField
               onToken={setToken}
               onExpire={() => setToken(null)}
@@ -179,27 +172,20 @@ export const LeadGate = ({
         )}
 
         {error && (
-          <p role="alert" className="text-bad text-sm md:col-span-2">
+          <p role="alert" className="diag-error diag-wide">
             {copy.errors[error]}
           </p>
         )}
 
-        <div className="md:col-span-2">
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full md:w-auto"
-            disabled={sending}
-          >
+        <div className="diag-wide">
+          <button type="submit" className="diag-submit" disabled={sending}>
+            {sending ? copy.submitting : copy.submit}
             {sending ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                {copy.submitting}
-              </>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             ) : (
-              copy.submit
+              <ArrowRight className="h-4 w-4" aria-hidden />
             )}
-          </Button>
+          </button>
         </div>
       </form>
     </div>

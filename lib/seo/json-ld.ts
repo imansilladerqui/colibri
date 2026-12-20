@@ -1,7 +1,17 @@
-import { DIAGNOSTICO, HERO, SERVICIOS, SITE } from "@/lib/constants";
+import {
+  CONTACTO,
+  DIAGNOSTICO,
+  ESTUDIO,
+  HERO,
+  PROYECTOS,
+  SEO,
+  SERVICIOS,
+  SITE,
+} from "@/lib/constants";
 
 const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
+const HOME_ID = `${SITE.url}/#webpage`;
 
 /** Structured data for the studio: who it is, where, what it does and its profiles. */
 export const buildSiteJsonLd = () => ({
@@ -15,15 +25,40 @@ export const buildSiteJsonLd = () => ({
       url: SITE.url,
       logo: `${SITE.url}/hummingbird.png`,
       image: `${SITE.url}/opengraph-image`,
-      description: `${SITE.name} es un estudio de productos digitales en Barcelona. ${HERO.tagline}`,
+      description: `${ESTUDIO.summary} ${HERO.tagline}`,
+      slogan: `${HERO.headline} ${HERO.headlineAccent}`,
       email: SITE.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.email,
+        url: `${SITE.url}/#contacto`,
+        availableLanguage: ["es"],
+      },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Barcelona",
         addressCountry: "ES",
       },
       areaServed: { "@type": "Country", name: "España" },
-      knowsAbout: SERVICIOS.items.map((item) => item.title),
+      knowsAbout: [
+        ...SERVICIOS.items.map((item) => item.title),
+        ...PROYECTOS.items.map((item) => item.title),
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: SERVICIOS.heading,
+        itemListElement: SERVICIOS.items.map((item) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: item.title,
+            description: item.description,
+            provider: { "@id": ORG_ID },
+            areaServed: { "@type": "Country", name: "España" },
+          },
+        })),
+      },
       ...(SITE.sameAs.length > 0 && { sameAs: SITE.sameAs }),
     },
     {
@@ -33,6 +68,22 @@ export const buildSiteJsonLd = () => ({
       name: SITE.name,
       inLanguage: "es-ES",
       publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "WebPage",
+      "@id": HOME_ID,
+      url: SITE.url,
+      name: SEO.home.title,
+      description: SEO.home.description,
+      inLanguage: "es-ES",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+      primaryImageOfPage: `${SITE.url}/opengraph-image`,
+      potentialAction: {
+        "@type": "CommunicateAction",
+        name: CONTACTO.heading,
+        target: `${SITE.url}/#contacto`,
+      },
     },
   ] as const,
 });

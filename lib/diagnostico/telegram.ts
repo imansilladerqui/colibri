@@ -2,15 +2,13 @@ import "server-only";
 
 import { displayHost } from "@/lib/diagnostico/url";
 import type { Report } from "@/lib/diagnostico/types";
+import { escapeHtml } from "@/lib/utils";
 
 const RATING_EMOJI = {
   good: "🟢",
   "needs-improvement": "🟠",
   poor: "🔴",
 } as const;
-
-const escapeHtml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const leadMessage = (report: Report, email: string, name?: string) => {
   const host = escapeHtml(displayHost(report.finalUrl));

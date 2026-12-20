@@ -13,33 +13,24 @@ const resolve = (local: string) => resolveSeasonState(at(local), SEASONAL_FLAG);
 
 describe("resolveSeasonState", () => {
   it.each([
-    ["2026-12-07T23:59:59", null, null],
-    ["2026-12-08T00:00:00", "navidad", null],
-    ["2026-12-24T20:00:00", "navidad", null],
-    ["2026-12-31T12:00:00", "ano-nuevo", "nochevieja"],
-    ["2027-01-01T00:00:00", "ano-nuevo", "campanadas"],
-    ["2027-01-01T00:00:36", "ano-nuevo", null],
-    ["2027-01-02T23:59:59", "ano-nuevo", null],
-    ["2027-01-03T00:00:00", "reyes", null],
-    ["2027-01-06T23:59:59", "reyes", null],
-    ["2027-01-07T00:00:00", null, null],
-    ["2027-07-15T12:00:00", null, null],
-  ])("%s → %s / %s", (local, season, moment) => {
-    expect(resolve(local)).toMatchObject({ season, moment });
-  });
-
-  it("counts down to midnight and strikes one bell every 3 seconds", () => {
-    expect(resolve("2026-12-31T23:59:50").secondsToMidnight).toBe(10);
-    expect(resolve("2027-01-01T00:00:00").bell).toBe(1);
-    expect(resolve("2027-01-01T00:00:35").bell).toBe(12);
-    expect(resolve("2027-01-01T00:00:36").bell).toBe(0);
+    ["2026-12-07T23:59:59", null],
+    ["2026-12-08T00:00:00", "navidad"],
+    ["2026-12-24T20:00:00", "navidad"],
+    ["2026-12-31T12:00:00", "ano-nuevo"],
+    ["2027-01-01T00:00:00", "ano-nuevo"],
+    ["2027-01-02T23:59:59", "ano-nuevo"],
+    ["2027-01-03T00:00:00", "reyes"],
+    ["2027-01-06T23:59:59", "reyes"],
+    ["2027-01-07T00:00:00", null],
+    ["2027-07-15T12:00:00", null],
+  ])("%s → %s", (local, season) => {
+    expect(resolve(local)).toEqual({ season });
   });
 
   it("is off when the flag is disabled", () => {
     const off = { ...SEASONAL_FLAG, enabled: false };
-    expect(resolveSeasonState(at("2026-12-25T12:00:00"), off)).toMatchObject({
+    expect(resolveSeasonState(at("2026-12-25T12:00:00"), off)).toEqual({
       season: null,
-      moment: null,
     });
     expect(buildSeasonScript(off)).toBe("");
   });
@@ -88,14 +79,12 @@ describe("buildSeasonScript", () => {
   };
 
   afterEach(() => {
-    for (const name of ["data-season", "data-moment"])
-      html.removeAttribute(name);
+    html.removeAttribute("data-season");
     vi.useRealTimers();
   });
 
   it("writes the attributes from the browser's clock", () => {
     expect(run("2026-12-31T20:00:00")).toBe("ano-nuevo");
-    expect(html.getAttribute("data-moment")).toBe("nochevieja");
   });
 
   it("ignores anything written in the URL", () => {

@@ -24,10 +24,7 @@ const tick = (now: () => number) => {
   listeners.forEach((l) => l());
 };
 
-/**
- * One shared clock while anyone listens: keeps the <html> attributes, the
- * countdown and the campanadas current.
- */
+/** One shared clock while anyone listens: keeps the <html> attribute current. */
 const subscribe = (listener: Listener) => {
   listeners.add(listener);
   if (!timer && SEASONAL_FLAG.enabled) {
@@ -35,7 +32,7 @@ const subscribe = (listener: Listener) => {
     const start = (startedAt ??= Date.now());
     const now = () => (at === null ? Date.now() : at + (Date.now() - start));
     tick(now);
-    timer = setInterval(() => tick(now), 250);
+    timer = setInterval(() => tick(now), 30_000);
   }
   return () => {
     listeners.delete(listener);

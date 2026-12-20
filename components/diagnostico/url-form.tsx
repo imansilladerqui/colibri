@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { DIAGNOSTICO } from "@/lib/constants";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { TurnstileField } from "@/components/ui/turnstile-field";
 
 const turnstileEnabled = Boolean(
@@ -31,7 +29,7 @@ export const UrlForm = ({
 
   return (
     <form
-      className="mx-auto w-full max-w-xl"
+      className="diag-form"
       onSubmit={(e) => {
         e.preventDefault();
         if (!url.trim() || busy || waitingForCaptcha) return;
@@ -41,11 +39,11 @@ export const UrlForm = ({
       }}
       noValidate
     >
-      <label htmlFor="diagnostico-url" className="sr-only">
+      <label htmlFor="diagnostico-url" className="diag-label">
         {copy.inputLabel}
       </label>
-      <div className="glass-card flex flex-col gap-2 rounded-3xl p-2 sm:flex-row sm:rounded-full">
-        <Input
+      <div className="diag-form-row">
+        <input
           id="diagnostico-url"
           name="url"
           type="text"
@@ -59,40 +57,31 @@ export const UrlForm = ({
           disabled={busy}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "diagnostico-url-error" : undefined}
-          className="h-12 border-0 bg-transparent text-base shadow-none focus-visible:ring-0 sm:pl-5"
+          className="diag-input"
           required
         />
-        <Button
+        <button
           type="submit"
-          size="lg"
+          className="diag-submit"
           disabled={busy || !url.trim() || waitingForCaptcha}
         >
+          {busy ? copy.submitting : copy.submit}
           {busy ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-              {copy.submitting}
-            </>
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
           ) : (
-            <>
-              {copy.submit}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </>
+            <ArrowRight className="h-4 w-4" aria-hidden />
           )}
-        </Button>
+        </button>
       </div>
 
       {error && (
-        <p
-          id="diagnostico-url-error"
-          role="alert"
-          className="text-bad mt-3 text-center text-sm"
-        >
+        <p id="diagnostico-url-error" role="alert" className="diag-error">
           {error}
         </p>
       )}
 
       {turnstileEnabled && !busy && (
-        <div className="mx-auto mt-4 max-w-xs">
+        <div className="mt-5 max-w-xs">
           <TurnstileField
             onToken={setToken}
             onExpire={() => setToken(null)}
@@ -101,12 +90,9 @@ export const UrlForm = ({
         </div>
       )}
 
-      <ul className="text-muted mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs">
+      <ul className="diag-trust">
         {copy.trust.map((item) => (
-          <li key={item} className="flex items-center gap-1.5">
-            <Check className="text-good h-3.5 w-3.5" aria-hidden />
-            {item}
-          </li>
+          <li key={item}>{item}</li>
         ))}
       </ul>
     </form>

@@ -1,13 +1,11 @@
 "use server";
 
-import {
-  verifyTurnstileToken,
-  checkAntispam,
-} from "@/lib/diagnostico/antispam";
+import { checkAntispam } from "@/lib/diagnostico/antispam";
 import { saveLeadToBrevo } from "@/lib/diagnostico/brevo";
 import { sendLeadEmails } from "@/lib/diagnostico/email";
 import { notifyLeadOnTelegram } from "@/lib/diagnostico/telegram";
 import { analyzeUrl, PsiError } from "@/lib/diagnostico/psi";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 import { normalizeUrl } from "@/lib/diagnostico/url";
 import type {
   AnalyzeResult,

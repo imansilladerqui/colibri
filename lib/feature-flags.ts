@@ -16,8 +16,9 @@ export interface SeasonalFlag {
 }
 
 /**
- * Holiday themes. Outside the windows (or with `enabled: false`) the site is
- * the everyday one: no attributes, no decoration, no timers.
+ * Holiday decoration on the home's first and last chapters. Outside the
+ * windows (or with `enabled: false`) the site is the everyday one: no
+ * attributes, no decoration, no timers.
  */
 export const SEASONAL_FLAG: SeasonalFlag = {
   /** Kill switch: `false` turns the whole feature off. */
@@ -31,11 +32,10 @@ export const SEASONAL_FLAG: SeasonalFlag = {
    * 🧪 Developer trigger, ignored in production builds: `enabled: true` makes
    * `pnpm dev` believe it is `date` (the clock keeps running from there).
    *
-   *   "2026-12-13T12:00:00"  Navidad
-   *   "2026-12-31T23:59:50"  Nochevieja, 10 s para las campanadas
+   *   "2026-12-13T12:00:00"  Navidad (gorro)
    *   "2027-01-01T00:30:00"  Año Nuevo (fuegos artificiales)
-   *   "2027-01-04T12:00:00"  Reyes
+   *   "2027-01-04T12:00:00"  Reyes (estrella de Belén)
    *   "2027-07-15T12:00:00"  Sin fiesta
    */
-  test: { enabled: false, date: "2026-12-31T23:59:50" },
+  test: { enabled: false, date: "2027-01-01T00:30:00" },
 };

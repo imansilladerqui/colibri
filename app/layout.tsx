@@ -36,7 +36,13 @@ export const metadata: Metadata = {
   description: SEO.home.description,
   alternates: {
     canonical: "/",
+    // Plain summary for AI assistants (llmstxt.org).
+    types: { "text/markdown": "/llms.txt" },
   },
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "technology",
   openGraph: {
     title: SEO.home.title,
     description: SEO.home.description,
