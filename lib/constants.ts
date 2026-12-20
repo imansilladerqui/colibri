@@ -1,21 +1,3 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Building2,
-  Car,
-  Compass,
-  Layers,
-  LayoutDashboard,
-  LineChart,
-  Palette,
-  Hotel,
-  Rocket,
-  Ship,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
-  Wallet,
-} from "lucide-react";
-
 const INSTAGRAM = {
   handle: "@estudio.colibri",
   url: "https://www.instagram.com/estudio.colibri/",
@@ -42,52 +24,21 @@ export const SEO = {
   },
 } as const;
 
-export const NAV: readonly { id: string; label: string; href?: string }[] = [
+/** Header and footer links. /diagnostico stays reachable by its URL only. */
+export const NAV: readonly { id: string; label: string }[] = [
   { id: "estudio", label: "Estudio" },
   { id: "proyectos", label: "Proyectos" },
   { id: "servicios", label: "Servicios" },
   { id: "contacto", label: "Contacto" },
-  { id: "diagnostico", label: "Diagnóstico", href: "/diagnostico" },
 ] as const;
 
 export const HERO = {
   eyebrow: "Estudio de productos digitales · Barcelona",
   headline: "Creamos productos",
   headlineAccent: "que escalan.",
-  tagline: "Diseño y desarrollo para web, móvil y plataformas.",
-  ctaWork: "Ver proyectos",
+  tagline:
+    "Convertimos tu idea en un producto digital que tus clientes usan y recomiendan.",
   ctaContact: "Iniciar proyecto",
-} as const;
-
-/**
- * Hero greetings of each season, not tied to a day: every visit or reload shows
- * another one at random.
- */
-export const FESTIVO = {
-  navidad: [
-    { badge: "Feliz Nochebuena", text: "Que esta noche sea para los tuyos" },
-    { badge: "Nochebuena", text: "Cierra el portátil: hoy toca cenar" },
-    { badge: "Noche de paz", text: "Un abrazo de todo el estudio" },
-  ],
-  "ano-nuevo": [
-    { badge: "Nochevieja", text: "Que el año acabe por todo lo alto" },
-    { badge: "Ten las uvas a mano", text: "Doce campanadas, doce deseos" },
-    { badge: "Última noche del año", text: "Brindamos por lo que viene" },
-  ],
-  reyes: [
-    { badge: "Noche de Reyes", text: "Deja los zapatos preparados" },
-    { badge: "Esta noche vienen", text: "Agua para los camellos" },
-    { badge: "Noche mágica", text: "A dormir pronto, que llegan los Reyes" },
-  ],
-} as const;
-
-/** Live countdown on 31 Dec and the 12 campanadas at midnight. */
-export const NOCHEVIEJA = {
-  countdown: "Faltan",
-  countdownSuffix: "para las campanadas",
-  bells: "Las campanadas",
-  /** One grape per bell. */
-  grape: (n: number) => `Uva ${n} de 12`,
 } as const;
 
 /** Toggle that stops the holiday animations. */
@@ -98,9 +49,9 @@ export const DECORACION = {
 
 export const ESTUDIO = {
   label: "01 — Estudio",
-  heading: "Productos, no solo interfaces",
+  heading: "Pensamos, diseñamos, construimos",
   summary:
-    "Estudio Colibrí es un estudio de productos digitales en Barcelona. Te acompañamos desde la idea hasta el lanzamiento para crear un producto digital que impulse tu negocio.",
+    "Somos un estudio senior de Barcelona. Llevamos tu web o tu app de la idea al lanzamiento con un único equipo: sin intermediarios, sin sorpresas.",
   stats: [
     {
       id: "experience",
@@ -112,140 +63,134 @@ export const ESTUDIO = {
   ],
 } as const;
 
-export type WorkAccent = "coral" | "sage" | "mustard";
-
 export const PROYECTOS = {
   label: "02 — Proyectos",
-  heading: "Donde generamos impacto",
+  heading: "Cada sector, su producto",
   intro:
-    "En sectores muy distintos acompañamos a negocios con productos digitales con impacto real.",
+    "Lo que funciona en un ecommerce no sirve en una fintech. Diseñamos pensando en cómo trabaja tu sector y en lo que esperan tus clientes.",
+  /** Before the number of the sector on show, e.g. "Sector 03 / 08". */
+  counter: "Sector",
   items: [
     {
       id: "hospitality",
-      accent: "coral" as WorkAccent,
-      icon: Hotel,
       title: "Turismo y hostelería",
-      tagline:
-        "Reservas, gestión y experiencias digitales para hoteles, restaurantes y negocios de hostelería.",
+      tagline: "Reservas sin fricción y experiencias que se recuerdan.",
     },
     {
       id: "automotive",
-      accent: "sage" as WorkAccent,
-      icon: Car,
       title: "Movilidad",
-      tagline:
-        "Productos digitales para el tracking y la movilidad de productos en tu operación.",
+      tagline: "Flotas, rutas y seguimiento de cada vehículo desde el móvil.",
     },
     {
       id: "logistics",
-      accent: "coral" as WorkAccent,
-      icon: Ship,
       title: "Logística",
-      tagline: "Plataformas para operaciones, envíos y relación con clientes.",
+      tagline:
+        "Envíos, almacenes y clientes conectados en una sola plataforma.",
     },
     {
       id: "retail",
-      accent: "sage" as WorkAccent,
-      icon: ShoppingBag,
       title: "Ecommerce",
-      tagline:
-        "Catálogos y experiencias de compra para marcas que venden online y offline.",
+      tagline: "Tiendas rápidas que convierten, online y en tienda física.",
     },
     {
       id: "entertainment",
-      accent: "coral" as WorkAccent,
-      icon: Sparkles,
       title: "Entretenimiento",
-      tagline:
-        "Contenido, comunidades y experiencias para audiencias conectadas.",
+      tagline: "Contenido y comunidades que hacen volver a tu audiencia.",
     },
     {
       id: "construction",
-      accent: "sage" as WorkAccent,
-      icon: Building2,
       title: "Construcción",
-      tagline: "Procesos y herramientas digitales para empresas del sector.",
+      tagline:
+        "Obras, equipos y presupuestos bajo control, desde la oficina o la obra.",
     },
     {
       id: "fintech",
-      accent: "mustard" as WorkAccent,
-      icon: Wallet,
       title: "Fintech",
-      tagline:
-        "Productos financieros digitales claros para usuarios y tu negocio.",
+      tagline: "Pagos claros, seguros y listos para auditar.",
     },
     {
       id: "saas",
-      accent: "coral" as WorkAccent,
-      icon: LayoutDashboard,
       title: "SaaS y plataformas",
-      tagline:
-        "Herramientas y plataformas B2B pensadas para crecer con el negocio.",
+      tagline: "Productos B2B que crecen con cada cliente nuevo.",
     },
   ],
 } as const;
 
 export const SERVICIOS = {
   label: "03 — Servicios",
-  heading: "Qué hacemos",
-  intro:
-    "Acompañamiento de punta a punta, desde la primera conversación hasta el lanzamiento — y más allá.",
+  heading: "De la idea al lanzamiento, y después",
+  intro: "Un solo equipo en cada paso: no tienes que coordinar a nadie más.",
   items: [
     {
       id: "strategy",
-      icon: Compass,
+      step: "Estrategia",
       title: "Estrategia y discovery",
       description:
-        "Alineamos visión, usuarios y roadmap antes de diseñar una sola pantalla.",
+        "Entendemos tu negocio y a tus usuarios, y decidimos qué construir primero antes de diseñar una sola pantalla.",
     },
     {
       id: "design",
-      icon: Palette,
+      step: "Diseño",
       title: "UX y diseño visual",
       description:
-        "Interfaces que se entienden al instante — pulidas, coherentes con tu marca y listas para lanzar.",
+        "Interfaces que se entienden al instante, coherentes con tu marca y listas para desarrollar.",
     },
     {
       id: "product",
-      icon: Layers,
+      step: "Desarrollo",
       title: "Desarrollo de producto",
       description:
         "Construimos el producto completo: apps web, plataformas y los sistemas que las sostienen.",
     },
     {
       id: "mobile",
-      icon: Smartphone,
-      title: "Experiencias móviles",
+      step: "Apps",
+      title: "Apps para iOS y Android",
       description:
-        "Apps con sensación nativa para iOS y Android, con el mismo cuidado que en web.",
+        "Apps con sensación nativa en los dos sistemas, con el mismo cuidado que en la web.",
     },
     {
       id: "launch",
-      icon: Rocket,
+      step: "Lanzamiento",
       title: "Lanzamiento y entrega",
       description:
-        "Soporte en el go-live, control de calidad y una entrega clara para tu negocio.",
+        "Pruebas, puesta en marcha y una entrega clara, para que lances sin sustos.",
     },
     {
       id: "growth",
-      icon: LineChart,
-      title: "Escala y partnership",
+      step: "Crecer",
+      title: "Crecimiento y evolución",
       description:
-        "Colaboración a largo plazo mientras tu producto evoluciona — nuevas features, nuevos mercados.",
+        "Seguimos contigo después del lanzamiento: nuevas funciones, nuevos mercados y un producto que mejora con datos.",
     },
-  ] as const satisfies ReadonlyArray<{
-    id: string;
-    icon: LucideIcon;
-    title: string;
-    description: string;
-  }>,
+  ],
 } as const;
+
+const CONTACT_LEAD = "Cuéntanos qué quieres construir.";
+const CONTACT_REST =
+  "Te responde quien lo va a construir: 10 años haciendo producto en empresas como Warner Bros., Socios.com o Leboncoin.";
 
 export const CONTACTO = {
   label: "04 — Contacto",
   heading: "Construyamos algo",
-  intro:
-    "Cuéntanos tu producto. Trabajamos con startups y negocios consolidados en proyectos nuevos y de escalado.",
+  introLead: CONTACT_LEAD,
+  introRest: CONTACT_REST,
+  intro: `${CONTACT_LEAD} ${CONTACT_REST}`,
+  /**
+   * Where the founder built products before the studio. It is the team's
+   * experience, not the studio's client list: keep the wording that way.
+   */
+  experience: {
+    label: "Experiencia del equipo",
+    items: [
+      { name: "Warner Bros.", note: "catálogo de TV para todo el mundo" },
+      { name: "Socios.com", note: "2,5 M de fans" },
+      { name: "Leboncoin", note: "30 M+ visitas al mes" },
+      { name: "Qmenta", note: "imagen médica, Cleveland Clinic" },
+      { name: "BID", note: "Banco Interamericano de Desarrollo" },
+      { name: "5 MVPs", note: "con founders de startups" },
+    ],
+  },
   form: {
     name: "Nombre",
     email: "Email",
@@ -265,9 +210,73 @@ export const CONTACTO = {
       "El remitente de prueba solo entrega al email de tu cuenta Resend. Usa un dominio verificado en Resend y CONTACT_FROM_EMAIL de producción.",
     errorSend: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
   },
+  /** The form reads as a sentence the visitor completes. */
+  sentence: {
+    hello: "Hola, me llamo",
+    email: ", mi email es",
+    project: "y quiero construir",
+    namePlaceholder: "tu nombre",
+    emailPlaceholder: "tu@email.com",
+    projectPlaceholder: "la app que mi negocio necesita…",
+    instagram: "O escríbenos por Instagram",
+  },
 } as const;
 
+/** Scroll chapters of the home page, in order (ids match the nav hashes). */
+export const CHAPTERS = {
+  label: "Capítulos",
+  /** Tells the visitor the page moves by scrolling. */
+  scrollHint: "Desliza para seguir",
+  items: [
+    { id: "inicio", label: "Inicio" },
+    { id: "estudio", label: "Estudio" },
+    { id: "proyectos", label: "Proyectos" },
+    { id: "servicios", label: "Servicios" },
+    { id: "contacto", label: "Contacto" },
+  ],
+} as const;
+
+/**
+ * Questions people ask search engines and AI assistants about a studio like
+ * this one. Published in llms-full.txt; only facts stated on the site.
+ */
+export const FAQ = [
+  {
+    q: "¿Qué es Estudio Colibrí?",
+    a: "Un estudio senior de productos digitales en Barcelona. Diseñamos, desarrollamos y lanzamos webs, apps móviles y plataformas a medida, con un solo equipo de principio a fin.",
+  },
+  {
+    q: "¿Qué servicios ofrece Estudio Colibrí?",
+    a: "Estrategia y discovery, UX y diseño visual, desarrollo de producto (apps web, plataformas y los sistemas que las sostienen), apps para iOS y Android, lanzamiento y entrega, y acompañamiento a largo plazo para escalar el producto.",
+  },
+  {
+    q: "¿Dónde está Estudio Colibrí y con quién trabaja?",
+    a: "Estamos en Barcelona y trabajamos con empresas de toda España: startups y negocios consolidados, tanto en productos nuevos como en proyectos de escalado.",
+  },
+  {
+    q: "¿En qué sectores tiene experiencia?",
+    a: "Turismo y hostelería, movilidad, logística, ecommerce, entretenimiento, construcción, fintech y SaaS B2B.",
+  },
+  {
+    q: "¿Cuánta experiencia tiene el equipo?",
+    a: "Llevamos 10 años construyendo productos web y móviles.",
+  },
+  {
+    q: "¿Puedo saber gratis si mi web está perdiendo clientes?",
+    a: "Sí. Nuestro diagnóstico web gratuito analiza en unos 30 segundos la velocidad, la accesibilidad y el SEO técnico de tu web, con datos de Google PageSpeed y de usuarios reales de Chrome, y te dice qué mejorar. No hace falta registrarse.",
+  },
+  {
+    q: "¿Cómo empiezo un proyecto con Estudio Colibrí?",
+    a: `Escríbenos desde el formulario de la web o a ${SITE.email} y cuéntanos tu producto. Te respondemos para hablar de él.`,
+  },
+] as const;
+
 export const DIAGNOSTICO = {
+  /** Back link to the home page, at the top of /diagnostico. */
+  homeLink: {
+    label: "Inicio",
+    aria: "Volver a la página de inicio de Estudio Colibrí",
+  },
   meta: {
     title: "Análisis web gratis: velocidad y SEO",
     description:

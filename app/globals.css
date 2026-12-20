@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "./seasonal.css";
+/* Home page stage and its chapters (components/plumas) */
+@import "./plumas.css";
+/* The free website check page (app/diagnostico) */
+@import "./diagnostico.css";
 
 :root {
   --background: #f9f5eb;
@@ -94,97 +98,10 @@ body {
   font-size: 0.75rem;
 }
 
-.text-on-canvas {
-  text-shadow:
-    0 0 20px rgba(249, 245, 235, 0.95),
-    0 1px 2px rgba(249, 245, 235, 0.9);
-}
-
-.gradient-text {
-  background: linear-gradient(
-    135deg,
-    var(--gradient-from) 0%,
-    var(--gradient-via) 42%,
-    var(--gradient-to) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-headline-highlight {
-  color: #c45a42;
-}
-
-.glass-card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 1px 2px rgba(26, 77, 78, 0.04),
-    0 4px 20px rgba(26, 77, 78, 0.06);
-}
-
-.glow-accent {
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 32%, transparent);
-}
-
 .glass {
   background: color-mix(in srgb, var(--background) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-}
-
-.gradient-border {
-  position: relative;
-  background: var(--card);
-  border-radius: 1rem;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent) 50%, transparent),
-    color-mix(in srgb, var(--accent-secondary) 35%, transparent),
-    color-mix(in srgb, var(--highlight) 40%, transparent)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.mesh-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  animation: mesh 12s ease-in-out infinite;
-}
-
-@keyframes mesh {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(2%, -3%) scale(1.05);
-  }
-  66% {
-    transform: translate(-2%, 2%) scale(0.98);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mesh-blob {
-    animation: none;
-  }
 }
 
 .noise-overlay::before {
@@ -195,26 +112,4 @@ body {
   opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   z-index: 9998;
-}
-
-@keyframes progress-indeterminate {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(250%);
-  }
-}
-
-.progress-bar {
-  animation: progress-indeterminate 1.6s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .progress-bar {
-    animation: none;
-    transform: none;
-    width: 100%;
-    opacity: 0.4;
-  }
 }

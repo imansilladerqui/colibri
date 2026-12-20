@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { DIAGNOSTICO } from "@/lib/constants";
+import Link from "next/link";
+import { DIAGNOSTICO, SITE } from "@/lib/constants";
+import { ArrowLeft } from "lucide-react";
 import { DiagnosticoApp } from "@/components/diagnostico/diagnostico-app";
 import { buildDiagnosticoJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 
@@ -27,30 +29,38 @@ const DiagnosticoPage = async ({ searchParams }: PageProps) => {
   const initialUrl = typeof url === "string" ? url.slice(0, 2048) : "";
 
   return (
-    <section className="relative overflow-hidden px-6 pt-32 pb-24 md:pt-40">
+    <section className="diag">
+      {/* Same GTM event as the header logo, so GTM needs no change */}
+      <Link
+        href="/"
+        className="diag-home"
+        aria-label={DIAGNOSTICO.homeLink.aria}
+        data-gtm-event="logo_click"
+        data-gtm-location="header"
+        data-gtm-text={SITE.name}
+        data-gtm-url="/"
+      >
+        <ArrowLeft className="diag-home-arrow" aria-hidden />
+        {DIAGNOSTICO.homeLink.label}
+      </Link>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(buildDiagnosticoJsonLd()),
         }}
       />
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="mesh-blob bg-accent/20 top-10 -left-24 h-80 w-80" />
-        <div className="mesh-blob bg-sage/25 top-40 right-0 h-96 w-96" />
-      </div>
-
-      <div className="mx-auto mb-12 max-w-3xl text-center">
-        <p className="text-eyebrow mb-4">{hero.eyebrow}</p>
-        <h1 className="font-display text-foreground text-4xl font-semibold tracking-tight md:text-6xl">
-          {hero.headline}{" "}
-          <span className="text-headline-highlight">{hero.headlineAccent}</span>
-        </h1>
-        <p className="text-muted mx-auto mt-6 max-w-2xl text-lg">
-          {hero.tagline}
-        </p>
-      </div>
-
-      <DiagnosticoApp initialUrl={initialUrl} />
+      <DiagnosticoApp
+        initialUrl={initialUrl}
+        hero={
+          <header className="diag-hero">
+            <p className="plumas-eyebrow">{hero.eyebrow}</p>
+            <h1 className="diag-title">
+              {hero.headline} <em>{hero.headlineAccent}</em>
+            </h1>
+            <p className="diag-lead">{hero.tagline}</p>
+          </header>
+        }
+      />
     </section>
   );
 };

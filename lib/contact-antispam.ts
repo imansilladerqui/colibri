@@ -4,14 +4,9 @@ export type ContactAntispamInput = {
   message: string;
   company?: string;
   formStartedAt?: number;
-  turnstileToken?: string;
 };
 
-export type AntispamRejectReason =
-  | "honeypot"
-  | "timing"
-  | "content"
-  | "captcha";
+export type AntispamRejectReason = "honeypot" | "timing" | "content";
 
 export type AntispamCheckResult =
   | { ok: true }
@@ -45,40 +40,5 @@ export const checkContactAntispam = (
     return { ok: false, reason: "content" };
   }
 
-  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  if (secret && !input.turnstileToken?.trim()) {
-    return { ok: false, reason: "captcha" };
-  }
-
   return { ok: true };
-};
-
-export const verifyTurnstileToken = async (
-  token: string | undefined,
-): Promise<boolean> => {
-  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
-  if (!secret) {
-    return process.env.NODE_ENV !== "production";
-  }
-
-  if (!token?.trim()) {
-    return false;
-  }
-
-  const body = new URLSearchParams({
-    secret,
-    response: token,
-  });
-
-  const response = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    { method: "POST", body },
-  );
-
-  if (!response.ok) {
-    return false;
-  }
-
-  const result = (await response.json()) as { success?: boolean };
-  return result.success === true;
 };

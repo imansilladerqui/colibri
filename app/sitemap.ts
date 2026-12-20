@@ -1,21 +1,25 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/constants";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const sitemap = (): MetadataRoute.Sitemap => {
   const baseUrl = SITE.url;
+  const lastModified = new Date();
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
     {
       url: `${baseUrl}/diagnostico`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/cookies`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
-}
+};
+
+export default sitemap;

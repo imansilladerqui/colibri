@@ -1,346 +1,190 @@
 /*
- * Holiday themes, always on a night sky. `lib/seasonal.ts` writes data-season
- * and data-moment on <html>; everything here hangs from those attributes, so
- * outside the holidays the site is untouched.
+ * Holiday decoration (components/seasonal/season-decor.tsx), shown on the
+ * home's first and last chapters. `lib/seasonal.ts` writes data-season on
+ * <html>; outside the holidays nothing here applies.
  */
 
-/* One variant of each piece per season */
-.season-hat,
-.season-land,
-.season-bethlehem,
-.season-garland [data-hang] {
+.season-decor {
   display: none;
 }
 
-html[data-season="navidad"] [data-hat="navidad"],
-html[data-season="ano-nuevo"] [data-hat="ano-nuevo"],
-html[data-season="reyes"] [data-hat="reyes"],
-html[data-season="navidad"] .season-garland [data-hang="navidad"],
-html[data-season="ano-nuevo"] .season-garland [data-hang="ano-nuevo"],
-html[data-season="reyes"] .season-garland [data-hang="reyes"],
-html[data-season="navidad"] [data-land="navidad"],
-html[data-season="ano-nuevo"] [data-land="ano-nuevo"],
-html[data-season="reyes"] [data-land="reyes"],
-html[data-season="reyes"] .season-bethlehem {
+html[data-season="navidad"] [data-decor="navidad"],
+html[data-season="ano-nuevo"] [data-decor="ano-nuevo"],
+html[data-season="reyes"] [data-decor="reyes"] {
   display: block;
 }
 
-/* Extra scenery for narrow screens, which crop the sides of the horizon */
-.season-narrow {
-  display: none;
+/* Año Nuevo: rockets climb, burst into rays, and their sparks fall */
+.season-rocket,
+.season-burst,
+.season-sparks {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: var(--dur, 3.5s);
+  animation-delay: var(--delay, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
 }
 
-@media (max-width: 767px) {
-  .season-narrow {
-    display: inline;
+.season-rocket {
+  animation-name: season-rocket;
+  animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+
+.season-burst {
+  animation-name: season-burst;
+  animation-timing-function: ease-out;
+}
+
+.season-sparks {
+  animation-name: season-sparks;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+}
+
+@keyframes season-rocket {
+  0% {
+    opacity: 0;
+    transform: translateY(300px) scaleY(1.6);
   }
-
-  html[data-season] .season-hero-content {
-    padding-top: 0.5rem;
+  6% {
+    opacity: 1;
   }
-
-  html[data-season] .season-hero .season-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.16em;
+  28% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  31%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scaleY(0.4);
   }
 }
 
-/* The greeting arrives after hydration: keep its place to avoid a jump */
-html[data-season] .season-greeting {
-  display: flex;
-  min-height: 2.25rem;
-  align-items: center;
-  justify-content: center;
+@keyframes season-burst {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  33% {
+    opacity: 1;
+    transform: scale(0.55);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(26px) scale(1.06);
+  }
 }
 
-.season-pill,
-.season-scenery {
-  animation: season-in 0.7s ease-out both;
+@keyframes season-sparks {
+  0%,
+  38% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(90px) scale(1.2);
+  }
 }
 
-@keyframes season-in {
+/* Reyes: the star glides in, then shines; its tail glitters */
+.season-comet {
+  animation: season-arrive 3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes season-arrive {
   from {
     opacity: 0;
+    transform: translate(-460px, 180px);
   }
 }
 
-/* ── Palettes ────────────────────────────────────────────────────────────── */
-
-html[data-season] .season-hero {
-  --foreground: #fdf5e4;
-  --muted: #d3ded9;
-  --border: rgba(253, 245, 228, 0.24);
-  color: var(--foreground);
+.season-star,
+.season-star-rays,
+.season-halo-pulse,
+.season-glitter {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-html[data-season="navidad"] .season-hero {
-  --sky: linear-gradient(#08191f 0%, #103139 45%, #2b5a5c 100%);
-  --background: #0c252c;
-  --card: #123740;
-  --gradient-from: #f7d58a;
-  --gradient-via: #ff9a83;
-  --gradient-to: #f7d58a;
-  --icon: #f7d58a;
-  --land-far: #3d6a6e;
-  --land-mid: #1d4249;
-  --land-near: #0d2a30;
-  --land-snow: #dcebe9;
-  --window: #ffc85c;
+.season-star {
+  animation: season-twinkle 2.4s ease-in-out infinite;
 }
 
-html[data-season="ano-nuevo"] .season-hero {
-  --sky: linear-gradient(#070d1c 0%, #101f3a 48%, #35395c 82%, #6b4a55 100%);
-  --background: #0c162b;
-  --card: #1a2744;
-  --gradient-from: #ffe9ad;
-  --gradient-via: #f2b53f;
-  --gradient-to: #ff9a83;
-  --icon: #ffd36b;
-  --land-far: #2a2f50;
-  --land-mid: #101830;
-  --land-near: #0a1022;
-  --window: #ffd36b;
+.season-star-rays {
+  animation: season-spin 14s linear infinite;
 }
 
-html[data-season="reyes"] .season-hero {
-  --sky: linear-gradient(#120c2b 0%, #271a50 42%, #5a3670 74%, #c87a5c 100%);
-  --background: #1c123c;
-  --card: #2d1f58;
-  --gradient-from: #ffe09a;
-  --gradient-via: #f5a98f;
-  --gradient-to: #ffe09a;
-  --icon: #ffd36b;
-  --land-far: #7a4a68;
-  --land-mid: #4a2c5a;
-  --land-near: #1d1136;
-  --window: #ffc85c;
+.season-halo-pulse {
+  animation: season-pulse 2.4s ease-in-out infinite;
 }
 
-/* ── Hero layout ─────────────────────────────────────────────────────────── */
-
-html[data-season] .season-hero {
-  --land-front: var(--cream);
-  --land-h: clamp(6.5rem, 20vh, 15rem);
-  background: var(--sky);
+.season-tail {
+  animation: season-shimmer 1.6s ease-in-out infinite;
 }
 
-html[data-season] .season-hero-content {
-  padding-top: 1.5rem;
-  padding-bottom: calc(var(--land-h) - 3.5rem);
+.season-glitter {
+  animation: season-glitter 1.8s ease-in-out infinite both;
 }
 
-/* The horizon needs room: a slightly smaller bird and headline */
-html[data-season] .season-hero .hero-logo {
-  margin-bottom: 1.25rem;
-}
-
-html[data-season] .season-hero .hero-logo svg:first-of-type {
-  height: clamp(6rem, 14vh, 11rem);
-}
-
-@media (min-width: 768px) {
-  html[data-season] .season-hero-actions {
-    margin-top: clamp(1.25rem, 3.5vh, 2.5rem);
-  }
-
-  html[data-season] .season-hero h1 {
-    font-size: clamp(3rem, 10vh, 6rem);
+@keyframes season-twinkle {
+  50% {
+    transform: scale(0.9) translateY(-6px);
   }
 }
 
-/* The gradient only paints the line box: leave room for the descenders */
-html[data-season] .season-hero h1 .gradient-text {
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+@keyframes season-spin {
+  from {
+    transform: rotate(45deg);
+  }
+  to {
+    transform: rotate(405deg);
+  }
 }
 
-html[data-season] .season-hero .mesh-blob {
-  display: none;
+@keyframes season-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
-html[data-season] .season-hero .season-eyebrow {
-  color: var(--muted);
+@keyframes season-shimmer {
+  50% {
+    opacity: 0.6;
+  }
 }
 
-html[data-season] .season-hero .text-on-canvas {
-  text-shadow: none;
-}
-
-/* A more solid header, so night skies do not dull its cream */
-html[data-season] .site-header {
-  background: color-mix(in srgb, var(--cream) 96%, transparent);
-}
-
-.season-pill-icon {
-  color: var(--icon);
-}
-
-/* Takes no space outside the holidays */
-html:not([data-season]) .season-greeting {
-  display: none;
-}
-
-/* ── Halo behind the colibrí ─────────────────────────────────────────────── */
-
-.season-halo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 132%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    #fffaea 0 49%,
-    #f6e7bd 56%,
-    rgba(246, 231, 189, 0.28) 57%,
-    transparent 71%
-  );
-}
-
-.season-dial {
-  display: none;
-  position: absolute;
-  inset: -2%;
-  width: 104%;
-  height: 104%;
-  stroke: #ffd36b;
-  stroke-linecap: round;
-}
-
-html[data-season="ano-nuevo"] .season-dial {
-  display: block;
-}
-
-.season-hand {
-  display: none;
-  stroke: #8a6214;
-  opacity: 0.55;
-}
-
-html[data-moment="nochevieja"] .season-hand,
-html[data-moment="campanadas"] .season-hand {
-  display: block;
-}
-
-html[data-moment="campanadas"] .season-halo {
-  animation: season-bell 3s ease-out infinite;
-}
-
-/* ── Sky, garland and horizon ────────────────────────────────────────────── */
-
-.season-scenery {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.season-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.season-bethlehem {
-  position: absolute;
-  top: 17%;
-  right: 6%;
-  width: clamp(7rem, 20vw, 17rem);
-  filter: drop-shadow(0 0 18px rgba(255, 205, 100, 0.65));
-}
-
-.season-garland {
-  position: absolute;
-  top: 4rem;
-  left: 50%;
-  display: flex;
-  translate: -50% 0;
-}
-
-.season-garland svg {
-  flex: none;
-  overflow: visible;
-}
-
-.season-wire {
-  fill: none;
-  stroke: #3d6a5c;
-  stroke-width: 1.2;
-}
-
-.season-cap {
-  fill: #3d6a5c;
-}
-
-html[data-season="ano-nuevo"] .season-wire,
-html[data-season="reyes"] .season-wire {
-  stroke: #c9962f;
-  stroke-width: 0.8;
-}
-
-.season-glow {
-  opacity: 0.4;
-  filter: blur(3px);
-  animation: season-glow 3.2s ease-in-out infinite;
-}
-
-.season-twinkle {
-  animation: season-twinkle 3s ease-in-out infinite;
-}
-
-.season-land {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: var(--land-h);
-}
-
-.season-window {
-  fill: var(--window);
-}
-
-.season-portal {
-  fill: var(--window);
-  opacity: 0.45;
-  filter: blur(14px);
-}
-
-.season-caravan {
-  animation: season-caravan 110s linear infinite;
-  animation-delay: -42s;
-}
-
-.season-camel {
-  animation: season-step 1.6s ease-in-out infinite;
-}
-
-/* ── Details ─────────────────────────────────────────────────────────────── */
-
-.season-grapes {
-  display: flex;
-  flex-basis: 100%;
-  justify-content: center;
-  gap: 0.375rem;
-  padding-bottom: 0.25rem;
-}
-
-.season-grapes span {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  border: 1.5px solid #8fb35f;
-  transition:
-    background-color 0.3s,
-    scale 0.3s;
-}
-
-.season-grapes span[data-eaten="true"] {
-  background: #a9cf6f;
-  scale: 1.15;
+@keyframes season-glitter {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.3);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(6px) scale(1.2);
+  }
+  70% {
+    opacity: 0.4;
+    transform: translateY(14px) scale(0.7);
+  }
 }
 
 .season-toggle {
@@ -365,61 +209,20 @@ html[data-season="reyes"] .season-wire {
   opacity: 1;
 }
 
-@keyframes season-glow {
-  50% {
-    opacity: 0.08;
-  }
-}
-
-@keyframes season-twinkle {
-  50% {
-    opacity: 0.6;
-  }
-}
-
-@keyframes season-bell {
-  0% {
-    scale: 1.14;
-  }
-  40% {
-    scale: 1;
-  }
-}
-
-@keyframes season-caravan {
-  from {
-    transform: translateX(-340px);
-  }
-  to {
-    transform: translateX(1460px);
-  }
-}
-
-@keyframes season-step {
-  50% {
-    transform: translateY(-2px);
-  }
-}
-
 /* Paused by the visitor */
-html[data-still] .season-hero *,
-html[data-still] .season-halo {
+html[data-still] [data-decor] * {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .season-glow,
-  .season-twinkle,
-  .season-camel,
-  .season-halo,
-  .season-pill,
-  .season-scenery {
+  [data-decor] * {
     animation: none !important;
   }
 
-  .season-caravan {
-    animation: none;
-    transform: translateX(560px);
+  /* Still fireworks: burst open, no rockets or sparks */
+  .season-rocket,
+  .season-sparks {
+    display: none;
   }
 
   .season-toggle {

@@ -4,6 +4,17 @@ import {
   type GtmLocation,
 } from "@/lib/analytics/gtm";
 
+/**
+ * A page that moves between sections itself (the home's chapters) registers
+ * here; it returns true when it handled the id. Tracking stays the same.
+ */
+type SectionNavigator = (id: string) => boolean;
+let sectionNavigator: SectionNavigator | null = null;
+
+export const setSectionNavigator = (fn: SectionNavigator | null) => {
+  sectionNavigator = fn;
+};
+
 export const scrollToSection = (
   hash: string,
   options?: { linkText?: string; location?: GtmLocation },
@@ -22,6 +33,16 @@ export const scrollToSection = (
       linkUrl: hash,
       location: options.location,
     });
+  }
+
+  if (sectionNavigator?.(id || "inicio")) {
+    window.history.replaceState(
+      null,
+      "",
+      id ? `#${id}` : window.location.pathname,
+    );
+    trackPageView();
+    return;
   }
 
   if (!id) {

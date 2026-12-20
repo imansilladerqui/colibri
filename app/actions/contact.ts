@@ -2,10 +2,8 @@
 
 import { Resend } from "resend";
 
-import {
-  checkContactAntispam,
-  verifyTurnstileToken,
-} from "@/lib/contact-antispam";
+import { checkContactAntispam } from "@/lib/contact-antispam";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 export type ContactFormInput = {
   name: string;
@@ -29,15 +27,24 @@ export type ContactActionResult =
   | { success: false; error: ContactActionError };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** The longest address the email standard allows. */
+const MAX_EMAIL_LENGTH = 254;
 
 export const sendContactEmail = async (
   data: ContactFormInput,
 ): Promise<ContactActionResult> => {
-  const name = data.name?.trim();
+  // One line only: the name goes into the email subject.
+  const name = data.name?.replace(/[\r\n\t]+/g, " ").trim();
   const email = data.email?.trim();
   const message = data.message?.trim();
 
-  if (!name || !email || !message || !emailPattern.test(email)) {
+  if (
+    !name ||
+    !email ||
+    !message ||
+    email.length > MAX_EMAIL_LENGTH ||
+    !emailPattern.test(email)
+  ) {
     return { success: false, error: "invalid" };
   }
 
@@ -47,24 +54,17 @@ export const sendContactEmail = async (
     message,
     company: data.company,
     formStartedAt: data.formStartedAt,
-    turnstileToken: data.turnstileToken,
   });
 
   if (!antispam.ok) {
     if (antispam.reason === "honeypot") {
       return { success: true };
     }
-    if (antispam.reason === "captcha") {
-      return { success: false, error: "captcha_failed" };
-    }
     return { success: false, error: "blocked" };
   }
 
-  if (process.env.TURNSTILE_SECRET_KEY?.trim()) {
-    const captchaOk = await verifyTurnstileToken(data.turnstileToken);
-    if (!captchaOk) {
-      return { success: false, error: "captcha_failed" };
-    }
+  if (!(await verifyTurnstileToken(data.turnstileToken))) {
+    return { success: false, error: "captcha_failed" };
   }
 
   const apiKey = process.env.RESEND_API_KEY;

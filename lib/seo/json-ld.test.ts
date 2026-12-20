@@ -7,7 +7,7 @@ import {
 } from "./json-ld";
 
 describe("buildSiteJsonLd", () => {
-  const [org, website] = buildSiteJsonLd()["@graph"];
+  const [org, website, home] = buildSiteJsonLd()["@graph"];
 
   it("describes the studio as a Barcelona professional service", () => {
     expect(org["@type"]).toBe("ProfessionalService");
@@ -22,6 +22,18 @@ describe("buildSiteJsonLd", () => {
 
   it("links the website to the organization", () => {
     expect(website.publisher).toEqual({ "@id": org["@id"] });
+  });
+
+  it("offers each service and names the sectors it knows", () => {
+    expect(org.hasOfferCatalog.itemListElement).toHaveLength(6);
+    expect(org.knowsAbout).toContain("Fintech");
+    expect(org.contactPoint.email).toBe(SITE.email);
+  });
+
+  it("describes the home page as about the studio", () => {
+    expect(home["@type"]).toBe("WebPage");
+    expect(home.about).toEqual({ "@id": org["@id"] });
+    expect(home.isPartOf).toEqual({ "@id": website["@id"] });
   });
 
   it("links the public profiles, including Instagram", () => {

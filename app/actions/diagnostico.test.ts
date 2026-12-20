@@ -23,8 +23,7 @@ vi.mock("@/lib/diagnostico/telegram", () => ({
 vi.mock("@/lib/diagnostico/brevo", () => ({
   saveLeadToBrevo: mocks.saveLeadToBrevo,
 }));
-vi.mock("@/lib/diagnostico/antispam", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/diagnostico/antispam")>()),
+vi.mock("@/lib/turnstile", () => ({
   verifyTurnstileToken: mocks.verifyTurnstileToken,
 }));
 

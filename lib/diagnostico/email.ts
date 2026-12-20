@@ -5,6 +5,7 @@ import { Resend } from "resend";
 import { SITE } from "@/lib/constants";
 import { displayHost } from "@/lib/diagnostico/url";
 import type { Issue, Rating, Report } from "@/lib/diagnostico/types";
+import { escapeHtml } from "@/lib/utils";
 
 type SendResult =
   | { ok: true }
@@ -21,13 +22,6 @@ const RATING_COLOR: Record<Rating, string> = {
   "needs-improvement": "#a87a1f",
   poor: "#c45a42",
 };
-
-const escapeHtml = (value: string) =>
-  value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 
 const issueLine = (issue: Issue) =>
   `- [${issue.severity.toUpperCase()}] ${issue.title}${issue.detail ? ` (${issue.detail})` : ""}`;

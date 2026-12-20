@@ -19,31 +19,23 @@ export const AnalysisProgress = ({ host }: { host: string }) => {
 
   return (
     <div
-      className="gradient-border mx-auto w-full max-w-xl p-8 text-center"
+      className="diag-progress"
       aria-busy="true"
+      style={{ "--p": step / (steps.length - 1) } as React.CSSProperties}
     >
-      <p className="text-eyebrow mb-3">Analizando {host}</p>
-      <p
-        className="font-display text-foreground min-h-14 text-xl font-semibold"
-        aria-live="polite"
-      >
-        {steps[step]}
+      <p className="plumas-eyebrow">Analizando {host}</p>
+      <p className="diag-progress-step" aria-live="polite">
+        <span key={step}>{steps[step]}</span>
       </p>
-      <div
-        className="bg-surface mt-6 h-1.5 overflow-hidden rounded-full"
-        aria-hidden
-      >
-        <div className="progress-bar bg-accent h-full w-2/5 rounded-full" />
+      <div className="diag-progress-track" aria-hidden>
+        <span className="diag-progress-line" />
+        <ol>
+          {steps.map((s, i) => (
+            <li key={s} data-done={i <= step} />
+          ))}
+        </ol>
       </div>
-      <ol className="mt-6 flex justify-center gap-1.5" aria-hidden>
-        {steps.map((s, i) => (
-          <li
-            key={s}
-            className={`h-1.5 w-6 rounded-full transition-colors ${i <= step ? "bg-accent" : "bg-border"}`}
-          />
-        ))}
-      </ol>
-      <p className="text-muted mt-4 text-sm">{DIAGNOSTICO.progressNote}</p>
+      <p className="diag-note">{DIAGNOSTICO.progressNote}</p>
     </div>
   );
 };

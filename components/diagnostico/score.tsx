@@ -7,12 +7,6 @@ export const RATING_TEXT: Record<Rating, string> = {
   poor: "text-bad",
 };
 
-export const RATING_BG: Record<Rating, string> = {
-  good: "bg-good/10 text-good",
-  "needs-improvement": "bg-warn/10 text-warn",
-  poor: "bg-bad/10 text-bad",
-};
-
 const RATING_STROKE: Record<Rating, string> = {
   good: "stroke-good",
   "needs-improvement": "stroke-warn",
@@ -41,7 +35,7 @@ export const ScoreRing = ({
     <div
       className={cn(
         "relative shrink-0",
-        size === "lg" ? "h-36 w-36" : "h-16 w-16",
+        size === "lg" ? "h-36 w-36 md:h-44 md:w-44" : "h-16 w-16",
       )}
       role="img"
       aria-label={
@@ -54,7 +48,7 @@ export const ScoreRing = ({
           cy="50"
           r={radius}
           fill="none"
-          strokeWidth="8"
+          strokeWidth={size === "lg" ? 3 : 5}
           className="stroke-border"
         />
         {score !== null && rating && (
@@ -63,14 +57,12 @@ export const ScoreRing = ({
             cy="50"
             r={radius}
             fill="none"
-            strokeWidth="8"
+            strokeWidth={size === "lg" ? 3 : 5}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
-            className={cn(
-              RATING_STROKE[rating],
-              "transition-[stroke-dashoffset] duration-1000",
-            )}
+            style={{ "--from": circumference } as React.CSSProperties}
+            className={cn(RATING_STROKE[rating], "diag-ring")}
           />
         )}
       </svg>
@@ -78,7 +70,9 @@ export const ScoreRing = ({
         aria-hidden
         className={cn(
           "absolute inset-0 flex items-center justify-center font-semibold tabular-nums",
-          size === "lg" ? "font-display text-5xl" : "text-lg",
+          size === "lg"
+            ? "font-display text-5xl md:text-6xl"
+            : "font-display text-xl",
           rating ? RATING_TEXT[rating] : "text-muted",
         )}
       >

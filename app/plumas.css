@@ -1,0 +1,895 @@
+/*
+ * Home page (components/plumas): a sticky stage where the logo's colour
+ * layers recompose in every chapter. No boxes: text floats over the cream.
+ */
+
+.plumas-track {
+  --plumas-accent: #b4532f; /* coral dark enough for small text on cream */
+  position: relative;
+}
+
+.plumas-band {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+.plumas-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.plumas-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plumas-art.is-focus .plumas-feather:not(.is-lit) path {
+  opacity: 0.3;
+}
+
+/* ── Chapters ─────────────────────────────────────────────────────────── */
+
+.plumas-ov {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 6vw;
+  width: min(560px, 88vw);
+  translate: 0 -50%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.plumas-ov-0 {
+  width: min(620px, 88vw);
+  opacity: 1; /* visible before the script runs, and to crawlers */
+}
+
+.plumas-ov-2 {
+  width: min(500px, 88vw);
+}
+
+.plumas-ov-3 {
+  left: auto;
+  right: 6vw;
+  width: min(540px, 88vw);
+}
+
+.plumas-ov-2 .plumas-heading,
+.plumas-ov-3 .plumas-heading {
+  font-size: clamp(2rem, 3.3vw, 3.3rem);
+}
+
+.plumas-ov-4 {
+  width: min(640px, 88vw);
+}
+
+.plumas-eyebrow {
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--plumas-accent);
+}
+
+.plumas-title,
+.plumas-heading {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.plumas-title {
+  font-size: clamp(2.8rem, 6.4vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.plumas-title em {
+  display: block;
+  color: var(--coral);
+}
+
+.plumas-heading {
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.2rem, 4.2vw, 4.1rem);
+  line-height: 1;
+}
+
+.plumas-lead {
+  max-width: 30rem;
+  margin-top: 1.4rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.plumas-heading + .plumas-lead {
+  margin-top: 0;
+}
+
+.plumas-ctas {
+  margin-top: 2rem;
+}
+
+.plumas-link,
+.plumas-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1.5px solid var(--coral);
+  font-weight: 500;
+  color: var(--foreground);
+  transition: gap 0.3s;
+}
+
+.plumas-link:hover,
+.plumas-send:hover:not(:disabled) {
+  gap: 1rem;
+}
+
+.plumas-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.2rem;
+  margin-top: 1.8rem;
+}
+
+.plumas-stats dt {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.75rem;
+}
+
+.plumas-stats dd {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Proyectos: sector reel ───────────────────────────────────────────── */
+
+.plumas-reel {
+  margin-top: 2rem;
+}
+
+.plumas-reel-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plumas-reel-count b {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--plumas-accent);
+  animation: plumas-tick 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * The sector on show: its name as a small label, the sentence as the line
+ * that matters, both hung from a rule in the colour of its feather.
+ */
+.plumas-reel-show {
+  position: relative;
+  margin-top: 1.1rem;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+}
+
+.plumas-reel-show::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--reel-color);
+  transition: background 0.6s;
+}
+
+.plumas-reel-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.plumas-reel-title span {
+  display: inline-block;
+  animation: plumas-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+.plumas-reel-text {
+  max-width: 25rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--foreground);
+  text-wrap: balance;
+  /* Room for three lines, so the sector list below never moves */
+  min-height: calc(3 * 1.3em);
+  animation: plumas-rise 0.7s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.plumas-reel-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 1.8rem;
+}
+
+.plumas-reel-picks button {
+  position: relative;
+  padding: 0.45rem 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+/* A short feather-coloured bar over each sector; the one on show fills up */
+.plumas-reel-picks button::before,
+.plumas-reel-picks button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+}
+
+.plumas-reel-picks button::before {
+  width: 1.4rem;
+  background: var(--pick);
+  opacity: 0.45;
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+
+.plumas-reel-picks button[data-on="true"] {
+  color: var(--foreground);
+}
+
+.plumas-reel-picks button[data-on="true"]::before {
+  width: 100%;
+  opacity: 0.25;
+}
+
+.plumas-reel-picks button[data-on="true"]::after {
+  width: 100%;
+  background: var(--pick);
+}
+
+.plumas-reel[data-playing="true"]
+  .plumas-reel-picks
+  button[data-on="true"]::after {
+  animation: plumas-fill var(--reel-ms) linear both;
+}
+
+.plumas-reel-picks button:hover,
+.plumas-reel-picks button:focus-visible {
+  color: var(--foreground);
+}
+
+/* The sector's feather leaves the bird for a moment */
+.plumas-feather path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.4s,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.8s;
+}
+
+.plumas-feather.is-lit path {
+  transform: translate(-3%, -5%) rotate(-5deg) scale(1.06);
+  filter: drop-shadow(0 18px 18px rgba(30, 58, 52, 0.22));
+  animation: plumas-hover 2.4s 0.8s ease-in-out infinite alternate;
+}
+
+/* ── Servicios: the route ─────────────────────────────────────────────── */
+
+.plumas-path {
+  margin-top: 2.2rem;
+}
+
+.plumas-path-track {
+  position: relative;
+  padding-top: 2.6rem;
+}
+
+.plumas-path-track ol {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+}
+
+/* Base line, and the coral line drawn up to the current step */
+.plumas-path-track::before,
+.plumas-path-line {
+  content: "";
+  position: absolute;
+  top: calc(2.6rem + 6px);
+  left: calc(50% / var(--steps));
+  right: calc(50% / var(--steps));
+  height: 2px;
+  border-radius: 2px;
+}
+
+.plumas-path-track::before {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--foreground) 22%, transparent) 0 6px,
+    transparent 6px 11px
+  );
+}
+
+.plumas-path-line {
+  background: linear-gradient(90deg, var(--sage), var(--coral));
+  transform: scaleX(var(--p));
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* The colibrí flies to the current step */
+.plumas-path-bird {
+  position: absolute;
+  top: 0;
+  left: calc(50% / var(--steps) + (100% - 100% / var(--steps)) * var(--p));
+  width: 3rem;
+  translate: -50% 0;
+  transition: left 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.plumas-path-bird svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: plumas-flutter 0.9s ease-in-out infinite alternate;
+}
+
+.plumas-path-track button {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.plumas-path-track button i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, var(--foreground) 35%, transparent);
+  border-radius: 50%;
+  background: var(--background);
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plumas-path-track button[data-state="done"] i {
+  border-color: var(--sage);
+  background: var(--sage);
+}
+
+.plumas-path-track button[data-state="on"] {
+  color: var(--foreground);
+}
+
+.plumas-path-track button[data-state="on"] i {
+  border-color: var(--coral);
+  background: var(--coral);
+  transform: scale(1.25);
+}
+
+.plumas-path-track button[data-state="on"] i::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid var(--coral);
+  border-radius: 50%;
+  animation: plumas-ring 1.6s ease-out infinite;
+}
+
+.plumas-path-track button:hover,
+.plumas-path-track button:focus-visible {
+  color: var(--foreground);
+}
+
+.plumas-path-card {
+  position: relative;
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  min-height: 8rem;
+  margin-top: 2rem;
+}
+
+.plumas-path-num {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(3.4rem, 5vw, 4.6rem);
+  font-weight: 600;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--coral);
+  animation: plumas-num 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.plumas-path-body {
+  animation: plumas-slide 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.plumas-path-title {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.plumas-path-text {
+  margin-top: 0.5rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@keyframes plumas-rise {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.6em);
+  }
+}
+
+@keyframes plumas-slide {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateX(1.2rem);
+  }
+}
+
+@keyframes plumas-num {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4em) rotate(-8deg);
+  }
+}
+
+@keyframes plumas-tick {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}
+
+@keyframes plumas-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.plumas-reel-picks button::after {
+  transform-origin: left;
+}
+
+@keyframes plumas-hover {
+  to {
+    transform: translate(-3.6%, -6.5%) rotate(-3deg) scale(1.06);
+  }
+}
+
+@keyframes plumas-flutter {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes plumas-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ── Contact sentence ─────────────────────────────────────────────────── */
+
+.plumas-sentence {
+  position: relative;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  line-height: 1.7;
+}
+
+.plumas-sentence input,
+.plumas-sentence textarea {
+  min-width: 0;
+  border: 0;
+  border-bottom: 1.5px solid
+    color-mix(in srgb, var(--foreground) 30%, transparent);
+  background: transparent;
+  font: inherit;
+  font-style: italic;
+  color: var(--plumas-accent);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.plumas-sentence textarea {
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+}
+
+.plumas-sentence :is(input, textarea)::placeholder {
+  color: color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+
+.plumas-sentence :is(input, textarea):focus,
+.plumas-sentence :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--coral);
+}
+
+.plumas-sentence-wide {
+  display: block;
+}
+
+.plumas-sentence-error {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--plumas-accent);
+}
+
+/* Send button on the left, contact icons on the right */
+.plumas-send-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  line-height: 1.5;
+}
+
+.plumas-send {
+  margin-top: 0;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-size: 1rem;
+}
+
+.plumas-send:disabled {
+  opacity: 0.6;
+}
+
+.plumas-note {
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.plumas-note strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* ── Contacto: experience strip ───────────────────────────────────────── */
+
+.plumas-exp {
+  margin-top: 1.3rem;
+}
+
+.plumas-exp-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plumas-exp-viewport {
+  margin-top: 0.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.plumas-exp-track {
+  display: flex;
+  width: max-content;
+  animation: plumas-marquee 38s linear infinite;
+}
+
+.plumas-exp:hover .plumas-exp-track,
+html[data-still] .plumas-exp-track {
+  animation-play-state: paused;
+}
+
+.plumas-exp-row {
+  display: flex;
+  flex: none;
+}
+
+.plumas-exp-row li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding-right: 2.6rem;
+  white-space: nowrap;
+}
+
+.plumas-exp-row li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2rem;
+  border-radius: 50%;
+  background: var(--coral);
+  opacity: 0.6;
+  transform: translateY(-0.2em);
+}
+
+.plumas-exp-row b {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.plumas-exp-row span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@keyframes plumas-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Chrome: greeting, chapter dots, holiday toggle ───────────────────── */
+
+.plumas-scroll-hint {
+  position: absolute;
+  z-index: 25;
+  bottom: 1.4rem;
+  left: 50%;
+  display: flex;
+  translate: -50% 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.plumas-scroll-hint[data-hidden="true"] {
+  opacity: 0;
+}
+
+/* A line with a drop running down it, over and over */
+.plumas-scroll-hint i {
+  position: relative;
+  width: 1.5px;
+  height: 2.6rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.plumas-scroll-hint i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--coral);
+  animation: plumas-scroll 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes plumas-scroll {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.plumas-chapters {
+  position: absolute;
+  z-index: 30;
+  right: 1.75rem;
+  bottom: 1.4rem;
+  display: flex;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plumas-chapters button {
+  padding: 0.4rem 0;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.plumas-chapters button:hover,
+.plumas-chapters button[aria-current="step"] {
+  opacity: 1;
+  color: var(--plumas-accent);
+}
+
+.plumas-stage .season-toggle {
+  left: 1.5rem;
+  right: auto;
+  bottom: 1.2rem;
+}
+
+@media (max-width: 759px) {
+  /* The bird gets its own band under the header; the text sits below it */
+  .plumas-art {
+    inset: 4rem 0 auto;
+    height: 38svh;
+  }
+
+  .plumas-ov,
+  .plumas-ov-3 {
+    top: auto;
+    bottom: 5.5rem;
+    left: 6vw;
+    right: auto;
+    translate: none;
+  }
+
+  .plumas-chapters {
+    display: none;
+  }
+
+  .plumas-ov-2 .plumas-lead,
+  .plumas-ov-3 .plumas-lead {
+    display: none;
+  }
+
+  .plumas-reel {
+    margin-top: 1rem;
+  }
+
+  .plumas-reel-show {
+    margin-top: 0.8rem;
+  }
+
+  .plumas-reel-text {
+    font-size: 1.2rem;
+  }
+
+  .plumas-reel-picks {
+    gap: 0.2rem 0.8rem;
+  }
+
+  .plumas-path {
+    margin-top: 1rem;
+  }
+
+  .plumas-path-label {
+    display: none;
+  }
+
+  /* Contacto is the tallest chapter: keep it clear of the bird */
+  .plumas-ov-4 {
+    bottom: 4.2rem;
+  }
+
+  .plumas-ov-4 .plumas-eyebrow {
+    margin-bottom: 0.4rem;
+  }
+
+  .plumas-ov-4 .plumas-sentence {
+    font-size: 1.12rem;
+    line-height: 1.6;
+  }
+
+  .plumas-ov-4 .plumas-send-row {
+    margin-top: 0.8rem;
+  }
+
+  .plumas-ov-4 .plumas-note {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .plumas-exp {
+    margin-top: 0.8rem;
+  }
+
+  .plumas-exp-row b {
+    font-size: 1.1rem;
+  }
+
+  .plumas-exp-row span {
+    display: none;
+  }
+
+  .plumas-exp-row li::after {
+    margin-left: 1.4rem;
+  }
+
+  .plumas-exp-row li {
+    padding-right: 1.4rem;
+  }
+
+  .plumas-path-card {
+    margin-top: 1.2rem;
+    min-height: 7.4rem;
+  }
+
+  .plumas-scroll-hint span {
+    display: none;
+  }
+
+  .plumas-stats {
+    gap: 1rem 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plumas-exp-track {
+    width: auto;
+    animation: none;
+  }
+
+  .plumas-exp-viewport {
+    mask-image: none;
+  }
+
+  .plumas-exp-row {
+    flex-wrap: wrap;
+    gap: 0.3rem 0;
+  }
+
+  .plumas-exp-row[aria-hidden] {
+    display: none;
+  }
+
+  .plumas-reel *,
+  .plumas-path *,
+  .plumas-feather path {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .plumas-scroll-hint i::after {
+    animation: none;
+    transform: none;
+  }
+}

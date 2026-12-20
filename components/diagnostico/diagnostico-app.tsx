@@ -13,17 +13,23 @@ import type { Issue, ReportPreview } from "@/lib/diagnostico/types";
 import { AnalysisProgress } from "@/components/diagnostico/progress";
 import { Results } from "@/components/diagnostico/results";
 import { UrlForm } from "@/components/diagnostico/url-form";
+import { DiagBird } from "@/components/diagnostico/diag-bird";
 
 type State =
   | { status: "idle"; error?: string }
   | { status: "analyzing"; host: string }
   | { status: "done"; report: ReportPreview; unlocked: Issue[] | null };
 
-/** `initialUrl` comes from /diagnostico?url=tunegocio.es (links from the main site or emails). */
+/**
+ * `initialUrl` comes from /diagnostico?url=tunegocio.es (links from the main
+ * site or emails). `hero` is the page's title block, shown next to the bird.
+ */
 export const DiagnosticoApp = ({
   initialUrl = "",
+  hero,
 }: {
   initialUrl?: string;
+  hero?: React.ReactNode;
 }) => {
   const [state, setState] = useState<State>({ status: "idle" });
   const [defaultUrl, setDefaultUrl] = useState(initialUrl);
@@ -59,7 +65,15 @@ export const DiagnosticoApp = ({
   };
 
   return (
-    <div ref={topRef} className="scroll-mt-24">
+    <div
+      ref={topRef}
+      className="diag-app scroll-mt-24"
+      data-state={state.status}
+    >
+      <div className="diag-top">
+        {hero}
+        <DiagBird state={state.status} />
+      </div>
       {state.status === "idle" && (
         <UrlForm
           key={defaultUrl}

@@ -1,19 +1,5 @@
-import { Hero } from "@/components/sections/hero";
-import { Estudio } from "@/components/sections/estudio";
-import { Proyectos } from "@/components/sections/proyectos";
-import { Servicios } from "@/components/sections/servicios";
-import { Contacto } from "@/components/sections/contacto";
+import { Plumas } from "@/components/plumas/plumas";
 
-const Home = () => {
-  return (
-    <>
-      <Hero />
-      <Estudio />
-      <Proyectos />
-      <Servicios />
-      <Contacto />
-    </>
-  );
-};
+const Home = () => <Plumas />;
 
 export default Home;
