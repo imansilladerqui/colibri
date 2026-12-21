@@ -654,10 +654,7 @@ export const NOT_FOUND = {
     "El enlace está roto o la página ya no existe. Vuelve al inicio y el colibrí se recompone.",
   ctaHome: "Volver al inicio",
   alternatives: {
-    label: "O, si buscabas algo concreto:",
-    links: [
-      { href: "/diagnostico", label: "Analiza tu web gratis" },
-      { href: "/#contacto", label: "Cuéntanos tu proyecto" },
-    ],
+    label: "¿Tienes un proyecto en mente?",
+    links: [{ href: "/#contacto", label: "Cuéntanos tu proyecto" }],
   },
 } as const;
