@@ -57,6 +57,15 @@ export const CalculadoraComisiones = () => {
   );
   const result = useMemo(() => calcularComisiones(input), [input]);
 
+  /** The typed number lies outside the field's limits (it gets clamped). */
+  const outOfRange = (key: FieldKey) => {
+    const raw = values[key].trim();
+    if (raw === "") return false;
+    const n = Number(raw.replace(",", "."));
+    const { min, max } = COMISIONES_LIMITS[key];
+    return Number.isFinite(n) && (n < min || n > max);
+  };
+
   const markTouched = () => {
     if (touched.current) return;
     touched.current = true;
@@ -121,14 +130,31 @@ export const CalculadoraComisiones = () => {
                   max={max}
                   step={step}
                   value={values[key]}
+                  aria-invalid={outOfRange(key) || undefined}
+                  aria-describedby={
+                    outOfRange(key) ? `calc-${key}-range` : undefined
+                  }
                   onChange={(e) => {
                     markTouched();
                     setValues((v) => ({ ...v, [key]: e.target.value }));
                   }}
+                  onBlur={() =>
+                    // Snap to what the calculation actually uses (e.g. 150 % → 100 %).
+                    setValues((v) => ({ ...v, [key]: String(input[key]) }))
+                  }
                 />
                 {field.suffix && <span aria-hidden>{field.suffix}</span>}
               </div>
-              {"hint" in field && <p className="calc-hint">{field.hint}</p>}
+              {outOfRange(key) ? (
+                <p
+                  id={`calc-${key}-range`}
+                  className="calc-hint calc-range-warn"
+                >
+                  {C.outOfRange(min, max, field.suffix)}
+                </p>
+              ) : (
+                "hint" in field && <p className="calc-hint">{field.hint}</p>
+              )}
             </div>
           );
         })}
