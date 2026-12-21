@@ -67,7 +67,6 @@ export const GTM_EVENTS = {
   CONTACT_FORM_SUCCESS: "contact_form_success",
   CONTACT_FORM_ERROR: "contact_form_error",
   OUTBOUND_CLICK: "outbound_click",
-  MENU_TOGGLE: "menu_toggle",
   LOGO_CLICK: "logo_click",
   DIAGNOSTIC_START: "diagnostic_start",
   DIAGNOSTIC_COMPLETE: "diagnostic_complete",
@@ -91,7 +90,6 @@ export type GtmEventName = (typeof GTM_EVENTS)[keyof typeof GTM_EVENTS];
 
 export type GtmLocation =
   | "header"
-  | "header_mobile"
   | "footer"
   | "hero"
   | "contact"
@@ -233,22 +231,6 @@ export const trackOutboundClick = ({
     event: GTM_EVENTS.OUTBOUND_CLICK,
     link_url: linkUrl,
     link_text: linkText,
-    link_location: location,
-    ...getPageContext(),
-  });
-};
-
-export const trackMenuToggle = (open: boolean) => {
-  pushGtmEvent({
-    event: GTM_EVENTS.MENU_TOGGLE,
-    menu_state: open ? "open" : "close",
-    ...getPageContext(),
-  });
-};
-
-export const trackLogoClick = (location: GtmLocation) => {
-  pushGtmEvent({
-    event: GTM_EVENTS.LOGO_CLICK,
     link_location: location,
     ...getPageContext(),
   });

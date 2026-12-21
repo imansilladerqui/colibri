@@ -5,7 +5,6 @@ import "./globals.css";
 import { CookieConsent } from "@/components/analytics/cookie-consent";
 import { GtmTracker } from "@/components/analytics/gtm-tracker";
 import { LenisProvider } from "@/components/providers/lenis-provider";
-import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SEO, SITE } from "@/lib/constants";
 import { buildSiteJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
@@ -92,7 +91,6 @@ const RootLayout = ({
         <GtmTracker />
         <SeasonClockSync />
         <LenisProvider>
-          <Header />
           <main>{children}</main>
           <Footer />
         </LenisProvider>
