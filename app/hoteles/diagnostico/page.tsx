@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import {
+  buildHotelDiagnosticoJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo/json-ld";
 import { DIAGNOSTICO, DIAGNOSTICO_HOTEL as D, SITE } from "@/lib/constants";
 import { HotelDiagnosticoApp } from "@/components/hoteles/hotel-diagnostico-app";
 
@@ -41,6 +45,12 @@ const HotelDiagnosticoPage = async ({ searchParams }: PageProps) => {
         <ArrowLeft className="diag-home-arrow" aria-hidden />
         {DIAGNOSTICO.homeLink.label}
       </Link>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildHotelDiagnosticoJsonLd()),
+        }}
+      />
       <HotelDiagnosticoApp
         initialUrl={initialUrl}
         hero={

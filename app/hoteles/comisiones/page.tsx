@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { buildCalculadoraJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import {
   CALCULADORA_COMISIONES as C,
   DIAGNOSTICO,
@@ -35,6 +36,12 @@ const CalculadoraComisionesPage = () => (
       <ArrowLeft className="diag-home-arrow" aria-hidden />
       {DIAGNOSTICO.homeLink.label}
     </Link>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: serializeJsonLd(buildCalculadoraJsonLd()),
+      }}
+    />
     <header className="diag-hero">
       <p className="plumas-eyebrow">{C.hero.eyebrow}</p>
       <h1 className="diag-title">

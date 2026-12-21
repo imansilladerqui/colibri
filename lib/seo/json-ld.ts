@@ -1,6 +1,8 @@
 import {
+  CALCULADORA_COMISIONES,
   CONTACTO,
   DIAGNOSTICO,
+  DIAGNOSTICO_HOTEL,
   ESTUDIO,
   HERO,
   PROYECTOS,
@@ -88,13 +90,15 @@ export const buildSiteJsonLd = () => ({
   ] as const,
 });
 
-/** The free website check as a web app, offered by the studio. */
-export const buildDiagnosticoJsonLd = () => ({
+type FreeTool = { title: string; description: string; path: string };
+
+/** A free tool on the site as a web app, offered by the studio. */
+const buildFreeToolJsonLd = ({ title, description, path }: FreeTool) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: DIAGNOSTICO.meta.title,
-  url: `${SITE.url}/diagnostico`,
-  description: DIAGNOSTICO.meta.description,
+  name: title,
+  url: `${SITE.url}${path}`,
+  description,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   inLanguage: "es-ES",
@@ -102,6 +106,24 @@ export const buildDiagnosticoJsonLd = () => ({
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   provider: { "@id": ORG_ID },
 });
+
+/** The free website check. */
+export const buildDiagnosticoJsonLd = () =>
+  buildFreeToolJsonLd({ ...DIAGNOSTICO.meta, path: "/diagnostico" });
+
+/** The direct-booking diagnosis for hotels. */
+export const buildHotelDiagnosticoJsonLd = () =>
+  buildFreeToolJsonLd({
+    ...DIAGNOSTICO_HOTEL.meta,
+    path: DIAGNOSTICO_HOTEL.path,
+  });
+
+/** The OTA commission calculator for hotels. */
+export const buildCalculadoraJsonLd = () =>
+  buildFreeToolJsonLd({
+    ...CALCULADORA_COMISIONES.meta,
+    path: CALCULADORA_COMISIONES.path,
+  });
 
 /** JSON for a <script type="application/ld+json">, with "<" escaped so it cannot close the tag. */
 export const serializeJsonLd = (data: unknown) =>

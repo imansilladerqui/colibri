@@ -5,33 +5,30 @@ import {
   SITE,
 } from "@/lib/constants";
 
+// No lastModified: a build-time date marks every page as changed on each deploy,
+// which teaches crawlers to ignore it. Add real dates per page if they are tracked.
 const sitemap = (): MetadataRoute.Sitemap => {
   const baseUrl = SITE.url;
-  const lastModified = new Date();
 
   return [
-    { url: baseUrl, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: baseUrl, changeFrequency: "monthly", priority: 1 },
     {
       url: `${baseUrl}/diagnostico`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}${DIAGNOSTICO_HOTEL.path}`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}${CALCULADORA_COMISIONES.path}`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/cookies`,
-      lastModified,
       changeFrequency: "yearly",
       priority: 0.2,
     },

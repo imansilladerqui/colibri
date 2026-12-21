@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FAQ, SERVICIOS, SITE } from "@/lib/constants";
+import {
+  CALCULADORA_COMISIONES,
+  DIAGNOSTICO_HOTEL,
+  FAQ,
+  SERVICIOS,
+  SITE,
+} from "@/lib/constants";
 import { buildLlmsFullTxt, buildLlmsTxt } from "./llms";
 
 describe("llms.txt", () => {
@@ -19,6 +25,14 @@ describe("llms.txt", () => {
 });
 
 describe("llms-full.txt", () => {
+  it("describes the hotel tools with their links", () => {
+    const full = buildLlmsFullTxt();
+    [DIAGNOSTICO_HOTEL, CALCULADORA_COMISIONES].forEach((tool) => {
+      expect(full).toContain(`## ${tool.meta.title}`);
+      expect(full).toContain(`${SITE.url}${tool.path}`);
+    });
+  });
+
   it("answers every frequent question", () => {
     const full = buildLlmsFullTxt();
     FAQ.forEach((f) => {
