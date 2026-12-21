@@ -67,6 +67,7 @@ export type AnalyzeError =
   | "captcha_failed"
   | "unreachable"
   | "quota"
+  | "rate_limited"
   | "not_configured"
   | "failed";
 

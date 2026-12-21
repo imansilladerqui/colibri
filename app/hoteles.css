@@ -1,0 +1,258 @@
+/* /hoteles/diagnostico: a numbered checklist on the cream, its own look but
+   the same type and tokens as /diagnostico (.diag-*) and the calculator. */
+
+.hotel-app .diag-form {
+  margin-top: 2.6rem;
+}
+
+.hotel-results {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  max-width: 60rem;
+}
+
+.hotel-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  --score: var(--bad);
+}
+
+.hotel-summary[data-rating="good"] {
+  --score: var(--good);
+}
+
+.hotel-summary[data-rating="needs-improvement"] {
+  --score: var(--warn);
+}
+
+.hotel-score {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--score);
+  animation: plumas-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hotel-score span {
+  font-size: clamp(5rem, 12vw, 9rem);
+}
+
+.hotel-score small {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: var(--muted);
+}
+
+.hotel-rating {
+  margin-top: 0.5rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--score);
+}
+
+.hotel-summary-text .diag-lead {
+  margin-top: 0.7rem;
+}
+
+/* Status colours shared by every piece below. */
+.hotel-results [data-status] {
+  --status: var(--muted);
+}
+
+.hotel-results [data-status="ok"] {
+  --status: var(--good);
+}
+
+.hotel-results [data-status="warn"] {
+  --status: var(--warn);
+}
+
+.hotel-results [data-status="bad"] {
+  --status: var(--bad);
+}
+
+/* Tally: one bar split by status, counts underneath. */
+.hotel-tally {
+  margin-top: 1.6rem;
+  max-width: 30rem;
+}
+
+.hotel-tally-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.hotel-tally-bar span {
+  flex-basis: 0;
+  border-radius: 999px;
+  background: var(--status);
+  transform-origin: left;
+  animation: hotel-grow 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hotel-tally-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.hotel-tally-counts strong {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--status);
+}
+
+@keyframes hotel-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Groups */
+.hotel-group-title {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Problems: big, numbered, a colour rule on the left. */
+.hotel-problem {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 2rem 0 2rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  box-shadow: inset 3px 0 0 var(--status);
+  animation: plumas-rise 0.7s calc(var(--i) * 90ms)
+    cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hotel-problem-num {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--status);
+}
+
+.hotel-check-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--status);
+}
+
+.hotel-check-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status);
+}
+
+.hotel-problem-title {
+  margin-top: 0.45rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.hotel-problem-finding {
+  margin-top: 0.6rem;
+  max-width: 44rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.hotel-problem-why {
+  margin-top: 0.6rem;
+  max-width: 44rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* What already works: compact, two columns. */
+.hotel-fines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
+.hotel-fine {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hotel-fine-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.hotel-fine-tag {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.hotel-fine-finding {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hotel-results .diag-end {
+  gap: 0.8rem;
+}
+
+@media (max-width: 759px) {
+  .hotel-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .hotel-problem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-left: 1.1rem;
+  }
+
+  .hotel-fines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotel-score,
+  .hotel-problem,
+  .hotel-tally-bar span {
+    animation: none;
+  }
+}

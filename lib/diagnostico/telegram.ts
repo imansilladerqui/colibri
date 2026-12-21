@@ -43,25 +43,21 @@ const leadMessage = (report: Report, email: string, name?: string) => {
 };
 
 /**
- * Sends the lead to a Telegram chat via the Bot API. Never throws: a failed
- * notification must not block the visitor from getting their report.
+ * Sends an HTML message to the studio's Telegram chat via the Bot API. Never
+ * throws: a failed notification must not block the visitor. `tag` prefixes
+ * the logs.
  */
-export const notifyLeadOnTelegram = async ({
-  report,
-  email,
-  name,
-}: {
-  report: Report;
-  email: string;
-  name?: string;
-}): Promise<boolean> => {
+export const sendTelegramMessage = async (
+  text: string,
+  tag = "[notifyLeadOnTelegram]",
+): Promise<boolean> => {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
   if (!token || !chatId) {
     // Only one of the two set is a misconfiguration (e.g. chat ID forgotten in Vercel).
     if (token || chatId) {
       console.warn(
-        "[notifyLeadOnTelegram] TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are both required; lead not sent to Telegram.",
+        `${tag} TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are both required; lead not sent to Telegram.`,
       );
     }
     return false;
@@ -75,7 +71,7 @@ export const notifyLeadOnTelegram = async ({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text: leadMessage(report, email, name),
+          text,
           parse_mode: "HTML",
           link_preview_options: { is_disabled: true },
         }),
@@ -83,16 +79,23 @@ export const notifyLeadOnTelegram = async ({
       },
     );
     if (!response.ok) {
-      console.error(
-        "[notifyLeadOnTelegram]",
-        response.status,
-        await response.text(),
-      );
+      console.error(tag, response.status, await response.text());
       return false;
     }
     return true;
   } catch (error) {
-    console.error("[notifyLeadOnTelegram]", error);
+    console.error(tag, error);
     return false;
   }
 };
+
+/** Sends a diagnosis lead to the studio's Telegram chat. Never throws. */
+export const notifyLeadOnTelegram = ({
+  report,
+  email,
+  name,
+}: {
+  report: Report;
+  email: string;
+  name?: string;
+}): Promise<boolean> => sendTelegramMessage(leadMessage(report, email, name));

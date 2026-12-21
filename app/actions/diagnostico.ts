@@ -5,6 +5,8 @@ import { saveLeadToBrevo } from "@/lib/diagnostico/brevo";
 import { sendLeadEmails } from "@/lib/diagnostico/email";
 import { notifyLeadOnTelegram } from "@/lib/diagnostico/telegram";
 import { analyzeUrl, PsiError } from "@/lib/diagnostico/psi";
+import { takeRateLimit } from "@/lib/rate-limit";
+import { reachableUrl } from "@/lib/hoteles/fetch-page";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { normalizeUrl } from "@/lib/diagnostico/url";
 import type {
@@ -23,6 +25,22 @@ const toPreview = ({ issues, ...rest }: Report): ReportPreview => ({
   hiddenIssues: Math.max(0, issues.length - FREE_ISSUES),
 });
 
+/**
+ * PageSpeed on the address as typed (https by default). If PageSpeed can't
+ * open it and the site only answers over plain http, analyze that instead.
+ */
+const analyzeWithHttpFallback = async (url: string) => {
+  try {
+    return await analyzeUrl(url);
+  } catch (error) {
+    if (!(error instanceof PsiError) || error.kind !== "unreachable")
+      throw error;
+    const reachable = await reachableUrl(url);
+    if (reachable === url || !reachable.startsWith("http://")) throw error;
+    return analyzeUrl(reachable);
+  }
+};
+
 export const analyzeSite = async (input: {
   url: string;
   turnstileToken?: string;
@@ -34,8 +52,12 @@ export const analyzeSite = async (input: {
     return { ok: false, error: "captcha_failed" };
   }
 
+  if (!(await takeRateLimit("diagnostico"))) {
+    return { ok: false, error: "rate_limited" };
+  }
+
   try {
-    return { ok: true, report: toPreview(await analyzeUrl(url)) };
+    return { ok: true, report: toPreview(await analyzeWithHttpFallback(url)) };
   } catch (error) {
     if (error instanceof PsiError) {
       console.error("[analyzeSite]", error.kind, error.message);
@@ -87,7 +109,7 @@ export const requestFullReport = async (
 
   let report: Report;
   try {
-    report = await analyzeUrl(url);
+    report = await analyzeWithHttpFallback(url);
   } catch (error) {
     console.error("[requestFullReport] analysis", error);
     return { ok: false, error: "analysis_failed" };

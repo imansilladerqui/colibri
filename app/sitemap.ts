@@ -1,5 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/constants";
+import {
+  CALCULADORA_COMISIONES,
+  DIAGNOSTICO_HOTEL,
+  SITE,
+} from "@/lib/constants";
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const baseUrl = SITE.url;
@@ -12,6 +16,18 @@ const sitemap = (): MetadataRoute.Sitemap => {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}${DIAGNOSTICO_HOTEL.path}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}${CALCULADORA_COMISIONES.path}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/cookies`,

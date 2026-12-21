@@ -189,7 +189,7 @@
 .diag-submit:hover:not(:disabled),
 .diag-submit:focus-visible {
   gap: 1rem;
-  background: var(--plumas-accent);
+  background: var(--accent-strong);
 }
 
 .diag-submit:disabled {

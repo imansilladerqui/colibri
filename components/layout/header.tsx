@@ -17,10 +17,15 @@ import { Button } from "@/components/ui/button";
 export const Header = () => {
   const [open, setOpen] = useState(false);
 
-  // The home page and /diagnostico have no header (the home has its own
-  // chapter nav).
+  // The home page, /diagnostico and the hotel tools have no header (the home
+  // has its own chapter nav).
   const pathname = usePathname();
-  if (pathname === "/" || pathname === "/diagnostico") return null;
+  if (
+    pathname === "/" ||
+    pathname === "/diagnostico" ||
+    pathname.startsWith("/hoteles")
+  )
+    return null;
 
   return (
     <header className="site-header glass fixed inset-x-0 top-0 z-50">

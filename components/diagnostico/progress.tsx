@@ -5,9 +5,16 @@ import { DIAGNOSTICO } from "@/lib/constants";
 
 const STEP_MS = 4_500;
 
-export const AnalysisProgress = ({ host }: { host: string }) => {
+export const AnalysisProgress = ({
+  host,
+  steps = DIAGNOSTICO.progress,
+  note = DIAGNOSTICO.progressNote,
+}: {
+  host: string;
+  steps?: readonly string[];
+  note?: string;
+}) => {
   const [step, setStep] = useState(0);
-  const steps = DIAGNOSTICO.progress;
 
   useEffect(() => {
     const id = window.setInterval(
@@ -35,7 +42,7 @@ export const AnalysisProgress = ({ host }: { host: string }) => {
           ))}
         </ol>
       </div>
-      <p className="diag-note">{DIAGNOSTICO.progressNote}</p>
+      <p className="diag-note">{note}</p>
     </div>
   );
 };

@@ -9,7 +9,17 @@ const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
 );
 
+type UrlFormCopy = {
+  inputLabel: string;
+  inputPlaceholder: string;
+  submit: string;
+  submitting: string;
+  trust: readonly string[];
+};
+
 type UrlFormProps = {
+  /** Texts; the general diagnosis's by default. */
+  copy?: UrlFormCopy;
   defaultUrl?: string;
   busy: boolean;
   error?: string | null;
@@ -17,6 +27,7 @@ type UrlFormProps = {
 };
 
 export const UrlForm = ({
+  copy = DIAGNOSTICO.hero,
   defaultUrl = "",
   busy,
   error,
@@ -24,7 +35,6 @@ export const UrlForm = ({
 }: UrlFormProps) => {
   const [url, setUrl] = useState(defaultUrl);
   const [token, setToken] = useState<string | null>(null);
-  const copy = DIAGNOSTICO.hero;
   const waitingForCaptcha = turnstileEnabled && !token;
 
   return (

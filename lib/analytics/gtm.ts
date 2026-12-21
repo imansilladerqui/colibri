@@ -76,6 +76,15 @@ export const GTM_EVENTS = {
   LEAD_SUBMIT: "diagnostic_lead_submit",
   LEAD_SUCCESS: "generate_lead",
   LEAD_ERROR: "diagnostic_lead_error",
+  CALCULATOR_START: "calculator_start",
+  CALCULATOR_RESULT: "calculator_result",
+  CALCULATOR_LEAD_START: "calculator_lead_start",
+  CALCULATOR_LEAD_ERROR: "calculator_lead_error",
+  HOTEL_DIAGNOSTIC_START: "hotel_diagnostic_start",
+  HOTEL_DIAGNOSTIC_COMPLETE: "hotel_diagnostic_complete",
+  HOTEL_DIAGNOSTIC_ERROR: "hotel_diagnostic_error",
+  HOTEL_LEAD_START: "hotel_diagnostic_lead_start",
+  HOTEL_LEAD_ERROR: "hotel_diagnostic_lead_error",
 } as const;
 
 export type GtmEventName = (typeof GTM_EVENTS)[keyof typeof GTM_EVENTS];
@@ -86,7 +95,8 @@ export type GtmLocation =
   | "footer"
   | "hero"
   | "contact"
-  | "chapters";
+  | "chapters"
+  | "calculadora";
 
 export type GtmEventPayload = {
   event: GtmEventName | string;
@@ -293,3 +303,96 @@ export const trackLeadSuccess = (overall: number) =>
 
 export const trackLeadError = (error: string) =>
   diagnosticEvent(GTM_EVENTS.LEAD_ERROR, { error_type: error });
+
+// --- Calculadora de comisiones (/hoteles/comisiones) ---
+
+export const trackCalculatorStart = () =>
+  pushGtmEvent({
+    event: GTM_EVENTS.CALCULATOR_START,
+    form_name: "calculadora_comisiones",
+    ...getPageContext(),
+  });
+
+export const trackCalculatorResult = (p: {
+  portal: string;
+  rooms: number;
+  otaShare: number;
+  yearlyCommission: number;
+}) =>
+  pushGtmEvent({
+    event: GTM_EVENTS.CALCULATOR_RESULT,
+    form_name: "calculadora_comisiones",
+    portal: p.portal,
+    rooms: p.rooms,
+    ota_share: p.otaShare,
+    yearly_commission: Math.round(p.yearlyCommission),
+    ...getPageContext(),
+  });
+
+export const trackCalculatorLeadStart = () =>
+  pushGtmEvent({
+    event: GTM_EVENTS.CALCULATOR_LEAD_START,
+    form_name: "calculadora_comisiones",
+    ...getPageContext(),
+  });
+
+/** Same key event as the diagnosis lead (`generate_lead`), told apart by form_name. */
+export const trackCalculatorLeadSuccess = (p: {
+  portal: string;
+  yearlyCommission: number;
+}) =>
+  pushGtmEvent({
+    event: GTM_EVENTS.LEAD_SUCCESS,
+    form_name: "calculadora_comisiones",
+    portal: p.portal,
+    yearly_commission: Math.round(p.yearlyCommission),
+    ...getPageContext(),
+  });
+
+export const trackCalculatorLeadError = (error: string) =>
+  pushGtmEvent({
+    event: GTM_EVENTS.CALCULATOR_LEAD_ERROR,
+    form_name: "calculadora_comisiones",
+    error_type: error,
+    ...getPageContext(),
+  });
+
+// --- Diagnóstico de hoteles (/hoteles/diagnostico) ---
+
+const hotelEvent = (
+  event: GtmEventName,
+  payload: Omit<GtmEventPayload, "event"> = {},
+) =>
+  pushGtmEvent({
+    event,
+    form_name: "diagnostico_hotel",
+    ...payload,
+    ...getPageContext(),
+  });
+
+export const trackHotelDiagnosticStart = (host: string) =>
+  hotelEvent(GTM_EVENTS.HOTEL_DIAGNOSTIC_START, { site_host: host });
+
+export const trackHotelDiagnosticComplete = (p: {
+  host: string;
+  score: number;
+  engine?: string;
+}) =>
+  hotelEvent(GTM_EVENTS.HOTEL_DIAGNOSTIC_COMPLETE, {
+    site_host: p.host,
+    overall_score: p.score,
+    booking_engine: p.engine ?? "none",
+  });
+
+export const trackHotelDiagnosticError = (error: string) =>
+  hotelEvent(GTM_EVENTS.HOTEL_DIAGNOSTIC_ERROR, { error_type: error });
+
+export const trackHotelLeadStart = () =>
+  hotelEvent(GTM_EVENTS.HOTEL_LEAD_START);
+
+/** Same key event as the other leads (`generate_lead`), told apart by form_name. */
+export const trackHotelLeadSuccess = (score: number) =>
+  hotelEvent(GTM_EVENTS.LEAD_SUCCESS, { overall_score: score });
+
+export const trackHotelLeadError = (error: string) =>
+  hotelEvent(GTM_EVENTS.HOTEL_LEAD_ERROR, { error_type: error });
