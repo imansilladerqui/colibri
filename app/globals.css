@@ -4,12 +4,17 @@
 @import "./plumas.css";
 /* The free website check page (app/diagnostico) */
 @import "./diagnostico.css";
+@import "./calculadora.css";
+/* Hotel tools: diagnóstico de reservas directas (app/hoteles/diagnostico) */
+@import "./hoteles.css";
 
 :root {
   --background: #f9f5eb;
   --foreground: #1a4d4e;
   --muted: #4a5f5e;
   --accent: #e67e66;
+  /* Coral dark enough for cream text on it (button hovers outside the home). */
+  --accent-strong: #b4532f;
   --accent-text: #1a4d4e;
   --accent-secondary: #8ba888;
   --highlight: #d4a346;

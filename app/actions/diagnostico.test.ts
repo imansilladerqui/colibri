@@ -10,6 +10,12 @@ const mocks = vi.hoisted(() => ({
   verifyTurnstileToken: vi.fn(),
 }));
 
+const rateLimit = vi.hoisted(() => ({
+  takeRateLimit: vi.fn(async () => true),
+}));
+vi.mock("@/lib/rate-limit", () => rateLimit);
+const fetchPage = vi.hoisted(() => ({ reachableUrl: vi.fn() }));
+vi.mock("@/lib/hoteles/fetch-page", () => fetchPage);
 vi.mock("@/lib/diagnostico/psi", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/diagnostico/psi")>()),
   analyzeUrl: mocks.analyzeUrl,
@@ -33,6 +39,8 @@ const { analyzeSite, requestFullReport } =
 beforeEach(() => {
   for (const fn of Object.values(mocks)) fn.mockReset();
   mocks.verifyTurnstileToken.mockResolvedValue(true);
+  fetchPage.reachableUrl.mockReset();
+  fetchPage.reachableUrl.mockImplementation(async (url: string) => url);
   mocks.analyzeUrl.mockResolvedValue(report());
   mocks.sendLeadEmails.mockResolvedValue({ ok: true });
   mocks.notifyLeadOnTelegram.mockResolvedValue(false);
@@ -41,6 +49,35 @@ beforeEach(() => {
 });
 
 describe("analyzeSite", () => {
+  it("retries over http when the site only answers there", async () => {
+    mocks.analyzeUrl
+      .mockRejectedValueOnce(new PsiError("unreachable", "no https"))
+      .mockResolvedValueOnce(report());
+    fetchPage.reachableUrl.mockResolvedValueOnce("http://tunegocio.es/");
+    await expect(analyzeSite({ url: "tunegocio.es" })).resolves.toMatchObject({
+      ok: true,
+    });
+    expect(mocks.analyzeUrl).toHaveBeenLastCalledWith("http://tunegocio.es/");
+  });
+
+  it("keeps the error when http doesn't help", async () => {
+    mocks.analyzeUrl.mockRejectedValue(new PsiError("unreachable", "down"));
+    fetchPage.reachableUrl.mockResolvedValueOnce("https://tunegocio.es/");
+    await expect(analyzeSite({ url: "tunegocio.es" })).resolves.toEqual({
+      ok: false,
+      error: "unreachable",
+    });
+  });
+
+  it("stops visitors over the hourly limit", async () => {
+    rateLimit.takeRateLimit.mockResolvedValueOnce(false);
+    await expect(analyzeSite({ url: "tunegocio.es" })).resolves.toEqual({
+      ok: false,
+      error: "rate_limited",
+    });
+    expect(mocks.analyzeUrl).not.toHaveBeenCalled();
+  });
+
   it("rejects an invalid URL before doing anything", async () => {
     await expect(analyzeSite({ url: "localhost" })).resolves.toEqual({
       ok: false,

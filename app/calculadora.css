@@ -1,0 +1,197 @@
+/* /hoteles/comisiones in the /diagnostico style: text on the cream, no cards.
+   Reuses .diag, .diag-field, .diag-label, .diag-submit… from diagnostico.css. */
+
+.calc {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  max-width: 60rem;
+  margin-top: 3rem;
+}
+
+.calc-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+}
+
+/* Each field spans three rows of the form's grid (label, input, hint) and
+   shares them through subgrid: a label on two lines pushes the whole row's
+   inputs down together, so they stay aligned. */
+.calc-field {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0.4rem;
+}
+
+.calc-field label {
+  align-self: end;
+}
+
+.calc-field .calc-hint {
+  margin-top: 0;
+}
+
+.calc-input {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.calc-input input {
+  width: 100%;
+  padding: 0.35rem 0;
+  font-size: 1.6rem;
+  -moz-appearance: textfield;
+}
+
+.calc-input input::-webkit-outer-spin-button,
+.calc-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.calc-input span {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+.calc-hint {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.calc-big {
+  margin-top: 0.3rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--coral);
+}
+
+.calc-monthly {
+  margin-top: 0.6rem;
+  font-size: 1.05rem;
+  color: var(--foreground);
+}
+
+.calc-nights {
+  margin-top: 1.4rem;
+  max-width: 28rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.calc-saving {
+  align-self: end;
+}
+
+.calc-range {
+  width: 100%;
+  margin-top: 1rem;
+  accent-color: var(--coral);
+}
+
+.calc-saving-text {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.calc-saving-text strong {
+  display: block;
+  margin: 0.2rem 0;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--good);
+}
+
+.calc-cta {
+  max-width: 40rem;
+}
+
+.calc-cta-button {
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 759px) {
+  .calc-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1.4rem;
+  }
+
+  .calc-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Portal picker */
+.calc-portal-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.calc-portal {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--foreground);
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    color 0.3s;
+}
+
+.calc-portal:hover,
+.calc-portal:focus-visible {
+  border-color: var(--coral);
+}
+
+.calc-portal.is-active {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.calc-success {
+  margin-top: 1.4rem;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--good);
+}
+
+.calc-cta .diag-gate-form {
+  margin-top: 1.6rem;
+}
+
+/* Button right under the consent checkbox (the grid gap is 1.8rem). */
+.calc-submit-row {
+  margin-top: -1rem;
+}
+
+/* Error message right under the consent checkbox, not a full grid gap away. */
+.calc-cta .diag-gate-form .diag-error {
+  margin-top: -1.2rem;
+}

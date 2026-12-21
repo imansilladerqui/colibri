@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Marketing site for **Estudio Colibrí** (digital products studio, Barcelona). Single-page app: the home is `Plumas` (`components/plumas/`), a sticky stage where the logo's 13 colour layers recompose while scrolling (GSAP ScrollTrigger). Five chapters, `inicio` → `estudio` → `proyectos` → `servicios` → `contacto`: each scroll gesture (wheel, swipe, arrow keys) moves one chapter, which then holds for a moment. Their ids sit on scroll bands, and `setSectionNavigator` (`lib/scroll.ts`) lets `scrollToSection` land on a chapter with the same GTM tracking. The home has no header. Copy in `CHAPTERS`, `HERO`, `ESTUDIO`, … and the contact sentence in `CONTACTO.sentence`.
 - UI copy is **Spanish** and lives in `lib/constants.ts` (`SITE`, `HERO`, `NAV`, `ESTUDIO`, etc.). Do not invent marketing copy in components; add or change strings in constants.
-- In-page nav uses hash sections (`#estudio`, `#proyectos`, …). Use `scrollToSection` from `lib/scroll.ts` and `NavLink` with `gtmLocation` where tracking applies — do not add full page routes unless explicitly requested. Exception: `/diagnostico` (`app/diagnostico/page.tsx`), the free website diagnosis lead magnet.
+- In-page nav uses hash sections (`#estudio`, `#proyectos`, …). Use `scrollToSection` from `lib/scroll.ts` and `NavLink` with `gtmLocation` where tracking applies — do not add full page routes unless explicitly requested. Exception: `/diagnostico` (`app/diagnostico/page.tsx`), the free website diagnosis lead magnet. And the hotel tools `/hoteles/comisiones` (commission calculator) and `/hoteles/diagnostico` (direct-booking diagnosis): public and in the sitemap, but never linked from the nav.
 
 ## Code style
 
@@ -46,8 +46,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Logic in `lib/diagnostico/` (PageSpeed, scoring, Resend, Telegram, Brevo, antispam), server actions in `app/actions/diagnostico.ts`, UI in `components/diagnostico/`, copy in `DIAGNOSTICO` (`lib/constants.ts`).
 - Leads go to the studio inbox (Resend), Brevo (list `BREVO_LIST_ID`) and Telegram (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, bot @colibriagencybot). The bot only sends; it cannot message a chat until someone writes to it first.
 - Tests: Vitest + Testing Library next to the code (`*.test.ts(x)`); run `pnpm test`. See `TESTING.md`.
+- Both analyses (`analyzeSite`, `analyzeHotelSite`) allow 5 runs per IP and tool, with no time window (production only; no limit in `pnpm dev`) (`takeRateLimit`, `lib/rate-limit.ts`), checked after Turnstile. Counters live in Upstash Redis when `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` are set, otherwise in each instance's memory (reset when it restarts).
 - **Pending (not set up yet):**
   - Booking a call (Cal.com / Calendly): on hold. The results page and the report email have no call offer.
+
+## Calculadora de comisiones (`/hoteles/comisiones`)
+
+- Pure calculation and portal list (Booking, Expedia, Airbnb, varios) in `lib/calculadora/comisiones.ts`; runs in the browser. UI in `components/calculadora/`, copy in `CALCULADORA_COMISIONES` (`lib/constants.ts`).
+- "Pedir mi cálculo real" form → `requestCalculoReal` (`app/actions/calculadora.ts`, same antispam and Turnstile as the diagnosis) → `captureCalculadoraLead` (`lib/calculadora/lead.ts`): Telegram, studio inbox (Resend) and Brevo, reusing `sendTelegramMessage` and `saveContactToBrevo`. Optional Brevo attributes: `HOTEL` (text), `COMISIONES_ANUALES` (number).
+
+## Diagnóstico de hoteles (`/hoteles/diagnostico`)
+
+- Reads the hotel's home page server-side (`lib/hoteles/fetch-page.ts`: SSRF guard with DNS check on every redirect, 10 s timeout, 1.5 MB cap) and runs pure checks in `lib/hoteles/checks.ts`: own booking engine (known engines by domain, `BOOKING_ENGINES`), visible booking button, "book direct" advantage, mobile speed (PageSpeed via `analyzeUrl`), hotel schema.org, links to portals, phone/WhatsApp. Weighted score; unknown checks are left out. `lib/hoteles/analyze.ts` combines them with a 1 h cache.
+- Server actions in `app/actions/hotel-diagnostico.ts` (`analyzeHotelSite`, `requestHotelReview`), UI in `components/hoteles/`, copy in `DIAGNOSTICO_HOTEL`. The lead form `HotelLeadForm` (`components/hoteles/hotel-lead-form.tsx`, copy `HOTEL_LEAD_FORM`) is shared with the calculator.
+- Leads: `captureHotelDiagnosticLead` (`lib/hoteles/lead.ts`) → Telegram, studio inbox (`emailStudioInbox`, `lib/hoteles/notify.ts`) and Brevo. Optional Brevo attributes: `HOTEL` (text), `NOTA_RESERVAS_DIRECTAS` (number).
+- GTM: `hotel_diagnostic_start|complete|error`, `hotel_diagnostic_lead_start|error`, and `generate_lead` with `form_name: diagnostico_hotel`.
 
 ## Scope
 

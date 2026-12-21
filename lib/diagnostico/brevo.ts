@@ -36,17 +36,20 @@ const upsertContact = (
   });
 
 /**
- * Saves (or updates) the lead as a Brevo contact in BREVO_LIST_ID. Never
- * throws: storing the lead must not block the visitor from getting their report.
+ * Saves (or updates) a contact in BREVO_LIST_ID with `core` attributes, plus
+ * `optional` ones when they exist in Brevo. Never throws: storing the lead
+ * must not block the visitor. `tag` prefixes the logs.
  */
-export const saveLeadToBrevo = async ({
-  report,
+export const saveContactToBrevo = async ({
   email,
-  name,
+  core,
+  optional,
+  tag = "[saveLeadToBrevo]",
 }: {
-  report: Report;
   email: string;
-  name?: string;
+  core: Record<string, unknown>;
+  optional: Record<string, unknown>;
+  tag?: string;
 }): Promise<boolean> => {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   const listId = Number(process.env.BREVO_LIST_ID);
@@ -57,38 +60,43 @@ export const saveLeadToBrevo = async ({
     updateEnabled: true,
     ...(Number.isInteger(listId) && listId > 0 ? { listIds: [listId] } : {}),
   };
-  const core = coreAttributes(report, name);
 
   try {
     let response = await upsertContact(apiKey, {
       ...base,
-      attributes: { ...core, ...diagnosticAttributes(report) },
+      attributes: { ...core, ...optional },
     });
 
     // Optional attributes not created in Brevo yet: save the contact without them.
     if (response.status === 400) {
       const detail = await response.text();
-      console.warn(
-        "[saveLeadToBrevo] retrying without custom attributes:",
-        detail,
-      );
-      response = await upsertContact(apiKey, {
-        ...base,
-        attributes: core,
-      });
+      console.warn(`${tag} retrying without custom attributes:`, detail);
+      response = await upsertContact(apiKey, { ...base, attributes: core });
     }
 
     if (!response.ok) {
-      console.error(
-        "[saveLeadToBrevo]",
-        response.status,
-        await response.text(),
-      );
+      console.error(tag, response.status, await response.text());
       return false;
     }
     return true;
   } catch (error) {
-    console.error("[saveLeadToBrevo]", error);
+    console.error(tag, error);
     return false;
   }
 };
+
+/** Saves a diagnosis lead as a Brevo contact. Never throws. */
+export const saveLeadToBrevo = ({
+  report,
+  email,
+  name,
+}: {
+  report: Report;
+  email: string;
+  name?: string;
+}): Promise<boolean> =>
+  saveContactToBrevo({
+    email,
+    core: coreAttributes(report, name),
+    optional: diagnosticAttributes(report),
+  });

@@ -311,6 +311,8 @@ export const DIAGNOSTICO = {
       "No hemos podido abrir esa web. Comprueba la dirección o que la web esté publicada.",
     quota:
       "Ahora mismo hay muchos análisis en curso. Inténtalo de nuevo en unos minutos.",
+    rate_limited:
+      "Has llegado al máximo de análisis gratuitos. Escríbenos y lo miramos contigo.",
     not_configured:
       "El diagnóstico no está disponible ahora mismo. Escríbenos y lo hacemos por ti.",
     failed: "Algo ha fallado durante el análisis. Inténtalo de nuevo.",
@@ -385,4 +387,249 @@ export const DIAGNOSTICO = {
   },
   disclaimer:
     "Diagnóstico automático basado en Google PageSpeed Insights (Lighthouse) y en el informe de experiencia de usuarios de Chrome (CrUX). Las pruebas automáticas detectan una parte de los problemas; una auditoría manual completa la evaluación.",
+} as const;
+
+/** /hoteles/comisiones: commission calculator for small hotels (not in the nav). */
+export const CALCULADORA_COMISIONES = {
+  path: "/hoteles/comisiones",
+  meta: {
+    title: "Calculadora de comisiones de Booking y Expedia",
+    description:
+      "Calcula cuánto paga tu hotel cada año en comisiones a Booking, Expedia y otros portales, y cuánto recuperarías vendiendo más en directo.",
+  },
+  hero: {
+    eyebrow: "Calculadora gratuita · Para hoteles independientes",
+    headline: "¿Cuánto le pagas",
+    headlineAccent: "a los portales cada año?",
+    tagline:
+      "Elige tu portal, pon los datos de tu hotel y mira, en euros, cuánto se va en comisiones y cuánto podrías recuperar.",
+  },
+  portalLabel: "¿De qué portal te llegan más reservas?",
+  portalHint:
+    "Booking y Expedia no publican su comisión: cada hotel tiene la suya en su contrato. Ponemos la habitual; si conoces la tuya, cámbiala.",
+  fields: {
+    habitaciones: { label: () => "Habitaciones", suffix: "" },
+    tarifa: { label: () => "Tarifa media por noche", suffix: "€" },
+    ocupacion: { label: () => "Ocupación anual", suffix: "%" },
+    cuotaOta: { label: () => "Reservas que llegan por portales", suffix: "%" },
+    comision: { label: () => "Comisión media del portal", suffix: "%" },
+    costeDirecto: {
+      label: () => "Coste de la venta directa",
+      suffix: "%",
+      hint: "Pasarela de pago y anuncios",
+    },
+  },
+  results: {
+    yearly: (portal: string) => `Pagas a ${portal} al año`,
+    monthly: "Al mes",
+    nights: (n: string, portal: string) =>
+      `Trabajáis unas ${n} noches al año solo para pagar a ${portal}.`,
+    sliderLabel: (portal: string) =>
+      `Puntos que pasarías de ${portal} a venta directa`,
+    saving: (points: number) =>
+      `Pasando ${points} puntos a venta directa recuperaríais`,
+    savingSuffix: "al año",
+    revenue: (euros: string) =>
+      `Sobre unos ingresos de habitación de ${euros} al año.`,
+  },
+  lead: {
+    heading: "¿Quieres el cálculo con tus reservas reales?",
+    text: "Te lo hacemos gratis con el export de reservas de tu PMS, y te enseñamos de dónde sale cada euro. Déjanos tus datos y te escribimos.",
+    submit: "Pedir mi cálculo real",
+    success:
+      "¡Recibido! Te escribimos en menos de 24 horas laborables para pedirte el export de reservas.",
+    consent:
+      "Acepto que Estudio Colibrí me contacte en relación con este cálculo. Puedo darme de baja en cualquier momento.",
+  },
+  disclaimer:
+    "Estimación orientativa con los datos que introduces. El cálculo se hace en tu navegador: solo nos llegan tus datos si nos pides el cálculo real.",
+} as const;
+
+/** /hoteles/diagnostico: direct-booking check of a hotel's website (not in the nav). */
+export const DIAGNOSTICO_HOTEL = {
+  path: "/hoteles/diagnostico",
+  meta: {
+    title: "Diagnóstico de reservas directas para hoteles",
+    description:
+      "Analiza gratis la web de tu hotel: motor de reservas, botón de reservar, ventaja de reservar directo, velocidad en el móvil y datos para Google.",
+  },
+  hero: {
+    eyebrow: "Diagnóstico gratuito · Para hoteles independientes",
+    headline: "¿Por qué no te",
+    headlineAccent: "reservan directo?",
+    tagline:
+      "Pon la web de tu hotel y te decimos qué está mandando a tus huéspedes a los portales.",
+  },
+  form: {
+    inputLabel: "Web de tu hotel",
+    inputPlaceholder: "tuhotel.com",
+    submit: "Analizar mi hotel",
+    submitting: "Analizando…",
+    trust: ["Gratis", "Medido en móvil", "Sin registro"],
+  },
+  progress: [
+    "Abriendo la web de tu hotel…",
+    "Buscando tu motor de reservas…",
+    "Comprobando el botón de reservar…",
+    "Mirando si se ve la ventaja de reservar directo…",
+    "Midiendo la velocidad en un móvil…",
+    "Revisando lo que Google sabe de tu hotel…",
+    "Preparando tu informe…",
+  ],
+  progressNote: "Suele tardar entre 20 y 40 segundos.",
+  errors: {
+    invalid_url:
+      "Esa dirección no parece válida. Prueba con algo como tuhotel.com",
+    captcha_failed:
+      "No hemos podido verificar que no eres un robot. Inténtalo de nuevo.",
+    unreachable:
+      "No hemos podido abrir esa web. Comprueba la dirección o que la web esté publicada.",
+    protected:
+      "Esa web tiene una protección contra bots y no permite que herramientas automáticas como la nuestra la analicen. Escríbenos y la revisamos a mano.",
+    rate_limited:
+      "Has llegado al máximo de análisis gratuitos. Escríbenos y lo miramos contigo.",
+    failed: "Algo ha fallado durante el análisis. Inténtalo de nuevo.",
+  },
+  results: {
+    eyebrow: "Reservas directas",
+    scoreLabel: "Nota",
+    ratings: {
+      good: "Preparada para vender directo",
+      "needs-improvement": "Pierde reservas directas",
+      poor: "Manda tus huéspedes a los portales",
+    },
+    verdict: {
+      good: "Tu web hace casi todo lo que necesita un huésped para reservar contigo. Queda afinar.",
+      "needs-improvement":
+        "Tu web tiene la base, pero hay huecos por los que tus huéspedes acaban reservando en un portal y pagas comisión.",
+      poor: "Ahora mismo tu web empuja a tus huéspedes hacia los portales. Cada reserva que se va por ahí paga comisión.",
+    },
+    status: {
+      ok: "Bien",
+      warn: "Mejorable",
+      bad: "Falta",
+      unknown: "Sin datos",
+    },
+    tally: {
+      bad: (n: number) => (n === 1 ? "falta" : "faltan"),
+      warn: (n: number) => (n === 1 ? "mejorable" : "mejorables"),
+      ok: () => "bien",
+      aria: (bad: number, warn: number, ok: number) =>
+        `${bad} puntos faltan, ${warn} son mejorables y ${ok} están bien`,
+    },
+    problems: "Lo que te está costando reservas",
+    problemsEmpty:
+      "No hemos encontrado nada que te esté costando reservas. Buen trabajo.",
+    fine: "Lo que ya haces bien",
+    again: "Analizar otra web",
+  },
+  checks: {
+    motor: {
+      title: "Motor de reservas propio",
+      why: "Sin motor propio, la única forma de reservar es por un portal o por teléfono.",
+      ok: (d?: string) =>
+        `Tienes motor de reservas${d ? ` (${d})` : ""}: el huésped puede reservar en tu web.`,
+      warn: () =>
+        "Hay un botón de reservar, pero no reconocemos el motor. Lo revisamos contigo.",
+      bad: (d?: string) =>
+        d
+          ? `Tu botón de reservar lleva a ${d}: cada reserva desde tu propia web paga comisión.`
+          : "No encontramos forma de reservar en tu web.",
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+    reservar: {
+      title: "Botón de reservar a la vista",
+      why: "Si el huésped tiene que buscar dónde reservar, vuelve al portal donde te encontró.",
+      ok: () => "Hay un botón de reservar en la página principal.",
+      warn: () => "El único botón de reservar lleva a un portal.",
+      bad: () => "No hay un botón de reservar en la página principal.",
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+    directo: {
+      title: "Ventaja de reservar directo",
+      why: "Desde 2024 Booking no puede obligarte a tener el mismo precio en tu web. Si eres más barato reservando directo, dilo bien grande.",
+      ok: () =>
+        "Tu web cuenta que reservar directo tiene ventaja (mejor precio, descuento o extras).",
+      warn: () =>
+        "No vemos que tu web diga que reservar directo es mejor. El huésped da por hecho que es igual que en el portal.",
+      bad: () => "No vemos que tu web diga que reservar directo es mejor.",
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+    movil: {
+      title: "Velocidad en el móvil",
+      why: "La mayoría de las reservas empiezan en el móvil. Una web lenta pierde al huésped antes de que vea el precio.",
+      ok: (d?: string) => `Tu web va rápida en el móvil (${d}/100).`,
+      warn: (d?: string) =>
+        `Tu web es mejorable en el móvil (${d}/100): algunos huéspedes se cansan de esperar.`,
+      bad: (d?: string) =>
+        `Tu web va lenta en el móvil (${d}/100): muchos huéspedes se van antes de verla.`,
+      unknown: () =>
+        "Google no ha podido medir la velocidad ahora mismo. La incluimos en el informe completo.",
+    },
+    google: {
+      title: "Ficha de hotel para Google",
+      why: "Los datos estructurados ayudan a Google a mostrar tu hotel con precio y enlace a tu web. Los enlaces gratuitos de Google Hotels dependen además de tu motor: lo revisamos contigo.",
+      ok: () =>
+        "Tu web le dice a Google que es un hotel, con datos estructurados.",
+      warn: () =>
+        "Tu web tiene datos estructurados, pero no se presenta como hotel.",
+      bad: () =>
+        "Tu web no tiene datos estructurados: Google tiene que adivinar qué eres.",
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+    portales: {
+      title: "Enlaces que mandan a los portales",
+      why: "Un enlace a un portal en tu propia web es un huésped que se va a pagar comisión.",
+      ok: () => "Tu web no enlaza a Booking, Expedia ni otros portales.",
+      warn: (d?: string) => `Tu web enlaza a ${d}.`,
+      bad: (d?: string) =>
+        `Tu web enlaza a ${d}: les estás mandando huéspedes que ya te habían encontrado.`,
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+    contacto: {
+      title: "Teléfono o WhatsApp a un toque",
+      why: "Muchos huéspedes quieren preguntar antes de reservar. Si no pueden, preguntan en el portal.",
+      ok: (d?: string) =>
+        `Se puede contactar a un toque${d ? ` por ${d}` : ""}.`,
+      warn: () =>
+        "No hay un enlace de teléfono ni de WhatsApp que se abra con un toque en el móvil.",
+      bad: () => "No hay forma rápida de contactar.",
+      unknown: () => "No hemos podido comprobarlo.",
+    },
+  },
+  lead: {
+    heading: "¿Lo revisamos contigo?",
+    text: "Te enviamos el informe completo y te contamos qué arreglaríamos primero para que te reserven más en directo. Gratis y sin compromiso.",
+    submit: "Quiero el informe completo",
+    success:
+      "¡Recibido! Te escribimos en menos de 24 horas laborables con el informe completo.",
+    consent:
+      "Acepto que Estudio Colibrí me contacte en relación con este diagnóstico. Puedo darme de baja en cualquier momento.",
+  },
+  disclaimer:
+    "Diagnóstico automático de la página principal. Algunos motores de reservas se cargan después con JavaScript y no siempre los vemos: en el informe completo lo revisamos a mano.",
+} as const;
+
+/** Contact form shared by the hotel tools (calculadora, diagnóstico de hotel). */
+export const HOTEL_LEAD_FORM = {
+  hotelLabel: "Nombre del hotel",
+  hotelPlaceholder: "Hotel Eixample",
+  emailLabel: "Tu email",
+  emailPlaceholder: "tu@hotel.com",
+  nameLabel: "Tu nombre (opcional)",
+  namePlaceholder: "Ana",
+  phoneLabel: "Teléfono (opcional)",
+  phonePlaceholder: "600 000 000",
+  submitting: "Enviando…",
+  errors: {
+    invalid: "Revisa el email y el nombre del hotel.",
+    consent: "Necesitamos tu consentimiento para contactarte.",
+    captcha_failed:
+      "No hemos podido verificar que no eres un robot. Inténtalo de nuevo.",
+    blocked:
+      "No hemos podido procesar el envío. Espera unos segundos y vuelve a intentarlo.",
+    analysis_failed:
+      "No hemos podido recuperar el análisis. Vuelve a analizar tu web.",
+    send_failed: `No hemos podido enviar tus datos. Escríbenos a ${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es"}.`,
+  },
 } as const;

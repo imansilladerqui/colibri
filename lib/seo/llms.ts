@@ -1,6 +1,8 @@
 import {
+  CALCULADORA_COMISIONES,
   CONTACTO,
   DIAGNOSTICO,
+  DIAGNOSTICO_HOTEL,
   ESTUDIO,
   FAQ,
   HERO,
@@ -37,6 +39,8 @@ ${ESTUDIO.summary} ${HERO.tagline}
 
 - [Inicio](${SITE.url}/): el estudio, sectores, servicios y contacto.
 - [${DIAGNOSTICO.meta.title}](${SITE.url}/diagnostico): ${DIAGNOSTICO.meta.description}
+- [${DIAGNOSTICO_HOTEL.meta.title}](${SITE.url}${DIAGNOSTICO_HOTEL.path}): ${DIAGNOSTICO_HOTEL.meta.description}
+- [${CALCULADORA_COMISIONES.meta.title}](${SITE.url}${CALCULADORA_COMISIONES.path}): ${CALCULADORA_COMISIONES.meta.description}
 - [Contacto](${SITE.url}/#contacto): ${CONTACTO.intro}
 
 ## Servicios
