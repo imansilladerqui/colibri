@@ -195,3 +195,7 @@
 .calc-cta .diag-gate-form .diag-error {
   margin-top: -1.2rem;
 }
+
+.calc-range-warn {
+  color: var(--bad);
+}

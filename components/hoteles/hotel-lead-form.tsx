@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
-import { HOTEL_LEAD_FORM as F } from "@/lib/constants";
+import { CAPTCHA, HOTEL_LEAD_FORM as F } from "@/lib/constants";
 import { TurnstileField } from "@/components/ui/turnstile-field";
 
 const turnstileEnabled = Boolean(
@@ -47,6 +47,8 @@ type Props = {
  * Contact form of the hotel tools: hotel, email, optional name and phone,
  * consent, honeypot and Turnstile. `send` is the tool's server action.
  */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const HotelLeadForm = ({
   copy,
   defaultHotel = "",
@@ -66,6 +68,7 @@ export const HotelLeadForm = ({
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<HotelLeadError | null>(null);
+  const [captchaDown, setCaptchaDown] = useState(false);
   const startedAt = useRef(0);
   const startTracked = useRef(false);
 
@@ -81,6 +84,10 @@ export const HotelLeadForm = ({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hotel.trim() || !EMAIL_PATTERN.test(email.trim())) {
+      setError("invalid");
+      return;
+    }
     if (!consent) {
       setError("consent");
       return;
@@ -221,16 +228,22 @@ export const HotelLeadForm = ({
           {turnstileEnabled && (
             <div className="diag-wide">
               <TurnstileField
-                onToken={setToken}
+                onToken={(t) => {
+                  setCaptchaDown(false);
+                  setToken(t);
+                }}
                 onExpire={() => setToken(null)}
                 onError={() => setToken(null)}
+                onUnavailable={() => setCaptchaDown(true)}
               />
             </div>
           )}
 
           {error && (
             <p role="alert" className="diag-error diag-wide">
-              {F.errors[error]}
+              {error === "captcha_failed" && captchaDown
+                ? CAPTCHA.unavailable
+                : F.errors[error]}
             </p>
           )}
 

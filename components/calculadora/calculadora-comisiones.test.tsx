@@ -129,4 +129,31 @@ describe("CalculadoraLeadForm", () => {
     );
     expect(gtm.trackCalculatorLeadError).toHaveBeenCalledWith("send_failed");
   });
+
+  it("warns about out-of-range values and snaps them on blur", async () => {
+    render(<CalculadoraComisiones />);
+    const occupancy = screen.getByLabelText(/ocupación anual/i);
+    await userEvent.clear(occupancy);
+    await userEvent.type(occupancy, "150");
+
+    expect(occupancy).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText(/entre 0 y 100 %/i)).toBeInTheDocument();
+
+    await userEvent.tab();
+    expect(occupancy).toHaveValue(100);
+    expect(screen.queryByText(/entre 0 y 100 %/i)).not.toBeInTheDocument();
+  });
+
+  it("checks the email before anything else", async () => {
+    render(<CalculadoraComisiones />);
+    await userEvent.type(screen.getByLabelText(/nombre del hotel/i), "Hotel A");
+    await userEvent.type(screen.getByLabelText(/tu email/i), "no-es-un-email");
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(
+      screen.getByRole("button", { name: /cálculo real/i }),
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/email/i);
+    expect(mocks.requestCalculoReal).not.toHaveBeenCalled();
+  });
 });

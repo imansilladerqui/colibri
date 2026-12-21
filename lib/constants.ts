@@ -419,6 +419,9 @@ export const CALCULADORA_COMISIONES = {
       hint: "Pasarela de pago y anuncios",
     },
   },
+  /** Shown under a number field while its value is outside the limits. */
+  outOfRange: (min: number, max: number, suffix?: string) =>
+    `Entre ${min} y ${max}${suffix ? ` ${suffix}` : ""}: usamos el límite más cercano.`,
   results: {
     yearly: (portal: string) => `Pagas a ${portal} al año`,
     monthly: "Al mes",
@@ -446,6 +449,13 @@ export const CALCULADORA_COMISIONES = {
 } as const;
 
 /** /hoteles/diagnostico: direct-booking check of a hotel's website (not in the nav). */
+/** Cloudflare Turnstile (invisible anti-bot check) states shown to visitors. */
+export const CAPTCHA = {
+  checking: "Comprobando…",
+  unavailable:
+    "No hemos podido comprobar que no eres un robot. Vuelve a pulsar el botón o recarga la página. Si la has abierto desde Instagram, ábrela en Safari o Chrome (menú ··· → Abrir en el navegador).",
+};
+
 export const DIAGNOSTICO_HOTEL = {
   path: "/hoteles/diagnostico",
   meta: {
