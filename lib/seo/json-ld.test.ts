@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { SITE } from "@/lib/constants";
 import {
+  CALCULADORA_COMISIONES,
+  DIAGNOSTICO_HOTEL,
+  SITE,
+} from "@/lib/constants";
+import {
+  buildCalculadoraJsonLd,
   buildDiagnosticoJsonLd,
+  buildHotelDiagnosticoJsonLd,
   buildSiteJsonLd,
   serializeJsonLd,
 } from "./json-ld";
@@ -49,6 +55,22 @@ describe("buildDiagnosticoJsonLd", () => {
     expect(app.url).toBe(`${SITE.url}/diagnostico`);
     expect(app.offers.price).toBe("0");
     expect(app.provider).toEqual({ "@id": org["@id"] });
+  });
+});
+
+describe("hotel tools", () => {
+  it("describes both hotel tools as free web apps at their own URLs", () => {
+    const [org] = buildSiteJsonLd()["@graph"];
+    const cases = [
+      { app: buildHotelDiagnosticoJsonLd(), tool: DIAGNOSTICO_HOTEL },
+      { app: buildCalculadoraJsonLd(), tool: CALCULADORA_COMISIONES },
+    ];
+    cases.forEach(({ app, tool }) => {
+      expect(app.url).toBe(`${SITE.url}${tool.path}`);
+      expect(app.name).toBe(tool.meta.title);
+      expect(app.offers.price).toBe("0");
+      expect(app.provider).toEqual({ "@id": org["@id"] });
+    });
   });
 });
 

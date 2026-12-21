@@ -82,6 +82,18 @@ ${DIAGNOSTICO.meta.description} ${DIAGNOSTICO.hero.tagline}
 
 Enlace: ${SITE.url}/diagnostico
 
+## ${DIAGNOSTICO_HOTEL.meta.title}
+
+${DIAGNOSTICO_HOTEL.meta.description} ${DIAGNOSTICO_HOTEL.hero.tagline}
+
+Enlace: ${SITE.url}${DIAGNOSTICO_HOTEL.path}
+
+## ${CALCULADORA_COMISIONES.meta.title}
+
+${CALCULADORA_COMISIONES.meta.description} ${CALCULADORA_COMISIONES.hero.tagline}
+
+Enlace: ${SITE.url}${CALCULADORA_COMISIONES.path}
+
 ## Preguntas frecuentes
 
 ${faq()}
