@@ -643,3 +643,21 @@ export const HOTEL_LEAD_FORM = {
     send_failed: `No hemos podido enviar tus datos. Escríbenos a ${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hola@estudiocolibri.es"}.`,
   },
 } as const;
+
+/** The 404 page (app/not-found.tsx): the hummingbird has come apart. */
+export const NOT_FOUND = {
+  meta: { title: "Página no encontrada" },
+  eyebrow: "Error 404",
+  headline: "Esta página",
+  headlineAccent: "se ha ido volando.",
+  tagline:
+    "El enlace está roto o la página ya no existe. Vuelve al inicio y el colibrí se recompone.",
+  ctaHome: "Volver al inicio",
+  alternatives: {
+    label: "O, si buscabas algo concreto:",
+    links: [
+      { href: "/diagnostico", label: "Analiza tu web gratis" },
+      { href: "/#contacto", label: "Cuéntanos tu proyecto" },
+    ],
+  },
+} as const;
