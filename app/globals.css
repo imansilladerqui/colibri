@@ -7,6 +7,8 @@
 @import "./calculadora.css";
 /* Hotel tools: diagnóstico de reservas directas (app/hoteles/diagnostico) */
 @import "./hoteles.css";
+/* 404 page (app/not-found.tsx) */
+@import "./not-found.css";
 
 :root {
   --background: #f9f5eb;
