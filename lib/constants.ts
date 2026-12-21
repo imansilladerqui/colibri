@@ -24,14 +24,6 @@ export const SEO = {
   },
 } as const;
 
-/** Header and footer links. /diagnostico stays reachable by its URL only. */
-export const NAV: readonly { id: string; label: string }[] = [
-  { id: "estudio", label: "Estudio" },
-  { id: "proyectos", label: "Proyectos" },
-  { id: "servicios", label: "Servicios" },
-  { id: "contacto", label: "Contacto" },
-] as const;
-
 export const HERO = {
   eyebrow: "Estudio de productos digitales · Barcelona",
   headline: "Creamos productos",

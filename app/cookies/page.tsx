@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/constants";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { DIAGNOSTICO, SITE } from "@/lib/constants";
 import { CONSENT_STORAGE_KEY } from "@/lib/analytics/consent";
 import { CookiePreferencesButton } from "@/components/analytics/cookie-preferences-button";
 
@@ -12,7 +14,19 @@ export const metadata: Metadata = {
 const UPDATED = "12 de diciembre de 2026";
 
 const CookiesPage = () => (
-  <article className="mx-auto max-w-3xl px-6 pt-32 pb-24 md:pt-40">
+  <article className="mx-auto max-w-3xl px-6 pt-8 pb-24">
+    <Link
+      href="/"
+      className="diag-home"
+      aria-label={DIAGNOSTICO.homeLink.aria}
+      data-gtm-event="logo_click"
+      data-gtm-location="header"
+      data-gtm-text={SITE.name}
+      data-gtm-url="/"
+    >
+      <ArrowLeft className="diag-home-arrow" aria-hidden />
+      {DIAGNOSTICO.homeLink.label}
+    </Link>
     <p className="text-eyebrow mb-4">Legal</p>
     <h1 className="font-display text-foreground text-4xl font-semibold tracking-tight md:text-5xl">
       Política de cookies
