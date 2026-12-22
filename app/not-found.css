@@ -2,10 +2,16 @@
 .nf {
   position: relative;
   display: grid;
-  min-height: 100svh;
+  height: 100vh;
   place-items: center;
   overflow: hidden;
   padding: 4rem 1.5rem;
+}
+
+/* The page is exactly one screen: the footer icons sit over its bottom edge. */
+body:has(.nf) footer {
+  position: fixed;
+  inset: auto 0 0;
 }
 
 .nf-bird {
