@@ -9,8 +9,7 @@ export type ContactAntispamInput = {
 export type AntispamRejectReason = "honeypot" | "timing" | "content";
 
 export type AntispamCheckResult =
-  | { ok: true }
-  | { ok: false; reason: AntispamRejectReason };
+  { ok: true } | { ok: false; reason: AntispamRejectReason };
 
 const MIN_FORM_MS = 2_500;
 const MAX_NAME_LENGTH = 120;
