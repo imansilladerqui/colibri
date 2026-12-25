@@ -5,3 +5,4 @@ node_modules
 pnpm-lock.yaml
 components/ui/hummingbird-paths.ts
 coverage
+.claude/skills

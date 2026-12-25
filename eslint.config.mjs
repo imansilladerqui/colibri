@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "coverage/**",
+    // Third-party Claude skills, installed locally:
+    ".claude/skills/**",
   ]),
 ]);
 
