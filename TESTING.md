@@ -37,7 +37,9 @@ No test calls a real external service: `fetch` and the Resend SDK are mocked. Ex
 - `app/actions/diagnostico.ts`: preview only exposes 3 issues, input validation, consent, honeypot, server re-reads the analysis, lead unlocks if any channel captured it, dev vs production without Resend.
 - Components: URL form, email gate (consent, errors, honeypot), results (areas, CrUX, EAA note, gating), full app flow.
 
-Coverage thresholds (enforced in CI): 80 % lines/statements/functions, 75 % branches. Current: ~96 % lines.
+Coverage covers the whole site. Thresholds (enforced in CI): 80 % lines/statements/functions and 75 % branches for the tools and server actions; lower for the site as a whole (`vitest.config.mts`), which has no tests yet for the scroll scene.
+
+- `app/actions/contact.ts`: email sent to the studio, validation, honeypot, timing, captcha, missing settings, Resend errors.
 
 ## Commands
 
@@ -58,9 +60,10 @@ pnpm typecheck
 
 ## CI and deploys
 
-- `.github/workflows/ci.yml` runs on every push and PR: Prettier, ESLint, `tsc`, Vitest with coverage (report uploaded as an artifact) and `next build`.
-- Vercel's Git integration deploys: every merge to `main` goes to production, PRs get a preview.
-- Rule: merge only when CI is green. To enforce it, protect `main` in GitHub (require the CI checks before merging).
+- `.github/workflows/ci.yml` runs on every PR and on pushes to `main`. The `Quality and build` job runs Prettier, ESLint, `tsc`, Vitest with coverage and `next build`; all of them run even if one fails.
+- On PRs it also runs Lighthouse on three pages (`.lighthouserc.json`, warnings only), posts a quality report as a comment (`.github/scripts/pr-report.mjs`) and suggests ESLint and Prettier fixes on the changed lines.
+- Vercel's Git integration deploys: every merge to `main` goes to production, PRs get a preview. It does not wait for the CI run on `main`, so `main` is protected: a PR merges only when `Quality and build` passes on top of the latest `main`.
+- Actions are pinned to a commit. Dependabot (`.github/dependabot.yml`) opens weekly PRs to update them and the npm packages.
 
 ## Next steps
 

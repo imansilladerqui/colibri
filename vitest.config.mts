@@ -17,35 +17,28 @@ export default defineConfig({
   test: {
     // Logic runs in Node; component tests opt into jsdom with `// @vitest-environment jsdom`.
     environment: "node",
-    include: ["**/*.test.{ts,tsx}"],
+    include: ["**/*.test.{ts,tsx}", ".github/scripts/*.test.mjs"],
     exclude: ["node_modules", ".next"],
     restoreMocks: true,
     unstubEnvs: true,
     unstubGlobals: true,
     coverage: {
       provider: "v8",
-      include: [
-        "lib/diagnostico/**",
-        "lib/seo/**",
-        "lib/analytics/consent.ts",
-        "components/analytics/cookie-consent.tsx",
-        "app/actions/diagnostico.ts",
-        "components/diagnostico/**",
-        "lib/calculadora/**",
-        "app/actions/calculadora.ts",
-        "components/calculadora/**",
-        "lib/hoteles/**",
-        "lib/rate-limit.ts",
-        "app/actions/hotel-diagnostico.ts",
-        "components/hoteles/**",
-      ],
+      include: ["{app,components,lib}/**/*.{ts,tsx}"],
       exclude: ["lib/diagnostico/mock.ts", "**/*.test.*"],
-      reporter: ["text", "html", "lcov"],
+      reporter: ["text", "html", "lcov", "json-summary"],
+      // The PR report needs the numbers most when a test fails.
+      reportOnFailure: true,
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 75,
-        statements: 80,
+        // The whole site, a little under today's numbers: CI fails if coverage
+        // really drops. Raise them as tests are added.
+        lines: 68,
+        functions: 58,
+        branches: 70,
+        statements: 68,
+        // The tools and everything that sends a lead
+        "{app/actions,components/{calculadora,diagnostico,hoteles},lib/{calculadora,diagnostico,hoteles,seo}}/**":
+          { lines: 80, functions: 80, branches: 75, statements: 80 },
       },
     },
   },
