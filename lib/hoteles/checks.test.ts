@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   analyzeHotelHtml,
   detectEngine,
+  extractLinks,
   mobileCheck,
   ratingFromHotelScore,
   schemaTypes,
@@ -122,6 +123,26 @@ describe("detectEngine / schemaTypes", () => {
       `<script type="application/ld+json">{"@type":"Organization"}</script>`,
     );
     expect(byId(analyzeHotelHtml(html, BASE)).google.status).toBe("warn");
+  });
+});
+
+describe("extractLinks", () => {
+  it("reads links, buttons and submit inputs with their text", () => {
+    expect(
+      extractLinks(
+        `<a href="/reservas" aria-label="Reservar"><b>Ver</b></a>
+         <a href="https://[roto">Roto</a><a>Sin enlace</a>
+         <button class="x">Reserva ya</button>
+         <input type="submit" value="Buscar"><input type="submit">`,
+        BASE,
+      ),
+    ).toEqual([
+      { href: `${BASE}reservas`, text: "Ver  Reservar" },
+      { href: "https://[roto", text: "Roto" },
+      { href: "", text: "Sin enlace" },
+      { href: "", text: "Reserva ya" },
+      { href: "", text: "Buscar" },
+    ]);
   });
 });
 

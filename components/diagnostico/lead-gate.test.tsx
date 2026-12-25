@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@/tests/setup-dom";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { issue } from "@/tests/fixtures/psi";
@@ -92,5 +92,42 @@ describe("LeadGate", () => {
     const honeypot = document.getElementById("lead-company")!;
     expect(honeypot).toHaveAttribute("tabindex", "-1");
     expect(honeypot.closest("[aria-hidden]")).not.toBeNull();
+  });
+
+  it("offers the report by email when nothing is locked", () => {
+    render(
+      <LeadGate url="u" overall={98} hiddenIssues={0} onUnlocked={vi.fn()} />,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Recibe el informe completo" }),
+    ).toBeInTheDocument();
+  });
+
+  it("marks the email when the server rejects it", async () => {
+    requestFullReport.mockResolvedValue({ ok: false, error: "invalid" });
+    setup();
+    await userEvent.type(screen.getByLabelText("Tu email"), "ana");
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Ver informe completo" }),
+    );
+    const email = screen.getByLabelText("Tu email");
+    expect(email).toBeInvalid();
+    expect(email).toHaveAccessibleDescription(/no parece válido/);
+  });
+
+  it("cannot be sent twice while it is on its way", async () => {
+    let finish!: (result: { ok: true; issues: [] }) => void;
+    requestFullReport.mockReturnValue(new Promise((r) => (finish = r)));
+    const { onUnlocked } = setup();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Ver informe completo" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Preparando tu informe…" }),
+    ).toBeDisabled();
+    await act(async () => finish({ ok: true, issues: [] }));
+    expect(onUnlocked).toHaveBeenCalledOnce();
   });
 });

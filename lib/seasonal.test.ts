@@ -92,3 +92,16 @@ describe("buildSeasonScript", () => {
     expect(run("2027-07-15T12:00:00", search)).toBeNull();
   });
 });
+
+describe("the <head> script", () => {
+  it.each([
+    ["2026-12-25T12:00:00", "navidad"],
+    ["2027-07-15T12:00:00", null],
+  ])("writes the season of %s on <html>", (local, season) => {
+    vi.useFakeTimers({ now: at(local) });
+    document.documentElement.setAttribute("data-season", "reyes");
+    new Function(buildSeasonScript())();
+    expect(document.documentElement.getAttribute("data-season")).toBe(season);
+    vi.useRealTimers();
+  });
+});

@@ -93,4 +93,23 @@ describe("captureCalculadoraLead", () => {
     await expect(captureCalculadoraLead(lead)).resolves.toBe(false);
     expect(mocks.send).not.toHaveBeenCalled();
   });
+
+  it("leaves out the name and phone when they are not given", async () => {
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "web@example.com");
+    vi.stubEnv("LEADS_INBOX_EMAIL", "studio@example.com");
+    mocks.send.mockResolvedValue({ error: null });
+    await captureCalculadoraLead({
+      ...lead,
+      name: undefined,
+      phone: undefined,
+    });
+    expect(mocks.send.mock.calls[0][0].text).not.toMatch(
+      /Nombre|Teléfono|undefined/,
+    );
+    expect(mocks.sendTelegramMessage.mock.calls[0][0]).not.toMatch(
+      /📞|undefined/,
+    );
+    expect(mocks.saveContactToBrevo.mock.calls[0][0].core).toEqual({});
+  });
 });

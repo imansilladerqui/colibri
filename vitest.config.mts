@@ -30,15 +30,15 @@ export default defineConfig({
       // The PR report needs the numbers most when a test fails.
       reportOnFailure: true,
       thresholds: {
-        // The whole site, a little under today's numbers: CI fails if coverage
-        // really drops. Raise them as tests are added.
-        lines: 68,
-        functions: 58,
-        branches: 70,
-        statements: 68,
-        // The tools and everything that sends a lead
+        // The whole site. The PR report shows green from 90 %.
+        lines: 90,
+        functions: 90,
+        branches: 90,
+        statements: 90,
+        // The tools and everything that sends a lead, on their own: the rest
+        // of the site cannot make up for them.
         "{app/actions,components/{calculadora,diagnostico,hoteles},lib/{calculadora,diagnostico,hoteles,seo}}/**":
-          { lines: 80, functions: 80, branches: 75, statements: 80 },
+          { lines: 90, functions: 90, branches: 90, statements: 90 },
       },
     },
   },

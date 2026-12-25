@@ -37,7 +37,12 @@ No test calls a real external service: `fetch` and the Resend SDK are mocked. Ex
 - `app/actions/diagnostico.ts`: preview only exposes 3 issues, input validation, consent, honeypot, server re-reads the analysis, lead unlocks if any channel captured it, dev vs production without Resend.
 - Components: URL form, email gate (consent, errors, honeypot), results (areas, CrUX, EAA note, gating), full app flow.
 
-Coverage covers the whole site. Thresholds (enforced in CI): 80 % lines/statements/functions and 75 % branches for the tools and server actions; lower for the site as a whole (`vitest.config.mts`), which has no tests yet for the scroll scene.
+Coverage covers the whole site. Threshold (enforced in CI, `vitest.config.mts`): 90 % of lines, statements, functions and branches, both for the whole site and for the tools and server actions on their own.
+
+- Pages (`app/pages.test.tsx`), `robots.txt`, `sitemap.xml` and `llms*.txt` (`app/crawlers.test.ts`).
+- `lib/analytics/gtm.ts`: name and fields of every GTM event; nothing is sent without consent.
+- `components/plumas/plumas.test.tsx`: the home's chapters by wheel, keyboard, links and focus; the bird; reduced motion. GSAP is real with a fake clock; only `ScrollTrigger` is replaced, because jsdom has no layout. Touch gestures and what fits on each screen are checked by hand in a browser.
+- `components/hoteles/forms-captcha.test.tsx`: the three lead forms with Turnstile on.
 
 - `app/actions/contact.ts`: email sent to the studio, validation, honeypot, timing, captcha, missing settings, Resend errors.
 

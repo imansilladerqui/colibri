@@ -91,4 +91,22 @@ describe("analyzeHotel", () => {
       HotelAnalysisError,
     );
   });
+
+  it("analyzes again after an hour", async () => {
+    vi.useFakeTimers();
+    await analyzeHotel("https://hotel.com/");
+    vi.advanceTimersByTime(61 * 60 * 1000);
+    await analyzeHotel("https://hotel.com/");
+    expect(mocks.fetchPublicPage).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("forgets the oldest hotel when the cache is full", async () => {
+    for (let i = 0; i <= 200; i++) await analyzeHotel(`https://h${i}.com/`);
+    mocks.fetchPublicPage.mockClear();
+    await analyzeHotel("https://h1.com/");
+    expect(mocks.fetchPublicPage).not.toHaveBeenCalled();
+    await analyzeHotel("https://h0.com/");
+    expect(mocks.fetchPublicPage).toHaveBeenCalledOnce();
+  });
 });

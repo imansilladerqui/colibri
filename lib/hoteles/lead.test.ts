@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { DIAGNOSTICO_HOTEL } from "@/lib/constants";
+import type { HotelCheck } from "./checks";
 
 const mocks = vi.hoisted(() => ({
   sendTelegramMessage: vi.fn(),
@@ -77,4 +79,36 @@ describe("captureHotelDiagnosticLead", () => {
   it("is not captured when every channel fails", async () => {
     await expect(captureHotelDiagnosticLead(lead)).resolves.toBe(false);
   });
+
+  it("leaves out the name and phone when they are not given", async () => {
+    mocks.emailStudioInbox.mockResolvedValue(true);
+    await captureHotelDiagnosticLead({
+      ...lead,
+      name: undefined,
+      phone: undefined,
+    });
+    const { text } = mocks.emailStudioInbox.mock.calls[0][0];
+    expect(text).toContain("Hotel: Hotel <A>");
+    expect(text).not.toMatch(/Nombre|Teléfono|undefined/);
+    expect(mocks.sendTelegramMessage.mock.calls[0][0]).not.toMatch(
+      /📞|undefined/,
+    );
+    expect(mocks.saveContactToBrevo.mock.calls[0][0].core).toEqual({
+      WEB: "https://hotel.com/",
+    });
+  });
+
+  it.each(Object.keys(DIAGNOSTICO_HOTEL.checks) as HotelCheck["id"][])(
+    "has a finished sentence for every result of %s",
+    (id) => {
+      const lines = (["ok", "warn", "bad", "unknown"] as const).map((status) =>
+        checkLine({ id, status, detail: "Booking" }),
+      );
+      expect(new Set(lines).size).toBe(4);
+      lines.forEach((line) => {
+        expect(line).toMatch(/\.$/);
+        expect(line).not.toContain("undefined");
+      });
+    },
+  );
 });

@@ -111,4 +111,34 @@ describe("sendContactEmail", () => {
       error,
     });
   });
+
+  it.each(["development", "production"])(
+    "names the missing settings only in the %s log",
+    async (env) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.stubEnv("NODE_ENV", env);
+      vi.stubEnv("RESEND_API_KEY", "");
+      vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "");
+      vi.stubEnv("CONTACT_FROM_EMAIL", "");
+      await expect(sendContactEmail(valid)).resolves.toEqual({
+        success: false,
+        error: "not_configured",
+      });
+      if (env === "production") expect(log).not.toHaveBeenCalled();
+      else
+        expect(log).toHaveBeenCalledWith(
+          "[sendContactEmail] Missing env:",
+          "RESEND_API_KEY, NEXT_PUBLIC_CONTACT_EMAIL, CONTACT_FROM_EMAIL",
+        );
+    },
+  );
+
+  it("does not trip on an error without a message", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    mocks.send.mockResolvedValue({ error: { name: "unknown" } });
+    await expect(sendContactEmail(valid)).resolves.toEqual({
+      success: false,
+      error: "send_failed",
+    });
+  });
 });
