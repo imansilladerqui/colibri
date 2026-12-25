@@ -21,8 +21,7 @@ export type HotelAnalyzeError =
   | "failed";
 
 export type HotelAnalyzeResult =
-  | { ok: true; report: HotelReport }
-  | { ok: false; error: HotelAnalyzeError };
+  { ok: true; report: HotelReport } | { ok: false; error: HotelAnalyzeError };
 
 export const analyzeHotelSite = async (input: {
   url: string;

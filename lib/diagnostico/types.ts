@@ -72,8 +72,7 @@ export type AnalyzeError =
   | "failed";
 
 export type AnalyzeResult =
-  | { ok: true; report: ReportPreview }
-  | { ok: false; error: AnalyzeError };
+  { ok: true; report: ReportPreview } | { ok: false; error: AnalyzeError };
 
 export type LeadError =
   | "invalid"
@@ -85,5 +84,4 @@ export type LeadError =
   | "send_failed";
 
 export type LeadResult =
-  | { ok: true; issues: Issue[] }
-  | { ok: false; error: LeadError };
+  { ok: true; issues: Issue[] } | { ok: false; error: LeadError };

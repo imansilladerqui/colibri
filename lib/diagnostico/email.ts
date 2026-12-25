@@ -8,8 +8,7 @@ import type { Issue, Rating, Report } from "@/lib/diagnostico/types";
 import { escapeHtml } from "@/lib/utils";
 
 type SendResult =
-  | { ok: true }
-  | { ok: false; error: "not_configured" | "send_failed" };
+  { ok: true } | { ok: false; error: "not_configured" | "send_failed" };
 
 const RATING_LABEL: Record<Rating, string> = {
   good: "Bien",
