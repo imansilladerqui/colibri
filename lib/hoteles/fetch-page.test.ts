@@ -1,9 +1,17 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ lookup: vi.fn() }));
+const mocks = vi.hoisted(() => ({ lookup: vi.fn(), fetch: vi.fn() }));
 vi.mock("node:dns/promises", () => ({ lookup: mocks.lookup }));
+vi.mock("undici", async (original) => ({
+  ...(await original<typeof import("undici")>()),
+  fetch: mocks.fetch,
+}));
 
-const { fetchPublicPage, isPrivateAddress, reachableUrl, FetchPageError } =
+const { fetch: realFetch } =
+  await vi.importActual<typeof import("undici")>("undici");
+const { fetchPublicPage, isPrivateAddress, publicLookup, reachableUrl } =
   await import("./fetch-page");
 
 const html = (body = "<p>hola</p>", status = 200) =>
@@ -13,6 +21,7 @@ const html = (body = "<p>hola</p>", status = 200) =>
   });
 
 beforeEach(() => {
+  mocks.fetch.mockReset();
   mocks.lookup.mockReset();
   mocks.lookup.mockResolvedValue([{ address: "93.184.216.34", family: 4 }]);
 });
@@ -30,6 +39,11 @@ describe("isPrivateAddress", () => {
     "fd00::1",
     "fe80::1",
     "::ffff:10.0.0.1",
+    "::ffff:7f00:1",
+    "febf::1",
+    "64:ff9b::a00:1",
+    "255.255.255.255",
+    "not an address",
   ])("blocks %s", (ip) => expect(isPrivateAddress(ip)).toBe(true));
 
   it.each(["93.184.216.34", "8.8.8.8", "2606:4700::1111"])("allows %s", (ip) =>
@@ -37,9 +51,34 @@ describe("isPrivateAddress", () => {
   );
 });
 
+describe("publicLookup", () => {
+  const run = (all: boolean) =>
+    new Promise<unknown[]>((done) =>
+      publicLookup("hotel.com", { all }, (...args) => done(args)),
+    );
+
+  it("hands the socket the very addresses it checked", async () => {
+    const addresses = [
+      { address: "93.184.216.34", family: 4 },
+      { address: "2606:4700::1111", family: 6 },
+    ];
+    mocks.lookup.mockResolvedValue(addresses);
+    await expect(run(true)).resolves.toEqual([null, addresses]);
+    await expect(run(false)).resolves.toEqual([null, "93.184.216.34", 4]);
+  });
+
+  it("refuses the host if any of its addresses is private", async () => {
+    mocks.lookup.mockResolvedValue([
+      { address: "93.184.216.34", family: 4 },
+      { address: "10.0.0.5", family: 4 },
+    ]);
+    expect((await run(true))[0]).toMatchObject({ kind: "blocked" });
+  });
+});
+
 describe("fetchPublicPage", () => {
   it("returns the page HTML", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(html()));
+    mocks.fetch.mockResolvedValue(html());
     await expect(fetchPublicPage("hotel.com")).resolves.toEqual({
       finalUrl: "https://hotel.com/",
       html: "<p>hola</p>",
@@ -47,8 +86,7 @@ describe("fetchPublicPage", () => {
   });
 
   it("follows redirects and checks every hop", async () => {
-    const fetchSpy = vi
-      .fn()
+    mocks.fetch
       .mockResolvedValueOnce(
         new Response(null, {
           status: 301,
@@ -56,31 +94,39 @@ describe("fetchPublicPage", () => {
         }),
       )
       .mockResolvedValueOnce(html());
-    vi.stubGlobal("fetch", fetchSpy);
     const page = await fetchPublicPage("hotel.com");
     expect(page.finalUrl).toBe("https://www.hotel.com/es/");
-    expect(mocks.lookup).toHaveBeenCalledTimes(2);
+    expect(mocks.fetch.mock.calls.map((c) => c[0])).toEqual([
+      "https://hotel.com/",
+      "https://www.hotel.com/es/",
+    ]);
   });
 
-  it("refuses hosts that resolve to a private address", async () => {
-    mocks.lookup.mockResolvedValue([{ address: "10.0.0.5", family: 4 }]);
-    const fetchSpy = vi.fn();
-    vi.stubGlobal("fetch", fetchSpy);
-    await expect(fetchPublicPage("evil.example")).rejects.toMatchObject({
-      kind: "blocked",
+  it("never connects to a host that resolves to a private address", async () => {
+    mocks.fetch.mockImplementation(realFetch);
+    const visits = vi.fn();
+    const server = createServer((_, res) => {
+      visits();
+      res.setHeader("content-type", "text/html").end("secret");
     });
-    expect(fetchSpy).not.toHaveBeenCalled();
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+    const { port } = server.address() as AddressInfo;
+
+    mocks.lookup.mockResolvedValue([{ address: "127.0.0.1", family: 4 }]);
+    await expect(
+      fetchPublicPage(`http://evil.example:${port}/`),
+    ).rejects.toMatchObject({ kind: "blocked" });
+    expect(mocks.lookup).toHaveBeenCalledOnce();
+    expect(visits).not.toHaveBeenCalled();
+    server.close();
   });
 
   it("refuses redirects to private hosts", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(
-        new Response(null, {
-          status: 302,
-          headers: { location: "http://localhost/admin" },
-        }),
-      ),
+    mocks.fetch.mockResolvedValue(
+      new Response(null, {
+        status: 302,
+        headers: { location: "http://localhost/admin" },
+      }),
     );
     await expect(fetchPublicPage("hotel.com")).rejects.toMatchObject({
       kind: "blocked",
@@ -88,39 +134,36 @@ describe("fetchPublicPage", () => {
   });
 
   it("fails on HTTP errors, non-HTML and unresolvable hosts", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(html("x", 500)));
+    mocks.fetch.mockResolvedValue(html("x", 500));
     await expect(fetchPublicPage("hotel.com")).rejects.toMatchObject({
       kind: "unreachable",
     });
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(
-        new Response("{}", {
-          headers: { "content-type": "application/json" },
-        }),
-      ),
+    mocks.fetch.mockResolvedValue(
+      new Response("{}", {
+        headers: { "content-type": "application/json" },
+      }),
     );
     await expect(fetchPublicPage("hotel.com")).rejects.toMatchObject({
       kind: "not_html",
     });
 
+    mocks.fetch.mockImplementation(realFetch);
     mocks.lookup.mockRejectedValue(new Error("ENOTFOUND"));
-    await expect(fetchPublicPage("nope.example")).rejects.toBeInstanceOf(
-      FetchPageError,
-    );
+    await expect(fetchPublicPage("nope.example")).rejects.toMatchObject({
+      kind: "unreachable",
+      message: "DNS lookup failed for nope.example",
+    });
   });
 
   it("falls back to http when https can't connect", async () => {
-    const fetchSpy = vi
-      .fn()
+    mocks.fetch
       .mockRejectedValueOnce(new TypeError("fetch failed"))
       .mockResolvedValueOnce(html());
-    vi.stubGlobal("fetch", fetchSpy);
     await expect(fetchPublicPage("hotel.com")).resolves.toMatchObject({
       finalUrl: "http://hotel.com/",
     });
-    expect(fetchSpy.mock.calls.map((c) => c[0])).toEqual([
+    expect(mocks.fetch.mock.calls.map((c) => c[0])).toEqual([
       "https://hotel.com/",
       "http://hotel.com/",
     ]);
@@ -130,27 +173,20 @@ describe("fetchPublicPage", () => {
   });
 
   it("reports sites that turn automated visits away", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(html("Access Denied", 403)),
-    );
+    mocks.fetch.mockResolvedValue(html("Access Denied", 403));
     await expect(fetchPublicPage("nh-hotels.com")).rejects.toMatchObject({
       kind: "protected",
     });
   });
 
   it("finds the address PageSpeed should use", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi
-        .fn()
-        .mockRejectedValueOnce(new TypeError("fetch failed"))
-        .mockResolvedValueOnce(html()),
-    );
+    mocks.fetch
+      .mockRejectedValueOnce(new TypeError("fetch failed"))
+      .mockResolvedValueOnce(html());
     await expect(reachableUrl("https://hotel.com/")).resolves.toBe(
       "http://hotel.com/",
     );
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("down")));
+    mocks.fetch.mockRejectedValue(new TypeError("down"));
     await expect(reachableUrl("https://hotel.com/")).resolves.toBe(
       "https://hotel.com/",
     );
@@ -163,7 +199,7 @@ describe("fetchPublicPage", () => {
     await expect(fetchPublicPage("localhost")).rejects.toMatchObject({
       kind: "blocked",
     });
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("reset")));
+    mocks.fetch.mockRejectedValue(new Error("reset"));
     await expect(fetchPublicPage("hotel.com")).rejects.toMatchObject({
       kind: "unreachable",
     });

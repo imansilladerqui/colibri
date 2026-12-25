@@ -1,7 +1,8 @@
 import "server-only";
 
 import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { BlockList, isIP, type LookupFunction } from "node:net";
+import { Agent, fetch, type Response } from "undici";
 import { normalizeUrl } from "@/lib/diagnostico/url";
 
 const MAX_REDIRECTS = 5;
@@ -19,51 +20,70 @@ export class FetchPageError extends Error {
   }
 }
 
-/** True for loopback, private, link-local, CGNAT and unspecified addresses. */
+const PRIVATE_RANGES = new BlockList();
+for (const [net, prefix] of [
+  ["0.0.0.0", 8], // unspecified
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10], // carrier-grade NAT
+  ["127.0.0.0", 8], // loopback
+  ["169.254.0.0", 16], // link-local, cloud metadata
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15], // network tests
+  ["224.0.0.0", 3], // multicast, reserved, broadcast
+] as const)
+  PRIVATE_RANGES.addSubnet(net, prefix, "ipv4");
+for (const [net, prefix] of [
+  ["::", 127], // unspecified and loopback
+  ["64:ff9b::", 96], // IPv4 behind NAT64
+  ["64:ff9b:1::", 48],
+  ["2002::", 16], // IPv4 behind 6to4
+  ["fc00::", 7], // private
+  ["fe80::", 10], // link-local
+  ["fec0::", 10],
+  ["ff00::", 8], // multicast
+] as const)
+  PRIVATE_RANGES.addSubnet(net, prefix, "ipv6");
+
+/** True for any address that is not a public one, or not an address at all. */
 export const isPrivateAddress = (address: string): boolean => {
-  const v4 = address.startsWith("::ffff:") ? address.slice(7) : address;
-  if (isIP(v4) === 4) {
-    const [a, b] = v4.split(".").map(Number);
-    return (
-      a === 0 ||
-      a === 10 ||
-      a === 127 ||
-      (a === 100 && b >= 64 && b <= 127) ||
-      (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) ||
-      (a === 192 && b === 168) ||
-      a >= 224
-    );
-  }
-  const v6 = address.toLowerCase();
-  return (
-    v6 === "::" ||
-    v6 === "::1" ||
-    v6.startsWith("fc") ||
-    v6.startsWith("fd") ||
-    v6.startsWith("fe80")
+  const family = isIP(address);
+  if (family === 0) return true;
+  return PRIVATE_RANGES.check(address, family === 4 ? "ipv4" : "ipv6");
+};
+
+/**
+ * The DNS lookup of every connection (SSRF guard). The address checked here is
+ * the one the socket connects to: nothing resolves the host a second time, so
+ * a domain cannot answer with a public address first and a private one later.
+ */
+export const publicLookup: LookupFunction = (host, options, callback) => {
+  lookup(host, { ...options, all: true }).then(
+    (addresses) => {
+      if (
+        addresses.length === 0 ||
+        addresses.some((a) => isPrivateAddress(a.address))
+      ) {
+        const error = new FetchPageError(
+          "blocked",
+          `${host} resolves to a private address`,
+        );
+        return callback(error, "", 0);
+      }
+      if (options.all) return callback(null, addresses);
+      callback(null, addresses[0].address, addresses[0].family);
+    },
+    () =>
+      callback(
+        new FetchPageError("unreachable", `DNS lookup failed for ${host}`),
+        "",
+        0,
+      ),
   );
 };
 
-/** Rejects URLs whose host resolves to a private address (SSRF guard). */
-const assertPublic = async (url: string) => {
-  const host = new URL(url).hostname;
-  let addresses: { address: string }[];
-  try {
-    addresses = await lookup(host, { all: true });
-  } catch {
-    throw new FetchPageError("unreachable", `DNS lookup failed for ${host}`);
-  }
-  if (
-    addresses.length === 0 ||
-    addresses.some((a) => isPrivateAddress(a.address))
-  ) {
-    throw new FetchPageError(
-      "blocked",
-      `${host} resolves to a private address`,
-    );
-  }
-};
+const publicOnly = new Agent({ connect: { lookup: publicLookup } });
 
 const readCapped = async (response: Response): Promise<string> => {
   const reader = response.body?.getReader();
@@ -94,10 +114,14 @@ const fetchFrom = async (
   const signal = AbortSignal.timeout(TIMEOUT_MS);
 
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    await assertPublic(url);
+    // Sockets skip the lookup for a bare IP address.
+    if (isIP(new URL(url).hostname.replace(/^\[|\]$/g, ""))) {
+      throw new FetchPageError("blocked", "bare IP address");
+    }
     let response: Response;
     try {
       response = await fetch(url, {
+        dispatcher: publicOnly,
         redirect: "manual",
         signal,
         headers: {
@@ -107,6 +131,10 @@ const fetchFrom = async (
         },
       });
     } catch (error) {
+      // The lookup's own verdict, wrapped by fetch.
+      if (error instanceof Error && error.cause instanceof FetchPageError) {
+        throw error.cause;
+      }
       throw hop === 0
         ? new ConnectionError(String(error))
         : new FetchPageError("unreachable", String(error));

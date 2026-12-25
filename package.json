@@ -35,7 +35,8 @@
     "react-hook-form": "^7.76.0",
     "resend": "^6.12.3",
     "server-only": "^0.0.1",
-    "tailwind-merge": "^3.6.0"
+    "tailwind-merge": "^3.6.0",
+    "undici": "^8.14.1"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

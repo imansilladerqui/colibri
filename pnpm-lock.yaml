@@ -56,6 +56,9 @@ importers:
       tailwind-merge:
         specifier: ^3.6.0
         version: 3.6.0
+      undici:
+        specifier: ^8.14.1
+        version: 8.14.1
     devDependencies:
       '@fontsource-variable/dm-sans':
         specifier: ^5.3.1
