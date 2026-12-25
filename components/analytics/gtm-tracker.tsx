@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   isGtmEnabled,
   pushGtmEvent,
@@ -16,13 +17,15 @@ import { useConsent } from "./use-consent";
 const SCROLL_THRESHOLDS = [25, 50, 75, 90] as const;
 
 export const GtmTracker = () => {
-  const seenSections = useRef(new Set<string>());
-  const seenDepths = useRef(new Set<number>());
   const consent = useConsent();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!isGtmEnabled() || consent !== "granted") return;
 
+    // Links between pages do not reload the site: each page starts afresh.
+    const seenSections = new Set<string>();
+    const seenDepths = new Set<number>();
     let cancelled = false;
     let sectionObserver: IntersectionObserver | null = null;
 
@@ -39,8 +42,8 @@ export const GtmTracker = () => {
       const percent = Math.round((scrollTop / scrollHeight) * 100);
 
       for (const threshold of SCROLL_THRESHOLDS) {
-        if (percent >= threshold && !seenDepths.current.has(threshold)) {
-          seenDepths.current.add(threshold);
+        if (percent >= threshold && !seenDepths.has(threshold)) {
+          seenDepths.add(threshold);
           trackScrollDepth(threshold);
         }
       }
@@ -96,9 +99,9 @@ export const GtmTracker = () => {
             const sectionId = entry.target.id;
             if (!sectionId || !TRACKED_SECTION_IDS.includes(sectionId))
               continue;
-            if (seenSections.current.has(sectionId)) continue;
+            if (seenSections.has(sectionId)) continue;
 
-            seenSections.current.add(sectionId);
+            seenSections.add(sectionId);
             trackSectionView(sectionId, SECTION_LABELS[sectionId] ?? sectionId);
           }
         },
@@ -122,7 +125,7 @@ export const GtmTracker = () => {
       document.removeEventListener("click", onDocumentClick);
       sectionObserver?.disconnect();
     };
-  }, [consent]);
+  }, [consent, pathname]);
 
   return null;
 };

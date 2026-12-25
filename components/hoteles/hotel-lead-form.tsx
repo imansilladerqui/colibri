@@ -9,6 +9,8 @@ const turnstileEnabled = Boolean(
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim(),
 );
 
+type InvalidField = keyof typeof F.fieldErrors;
+
 export type HotelLeadError = keyof typeof F.errors;
 
 export type HotelLeadFields = {
@@ -68,6 +70,8 @@ export const HotelLeadForm = ({
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<HotelLeadError | null>(null);
+  const [invalid, setInvalid] = useState<InvalidField[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
   const [captchaDown, setCaptchaDown] = useState(false);
   const startedAt = useRef(0);
   const startTracked = useRef(false);
@@ -82,14 +86,23 @@ export const HotelLeadForm = ({
     onStart?.();
   };
 
+  const focusField = (id: string) =>
+    formRef.current?.querySelector<HTMLElement>(`#${id}`)?.focus();
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!hotel.trim() || !EMAIL_PATTERN.test(email.trim())) {
-      setError("invalid");
+    const wrong: InvalidField[] = [];
+    if (!hotel.trim()) wrong.push("hotel");
+    if (!EMAIL_PATTERN.test(email.trim())) wrong.push("email");
+    setInvalid(wrong);
+    if (wrong.length > 0) {
+      setError(null);
+      focusField(`lead-${wrong[0]}`);
       return;
     }
     if (!consent) {
       setError("consent");
+      focusField("lead-consent");
       return;
     }
     if (turnstileEnabled && !token) {
@@ -126,6 +139,7 @@ export const HotelLeadForm = ({
     label: string,
     props: React.InputHTMLAttributes<HTMLInputElement>,
     set: (v: string) => void,
+    fieldError?: string | false,
   ) => (
     <div className="diag-field">
       <label htmlFor={id}>{label}</label>
@@ -137,7 +151,14 @@ export const HotelLeadForm = ({
           set(e.target.value);
         }}
         disabled={sending}
+        aria-invalid={Boolean(fieldError)}
+        aria-describedby={fieldError ? `${id}-error` : undefined}
       />
+      {fieldError && (
+        <p id={`${id}-error`} role="alert" className="diag-field-error">
+          {fieldError}
+        </p>
+      )}
     </div>
   );
 
@@ -151,7 +172,12 @@ export const HotelLeadForm = ({
           {copy.success}
         </p>
       ) : (
-        <form onSubmit={submit} className="diag-gate-form" noValidate>
+        <form
+          ref={formRef}
+          onSubmit={submit}
+          className="diag-gate-form"
+          noValidate
+        >
           {field(
             "lead-hotel",
             F.hotelLabel,
@@ -160,9 +186,9 @@ export const HotelLeadForm = ({
               placeholder: F.hotelPlaceholder,
               autoComplete: "organization",
               required: true,
-              "aria-invalid": error === "invalid" && !hotel.trim(),
             },
             setHotel,
+            invalid.includes("hotel") && F.fieldErrors.hotel,
           )}
           {field(
             "lead-email",
@@ -173,9 +199,9 @@ export const HotelLeadForm = ({
               placeholder: F.emailPlaceholder,
               autoComplete: "email",
               required: true,
-              "aria-invalid": error === "invalid",
             },
             setEmail,
+            invalid.includes("email") && F.fieldErrors.email,
           )}
           {field(
             "lead-name",
@@ -216,7 +242,10 @@ export const HotelLeadForm = ({
 
           <label className="diag-consent">
             <input
+              id="lead-consent"
               type="checkbox"
+              aria-invalid={error === "consent"}
+              aria-describedby={error === "consent" ? "lead-error" : undefined}
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
               className="accent-accent mt-1 h-4 w-4 shrink-0"
@@ -240,7 +269,7 @@ export const HotelLeadForm = ({
           )}
 
           {error && (
-            <p role="alert" className="diag-error diag-wide">
+            <p id="lead-error" role="alert" className="diag-error diag-wide">
               {error === "captcha_failed" && captchaDown
                 ? CAPTCHA.unavailable
                 : F.errors[error]}

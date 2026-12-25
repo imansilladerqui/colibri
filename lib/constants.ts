@@ -214,6 +214,8 @@ export const CHAPTERS = {
   label: "Capítulos",
   /** Tells the visitor the page moves by scrolling. */
   scrollHint: "Desliza para seguir",
+  /** Button that stops everything that moves by itself. */
+  motion: { stop: "Parar el movimiento", resume: "Reanudar el movimiento" },
   items: [
     { id: "inicio", label: "Inicio" },
     { id: "estudio", label: "Estudio" },
@@ -623,6 +625,10 @@ export const HOTEL_LEAD_FORM = {
   phoneLabel: "Teléfono (opcional)",
   phonePlaceholder: "600 000 000",
   submitting: "Enviando…",
+  fieldErrors: {
+    hotel: "Escribe el nombre del hotel.",
+    email: "Revisa el email: no parece válido.",
+  },
   errors: {
     invalid: "Revisa el email y el nombre del hotel.",
     consent: "Necesitamos tu consentimiento para contactarte.",

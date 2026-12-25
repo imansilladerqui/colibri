@@ -25,12 +25,20 @@ const turnstileEnabled = Boolean(
 );
 
 const S = CONTACTO.sentence;
+const ERROR_ID = "contact-error";
 
 /**
  * The contact form as a sentence to complete, sent with `sendContactEmail`.
  * `aside` sits on the line of the send button (e.g. the contact icons).
+ * `captcha` loads the Turnstile check; pass false while the form is far away.
  */
-export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
+export const ContactSentence = ({
+  aside,
+  captcha = true,
+}: {
+  aside?: React.ReactNode;
+  captcha?: boolean;
+}) => {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -103,6 +111,10 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
   }
 
   const sending = status === "sending";
+  const describe = (field: keyof ContactFormValues) => ({
+    "aria-invalid": Boolean(errors[field]),
+    "aria-describedby": errors[field] ? ERROR_ID : undefined,
+  });
   const firstError =
     errors.name?.message ?? errors.email?.message ?? errors.message?.message;
 
@@ -129,7 +141,7 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
           placeholder={S.namePlaceholder}
           size={10}
           disabled={sending}
-          aria-invalid={Boolean(errors.name)}
+          {...describe("name")}
           {...register("name", { required: CONTACTO.form.nameRequired })}
         />
       </label>
@@ -142,7 +154,7 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
           placeholder={S.emailPlaceholder}
           size={14}
           disabled={sending}
-          aria-invalid={Boolean(errors.email)}
+          {...describe("email")}
           {...register("email", {
             required: CONTACTO.form.emailRequired,
             pattern: {
@@ -159,7 +171,7 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
           rows={1}
           placeholder={S.projectPlaceholder}
           disabled={sending}
-          aria-invalid={Boolean(errors.message)}
+          {...describe("message")}
           {...register("message", {
             required: CONTACTO.form.messageRequired,
           })}
@@ -173,7 +185,7 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
         className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
         {...register("company")}
       />
-      {turnstileEnabled && (
+      {turnstileEnabled && captcha && (
         <span className="plumas-sentence-wide">
           <TurnstileField
             onToken={setTurnstileToken}
@@ -183,7 +195,7 @@ export const ContactSentence = ({ aside }: { aside?: React.ReactNode }) => {
         </span>
       )}
       {(firstError || (status === "error" && statusMessage)) && (
-        <span role="status" className="plumas-sentence-error">
+        <span id={ERROR_ID} role="status" className="plumas-sentence-error">
           {firstError ?? statusMessage}
         </span>
       )}

@@ -17,6 +17,12 @@
   --accent: #e67e66;
   /* Coral dark enough for cream text on it (button hovers outside the home). */
   --accent-strong: #b4532f;
+  /* Coral for large text: 3:1 on the cream. */
+  --accent-display: #d96a50;
+  /* Example text inside fields: 4.5:1 on the cream. */
+  --placeholder: color-mix(in srgb, var(--foreground) 76%, var(--background));
+  /* Line under a field: 3:1 on the cream. */
+  --field-line: color-mix(in srgb, var(--foreground) 60%, var(--background));
   --accent-text: #1a4d4e;
   --accent-secondary: #8ba888;
   --highlight: #d4a346;

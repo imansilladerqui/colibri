@@ -15,7 +15,6 @@ import {
 import { trackCtaClick } from "@/lib/analytics/gtm";
 import { scrollToSection, setSectionNavigator } from "@/lib/scroll";
 import { cn, pad } from "@/lib/utils";
-import { getLenis } from "@/components/providers/lenis-provider";
 import { useSeasonMotion } from "@/components/seasonal/season-motion";
 import { SeasonDecor } from "@/components/seasonal/season-decor";
 import { SectorReel } from "@/components/plumas/sector-reel";
@@ -23,6 +22,12 @@ import { ServicePath } from "@/components/plumas/service-path";
 import { ContactSentence } from "@/components/plumas/contact-sentence";
 import { ExperienceStrip } from "@/components/plumas/experience-strip";
 import { ContactIcons } from "@/components/ui/contact-icons";
+import { MotionToggle } from "@/components/plumas/motion-toggle";
+import {
+  canScroll,
+  createGestureFilter,
+  isControlKey,
+} from "@/components/plumas/gestures";
 import {
   CHAPTERS,
   FEATHERS,
@@ -39,8 +44,6 @@ gsap.registerPlugin(ScrollTrigger, Observer);
 
 /** Scroll length of one chapter, in viewport heights. */
 const CHAPTER_VH = 120;
-/** Matches the header offset that `scrollToSection` subtracts. */
-const HEADER_OFFSET = 72;
 /** Time a chapter change takes, and how long the chapter then stays put. */
 const MOVE_S = 1.2;
 const HOLD_S = 0.8;
@@ -97,7 +100,12 @@ export const Plumas = () => {
         ? featherFor(step, 3)
         : null;
 
-  const moving = useSeasonMotion();
+  const motionAllowed = useSeasonMotion();
+  const [stopped, setStopped] = useState(false);
+  const moving = motionAllowed && !stopped;
+  // The captcha is heavy: it loads when the visitor gets close to the form.
+  const [captcha, setCaptcha] = useState(false);
+  if (!captcha && active >= LAST - 1) setCaptcha(true);
 
   useEffect(() => {
     movingRef.current = moving;
@@ -127,6 +135,7 @@ export const Plumas = () => {
       });
       if (i !== activeRef.current) {
         activeRef.current = i;
+        overlayRefs.current[i]?.scrollTo?.({ top: 0 });
         setActive(i);
       }
     };
@@ -241,9 +250,6 @@ export const Plumas = () => {
           trigger.start + ((trigger.end - trigger.start) * k) / LAST;
         const nearest = () =>
           Math.round((window.scrollY - trigger.start) / (at(1) - at(0)) || 0);
-        const inTrack = () =>
-          window.scrollY >= trigger.start - 2 &&
-          window.scrollY <= trigger.end + 2;
 
         let busy = false;
         let tween: gsap.core.Tween | null = null;
@@ -275,6 +281,19 @@ export const Plumas = () => {
 
         const step = (dir: 1 | -1) => {
           if (busy) return;
+          // A chapter taller than the screen shows the rest of its text first.
+          const chapter = overlayRefs.current[nearest()];
+          if (chapter && canScroll(chapter, dir)) {
+            busy = true;
+            chapter.scrollBy({
+              top: dir * chapter.clientHeight * 0.7,
+              behavior: reduce ? "instant" : "smooth",
+            });
+            gsap.delayedCall(0.4, () => {
+              busy = false;
+            });
+            return;
+          }
           const next = gsap.utils.clamp(0, LAST, nearest()) + dir;
           if (next < 0) return;
           // Contacto is the end of the page: nothing past it.
@@ -288,29 +307,14 @@ export const Plumas = () => {
           wheelSpeed: -1,
           tolerance: 12,
           preventDefault: true,
+          ignoreCheck: createGestureFilter(),
           onUp: () => step(1),
           onDown: () => step(-1),
         });
-        observer.disable();
-
-        /* Inside the stage the gestures are ours; outside, Lenis scrolls. */
-        let inside = false;
-        const sync = () => {
-          const now = inTrack();
-          if (now === inside) return;
-          inside = now;
-          if (now) {
-            getLenis()?.stop();
-            observer.enable();
-          } else {
-            observer.disable();
-            getLenis()?.start();
-          }
-        };
 
         const onKey = (e: KeyboardEvent) => {
-          if (!inTrack() || isTyping(e.target) || e.metaKey || e.ctrlKey)
-            return;
+          if (isTyping(e.target) || isControlKey(e.target, e.key)) return;
+          if (e.metaKey || e.ctrlKey) return;
           const keys: Record<string, () => void> = {
             ArrowDown: () => step(1),
             PageDown: () => step(1),
@@ -325,7 +329,6 @@ export const Plumas = () => {
           action();
         };
 
-        window.addEventListener("scroll", sync, { passive: true });
         window.addEventListener("keydown", onKey);
 
         // Nav links, chapter dots and the hero CTA land on a chapter.
@@ -341,23 +344,16 @@ export const Plumas = () => {
           (c) => `#${c.id}` === window.location.hash,
         );
         if (hashChapter > 0) go(hashChapter, true);
-        // Lenis mounts after this effect; check where we are once it has.
-        requestAnimationFrame(() => {
-          inside = !inTrack();
-          sync();
-        });
 
         gsap.ticker.add(paint);
         paint();
         return () => {
           gsap.ticker.remove(paint);
-          window.removeEventListener("scroll", sync);
           window.removeEventListener("keydown", onKey);
           observer.kill();
           tween?.kill();
           setSectionNavigator(null);
           goRef.current = () => {};
-          getLenis()?.start();
         };
       },
     );
@@ -386,13 +382,13 @@ export const Plumas = () => {
           id={c.id}
           className="plumas-band"
           style={{
-            top: `calc(${k * CHAPTER_VH}svh + ${HEADER_OFFSET}px)`,
+            top: `${k * CHAPTER_VH}svh`,
             height: `${k === LAST ? 100 : CHAPTER_VH}svh`,
           }}
         />
       ))}
 
-      <div className="plumas-stage">
+      <div className="plumas-stage" data-stopped={stopped}>
         <svg
           className={cn("plumas-art", feather !== null && "is-focus")}
           viewBox="0 0 1255 836"
@@ -466,7 +462,7 @@ export const Plumas = () => {
           <SectorReel
             value={sector}
             onChange={setSector}
-            running={active === 2}
+            running={active === 2 && !stopped}
           />
         </Chapter>
 
@@ -476,7 +472,11 @@ export const Plumas = () => {
             {SERVICIOS.heading}
           </h2>
           <p className="plumas-lead">{SERVICIOS.intro}</p>
-          <ServicePath value={step} onChange={setStep} running={active === 3} />
+          <ServicePath
+            value={step}
+            onChange={setStep}
+            running={active === 3 && !stopped}
+          />
         </Chapter>
 
         <Chapter index={4} register={register} onReveal={reveal}>
@@ -486,7 +486,10 @@ export const Plumas = () => {
           <h2 id="plumas-h-4" className="sr-only">
             {CONTACTO.heading}
           </h2>
-          <ContactSentence aside={<ContactIcons location="contact" />} />
+          <ContactSentence
+            captcha={captcha}
+            aside={<ContactIcons location="contact" />}
+          />
           <p className="plumas-note">
             <strong>{CONTACTO.introLead}</strong> {CONTACTO.introRest}
           </p>
@@ -523,7 +526,15 @@ export const Plumas = () => {
         </nav>
 
         {/* The page has no footer: the contact links stay at hand here. */}
-        <ContactIcons location="footer" small className="plumas-icons" />
+        <div className="plumas-icons">
+          <ContactIcons location="footer" small />
+          {motionAllowed && (
+            <MotionToggle
+              stopped={stopped}
+              onToggle={() => setStopped((s) => !s)}
+            />
+          )}
+        </div>
       </div>
     </div>
   );
