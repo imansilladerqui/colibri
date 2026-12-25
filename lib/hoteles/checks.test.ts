@@ -83,6 +83,20 @@ describe("analyzeHotelHtml", () => {
 });
 
 describe("detectEngine / schemaTypes", () => {
+  it("reads past closing tags written with spaces, as browsers do", () => {
+    const html = page(
+      `<script>var t = "mejor precio garantizado";</script >
+       <style>.x::after { content: "reserva directa" }</style
+       ><p>Bienvenidos</p>`,
+      HOTEL_LD.replace("</script>", "</script >"),
+    );
+    expect(schemaTypes(html)).toEqual(["hotel"]);
+    const checks = analyzeHotelHtml(html, BASE);
+    expect(checks).toEqual(
+      analyzeHotelHtml(page("<p>Bienvenidos</p>", HOTEL_LD), BASE),
+    );
+  });
+
   it("finds engines by their domains", () => {
     expect(detectEngine('<iframe src="https://hotels.cloudbeds.com/x">')).toBe(
       "Cloudbeds",
