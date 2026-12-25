@@ -4,7 +4,6 @@
  */
 
 .plumas-track {
-  --plumas-accent: #b4532f; /* coral dark enough for small text on cream */
   position: relative;
 }
 
@@ -76,7 +75,7 @@
   font-size: 0.8rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--plumas-accent);
+  color: var(--accent-strong);
 }
 
 .plumas-title,
@@ -93,7 +92,7 @@
 
 .plumas-title em {
   display: block;
-  color: var(--coral);
+  color: var(--accent-display);
 }
 
 .plumas-heading {
@@ -168,7 +167,7 @@
 .plumas-reel-count b {
   display: inline-block;
   font-weight: 600;
-  color: var(--plumas-accent);
+  color: var(--accent-strong);
   animation: plumas-tick 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -528,29 +527,38 @@
 .plumas-sentence textarea {
   min-width: 0;
   border: 0;
-  border-bottom: 1.5px solid
-    color-mix(in srgb, var(--foreground) 30%, transparent);
+  border-bottom: 1.5px solid var(--field-line);
   background: transparent;
   font: inherit;
   font-style: italic;
-  color: var(--plumas-accent);
-  outline: none;
-  transition: border-color 0.3s;
+  color: var(--accent-strong);
+  /* Still drawn in Windows high contrast; see :focus below for the rest. */
+  outline: 2px solid transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .plumas-sentence textarea {
   width: 100%;
   resize: none;
   field-sizing: content;
+  /* A long message scrolls inside the field and never pushes the rest out. */
+  max-height: 5.1em;
+  overflow-y: auto;
 }
 
 .plumas-sentence :is(input, textarea)::placeholder {
-  color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  color: var(--placeholder);
 }
 
-.plumas-sentence :is(input, textarea):focus,
 .plumas-sentence :is(input, textarea)[aria-invalid="true"] {
-  border-color: var(--coral);
+  border-color: var(--bad);
+}
+
+.plumas-sentence :is(input, textarea):focus {
+  border-color: currentColor;
+  box-shadow: 0 2px 0 currentColor;
 }
 
 .plumas-sentence-wide {
@@ -562,7 +570,7 @@
   margin-top: 0.6rem;
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-size: 0.9rem;
-  color: var(--plumas-accent);
+  color: var(--accent-strong);
 }
 
 /* Send button on the left, contact icons on the right */
@@ -738,18 +746,26 @@
 
 .plumas-chapters button {
   padding: 0.4rem 0;
-  opacity: 0.4;
-  transition: opacity 0.3s;
+  border-bottom: 1.5px solid transparent;
+  color: var(--muted);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
 }
 
 .plumas-chapters button:hover,
 .plumas-chapters button[aria-current="step"] {
-  opacity: 1;
-  color: var(--plumas-accent);
+  color: var(--accent-strong);
 }
 
-/* Mail and Instagram in the bottom-left corner (the page has no footer) */
+.plumas-chapters button[aria-current="step"] {
+  border-color: var(--coral);
+}
+
+/* Mail, Instagram and the motion toggle, bottom left (the page has no footer) */
 .plumas-icons {
+  display: flex;
+  gap: 0.5rem;
   position: absolute;
   left: 1.5rem;
   bottom: 1.2rem;
@@ -879,6 +895,78 @@
   .plumas-stats {
     gap: 1rem 1.6rem;
   }
+}
+
+/* Short screens (landscape phones, small phones, 200 % zoom): smaller text,
+   and a chapter that still does not fit scrolls inside. */
+@media (max-height: 700px) {
+  .plumas-ov {
+    max-height: calc(100svh - 7.5rem);
+    /* Room for focus rings, which overflow would cut */
+    box-sizing: content-box;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .plumas-stats {
+    gap: 0.8rem 1.6rem;
+    margin-top: 1.2rem;
+  }
+
+  .plumas-stats dt {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 1023px) {
+  .plumas-ov {
+    max-height: calc(100svh - 6.25rem);
+  }
+
+  .plumas-title {
+    font-size: 2.5rem;
+  }
+
+  .plumas-heading {
+    margin-bottom: 0.7rem;
+    font-size: 1.8rem;
+  }
+
+  .plumas-lead {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .plumas-ctas {
+    margin-top: 1.2rem;
+  }
+}
+
+/* No room left for the bird's own band: it steps back behind the text. */
+@media (max-height: 600px) and (max-width: 1023px) {
+  .plumas-art {
+    opacity: 0.25;
+  }
+}
+
+/* The visitor stopped the motion */
+.plumas-stage[data-stopped="true"]
+  :is(
+    .plumas-feather path,
+    .plumas-path-bird svg,
+    .plumas-path-track i::after,
+    .plumas-scroll-hint i::after,
+    [data-decor] *
+  ) {
+  animation: none !important;
+}
+
+.plumas-stage[data-stopped="true"] .plumas-exp-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -116,6 +116,7 @@ export const LeadGate = ({
               setEmail(e.target.value);
             }}
             aria-invalid={error === "invalid"}
+            aria-describedby={error === "invalid" ? "lead-error" : undefined}
             required
             disabled={sending}
           />
@@ -172,7 +173,7 @@ export const LeadGate = ({
         )}
 
         {error && (
-          <p role="alert" className="diag-error diag-wide">
+          <p id="lead-error" role="alert" className="diag-error diag-wide">
             {copy.errors[error]}
           </p>
         )}

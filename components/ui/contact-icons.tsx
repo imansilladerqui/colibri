@@ -6,7 +6,8 @@ import { trackOutboundClick, type GtmLocation } from "@/lib/analytics/gtm";
 import { InstagramIcon } from "@/components/ui/instagram-icon";
 import { cn } from "@/lib/utils";
 
-const circle =
+/** Round outlined icon button, shared by the links and the motion toggle. */
+export const iconCircle =
   "border-border text-muted hover:border-coral hover:text-foreground focus-visible:border-coral inline-flex items-center justify-center rounded-full border transition-colors";
 
 /** Email and Instagram as two round icon links, tracked as outbound clicks. */
@@ -20,7 +21,7 @@ export const ContactIcons = ({
   small?: boolean;
   className?: string;
 }) => {
-  const link = cn(circle, small ? "h-8 w-8" : "h-10 w-10");
+  const link = cn(iconCircle, small ? "h-8 w-8" : "h-10 w-10");
   const icon = small ? "h-4 w-4" : "h-[18px] w-[18px]";
   return (
     <div
