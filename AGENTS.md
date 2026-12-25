@@ -22,6 +22,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Merge classes with `cn()` from `lib/utils.ts`. Prefer existing UI primitives (`Button`) over new one-offs. The home has no cards or boxed sections: text floats over the cream.
 - Client components need `"use client"` only when they use hooks, browser APIs, or event handlers. Keep server actions in `app/actions/`.
 
+## Frontend work
+
+- Load the `frontend-skills` skill at the start of every frontend task (components, pages, styles, animation, UI tests, or a UI review), before reading or writing code, and follow it to the end.
+- For a frontend audit or review ("auditoría de frontend"), always load both `frontend-skills` and `frontend-design-skills`, and follow the "Audits" section of each. Change nothing unless asked: report findings by impact, with file and line.
+
 ## Design & assets
 
 - Brand tokens are CSS variables in `app/globals.css` (`--accent` coral, `--foreground` teal, cream background). Use semantic Tailwind classes (`text-muted`, `bg-surface`) — avoid hard-coded hex in components.
