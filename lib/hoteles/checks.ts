@@ -103,8 +103,8 @@ type Link = { href: string; text: string };
 
 const stripTags = (html: string) =>
   html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ");
@@ -164,7 +164,7 @@ export const detectEngine = (html: string): string | undefined => {
 export const schemaTypes = (html: string): string[] => {
   const types: string[] = [];
   const blocks =
-    /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script\b[^>]*>/gi;
   const collect = (node: unknown) => {
     if (Array.isArray(node)) return node.forEach(collect);
     if (!node || typeof node !== "object") return;
