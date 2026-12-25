@@ -43,4 +43,36 @@ describe("scrollToSection with a section navigator", () => {
 
     expect(scroll).toHaveBeenCalled();
   });
+
+  it("goes to the start of the home when there is no section", () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    window.history.replaceState(null, "", "/#estudio");
+    scrollToSection("#");
+    expect(scroll).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(window.location.hash).toBe("");
+    expect(trackPageView).toHaveBeenCalledOnce();
+
+    const go = vi.fn(() => true);
+    setSectionNavigator(go);
+    scrollToSection("#", { location: "header" });
+    expect(go).toHaveBeenCalledWith("inicio");
+    expect(trackNavigationClick).toHaveBeenCalledWith(
+      expect.objectContaining({ linkText: "#" }),
+    );
+  });
+
+  it("does nothing for a section that is not on the page", () => {
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    scrollToSection("#no-existe");
+    expect(scroll).not.toHaveBeenCalled();
+    expect(trackPageView).not.toHaveBeenCalled();
+  });
+
+  it("goes to the home first from any other page", () => {
+    const assign = vi.fn();
+    vi.stubGlobal("location", { pathname: "/diagnostico", assign });
+    scrollToSection("#contacto");
+    scrollToSection("#");
+    expect(assign.mock.calls.flat()).toEqual(["/#contacto", "/"]);
+  });
 });

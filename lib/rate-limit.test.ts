@@ -79,4 +79,15 @@ describe("takeRateLimit (Upstash)", () => {
     );
     expect(await takeRateLimit("diagnostico")).toBe(true);
   });
+
+  it("lets visitors through when Redis answers something else", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://redis.example/");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "token");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json({ error: "WRONGTYPE" })),
+    );
+    expect(await takeRateLimit("diagnostico")).toBe(true);
+  });
 });
