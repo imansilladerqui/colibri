@@ -63,7 +63,7 @@
   display: block;
   font-style: italic;
   font-weight: 500;
-  color: var(--coral);
+  color: var(--accent-display);
 }
 
 .diag-lead {
@@ -143,14 +143,16 @@
 .diag-field input {
   min-width: 0;
   border: 0;
-  border-bottom: 1.5px solid
-    color-mix(in srgb, var(--foreground) 30%, transparent);
+  border-bottom: 1.5px solid var(--field-line);
   border-radius: 0;
   background: transparent;
   font-family: var(--font-lora), Georgia, serif;
   color: var(--foreground);
-  outline: none;
-  transition: border-color 0.3s;
+  /* Still drawn in Windows high contrast; see :focus below for the rest. */
+  outline: 2px solid transparent;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .diag-input {
@@ -162,13 +164,24 @@
 .diag-input::placeholder,
 .diag-field input::placeholder {
   font-style: italic;
-  color: color-mix(in srgb, var(--foreground) 35%, transparent);
+  color: var(--placeholder);
+}
+
+.diag-input[aria-invalid="true"],
+.diag-field input[aria-invalid="true"] {
+  border-color: var(--bad);
 }
 
 .diag-input:focus,
-.diag-field input:focus,
-.diag-input[aria-invalid="true"] {
-  border-color: var(--coral);
+.diag-field input:focus {
+  border-color: var(--foreground);
+  box-shadow: 0 2px 0 var(--foreground);
+}
+
+.diag-field-error {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--bad);
 }
 
 .diag-submit {
@@ -631,6 +644,25 @@
   .diag-submit {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* Short phones: the bird moves up beside the back link, so the form and its
+   button stay above the cookie banner. */
+@media (max-width: 759px) and (max-height: 700px) {
+  .diag {
+    position: relative;
+  }
+
+  .diag-bird {
+    position: absolute;
+    top: 0.75rem;
+    right: 6vw;
+    width: 5.5rem;
+  }
+
+  .diag-form {
+    margin-top: 1.6rem;
   }
 }
 

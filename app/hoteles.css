@@ -249,6 +249,12 @@
   }
 }
 
+@media (max-width: 759px) and (max-height: 700px) {
+  .hotel-app .diag-form {
+    margin-top: 1.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hotel-score,
   .hotel-problem,

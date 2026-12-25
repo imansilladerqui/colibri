@@ -38,7 +38,7 @@ export const CookieConsent = () => {
           role="dialog"
           aria-modal="false"
           aria-label="Preferencias de cookies"
-          className="border-border bg-card/95 fixed right-4 bottom-4 left-4 z-50 rounded-xl border p-3 text-xs shadow-lg backdrop-blur sm:left-auto sm:max-w-xs"
+          className="border-border bg-card/95 fixed right-3 bottom-3 left-3 z-50 rounded-xl border p-3 text-xs shadow-lg backdrop-blur sm:left-auto sm:max-w-xs"
         >
           <p className="text-muted">
             Usamos cookies de analítica para mejorar la web.{" "}
@@ -49,11 +49,11 @@ export const CookieConsent = () => {
               Más info
             </Link>
           </p>
-          <div className="mt-2 flex justify-end gap-2">
+          <div className="mt-1.5 flex justify-end gap-2">
             <Button
               variant="ghost"
               size="sm"
-              className="h-7 px-3"
+              className="h-8 px-3"
               onClick={() => choose("denied")}
             >
               Rechazar
@@ -61,7 +61,7 @@ export const CookieConsent = () => {
             <Button
               variant="secondary"
               size="sm"
-              className="h-7 px-3"
+              className="h-8 px-3"
               onClick={() => choose("granted")}
             >
               Aceptar
