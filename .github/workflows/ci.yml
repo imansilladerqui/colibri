@@ -170,14 +170,14 @@ jobs:
           path: ${{ runner.temp }}/fixes.diff
           retention-days: 7
 
-  # The only job that can write to PRs. It installs nothing and skips forks and
-  # Dependabot, whose token is read-only.
+  # The only job that can write to PRs. It installs nothing and skips forks,
+  # whose token is always read-only. Dependabot's is too by default, but the
+  # permissions below raise it.
   report:
     name: Quality report
     if: >-
       !cancelled() && github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.actor != 'dependabot[bot]'
+      github.event.pull_request.head.repo.full_name == github.repository
     needs: [quality, lighthouse, fixes]
     runs-on: ubuntu-latest
     timeout-minutes: 5
