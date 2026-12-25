@@ -26,8 +26,7 @@ export type HotelLeadFields = {
 };
 
 export type HotelLeadResult =
-  | { ok: true }
-  | { ok: false; error: HotelLeadError };
+  { ok: true } | { ok: false; error: HotelLeadError };
 
 type Props = {
   copy: {

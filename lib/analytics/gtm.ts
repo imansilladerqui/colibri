@@ -89,12 +89,7 @@ export const GTM_EVENTS = {
 export type GtmEventName = (typeof GTM_EVENTS)[keyof typeof GTM_EVENTS];
 
 export type GtmLocation =
-  | "header"
-  | "footer"
-  | "hero"
-  | "contact"
-  | "chapters"
-  | "calculadora";
+  "header" | "footer" | "hero" | "contact" | "chapters" | "calculadora";
 
 export type GtmEventPayload = {
   event: GtmEventName | string;

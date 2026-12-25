@@ -23,8 +23,7 @@ export type ContactActionError =
   | "send_failed";
 
 export type ContactActionResult =
-  | { success: true }
-  | { success: false; error: ContactActionError };
+  { success: true } | { success: false; error: ContactActionError };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** The longest address the email standard allows. */

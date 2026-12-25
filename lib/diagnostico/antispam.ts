@@ -9,8 +9,7 @@ export type AntispamInput = {
 };
 
 export type AntispamResult =
-  | { ok: true }
-  | { ok: false; reason: "honeypot" | "timing" };
+  { ok: true } | { ok: false; reason: "honeypot" | "timing" };
 
 export const checkAntispam = (
   input: AntispamInput,
