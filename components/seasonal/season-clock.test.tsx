@@ -15,7 +15,7 @@ const season = () => document.documentElement.getAttribute("data-season");
 
 describe("the holiday clock", () => {
   beforeEach(() => {
-    vi.useFakeTimers({ now: new Date("2026-12-30T23:59:00") });
+    vi.useFakeTimers({ now: new Date("2027-01-02T23:59:00") });
     document.documentElement.removeAttribute("data-season");
   });
   afterEach(() => {
@@ -26,9 +26,9 @@ describe("the holiday clock", () => {
     const { SeasonClockSync } = await load();
     const first = render(<SeasonClockSync />);
     const second = render(<SeasonClockSync />);
-    expect(season()).toBe("navidad");
-    act(() => vi.advanceTimersByTime(90_000));
     expect(season()).toBe("ano-nuevo");
+    act(() => vi.advanceTimersByTime(90_000));
+    expect(season()).toBe("reyes");
 
     first.unmount();
     expect(vi.getTimerCount()).toBe(1);

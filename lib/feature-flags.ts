@@ -24,7 +24,7 @@ export const SEASONAL_FLAG: SeasonalFlag = {
   /** Kill switch: `false` turns the whole feature off. */
   enabled: true,
   windows: {
-    navidad: { from: "12-08 00:00", to: "12-30 23:59" },
+    navidad: { from: "12-08 00:00", to: "12-28 23:59" },
     "ano-nuevo": { from: "12-31 00:00", to: "01-02 23:59" },
     reyes: { from: "01-03 00:00", to: "01-06 23:59" },
   },
