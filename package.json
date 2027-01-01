@@ -38,7 +38,7 @@
     "undici": "^8.14.1"
   },
   "devDependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^6.0.1",
     "@fontsource-variable/lora": "^5.3.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "8.0.0",
